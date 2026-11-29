@@ -1722,3 +1722,7 @@ Owner-approved seasonal identity: exact provided artwork optimized to 8,060-byte
 
 ## 2026-11-04 — TASK-0556
 Owner reference AHTTSA adapted: responsive satin ribbon background assets reused from supplied site; centered HTML copy, no duplicate logo/date or sheen. Shared DK identity and dates unchanged.
+
+
+## TASK-0568 — 2026-11-29
+Owner-approved news layout: compact masthead, four-story latest rail without nested scrolling, deduplicated thumbnail archive with existing API load-more, bounded archive navigation, no unsolicited KAZAN question on news routes. Protected files and publication order unchanged. Validation recorded in task card.

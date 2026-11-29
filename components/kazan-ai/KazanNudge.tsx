@@ -30,7 +30,7 @@ function topicFor(path: string): Topic | null {
   if (path.startsWith('/franchise')) return 'franchise';
   if (path.startsWith('/pricing') || path.startsWith('/qiymet') || path.startsWith('/marketinq')) return 'pricing';
   if (path.startsWith('/blog')) return 'blog';
-  if (path.startsWith('/haberler')) return 'news';
+  if (path.startsWith('/haberler')) return null;
   return null;
 }
 
