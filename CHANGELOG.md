@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `TASK-0568` design(news): kompakt Sektor Nəbzi başlığı, manşet + dörd son xəbər, təkrarsız kiçik şəkilli axın və 12-lik «Daha çox xəbər yüklə»; uzun səhifə düymələri və təkrarlanan trend zolağı çıxarıldı. Xəbərlərdə avtomatik KAZAN sualı açılmır. Dörd dil; tarix sırası və arxiv keçidləri saxlanılır.
+
 - `TASK-0561` feat(news): Sektor Nəbzi sahibin qərarlarından öyrənir. Son 30 gündə Telegram-a gələn qaralamaların 43%-i rədd edilib; əsas səbəb eyni hadisənin ertəsi gün başqa mənbədən/dildə yenidən gəlməsi idi (rədd edilən xəbərlər təkrar yoxlamasına daxil deyildi). İndi: bu həftə göndərilən başlıqlarla eyni hadisə göndərilmir (AZ başlıq üzrə yoxlama + redaktor), redaktor sahibin son 25 təsdiq / 25 rədd başlığını görür, ❌-dan sonra istəyə görə səbəb düyməsi (Təkrar / Reklam / Uzaq / Maraqsız). Real 30 günlük məlumatla yoxlanılıb. **0025 migration** (əlavə sütun) tələb olunur. Actions xərci dəyişmir.
 
 - `TASK-0562` fix(deps): Next.js 16.4.3 → 16.4.6. Köhnə versiyada bilinən təhlükəsizlik boşluğu (moderate) var idi və `next build` sonda `SecurityFatalError` ilə dayanırdı — Hostinger deploy-u da eyni build-i işlədir. Kod dəyişikliyi yoxdur; build 212/212 səhifə, smoke OK.

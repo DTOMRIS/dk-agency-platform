@@ -1,33 +1,15 @@
-/**
- * /haberler — Sektor Nəbzi list, v2 inner design (TASK-0514, owner-approved mockup 09.10.2026).
- * Lead story (manşet/top order from getVitrinNewsArticles), category pills, card grid with the
- * article image or a generated category cover, Telegram band (t.me/dkagenc), pagination.
- * Hero counters are real DB counts (getPublicNewsStats) and hidden when the DB is unavailable.
- *
- * TASK-0515 — admin controls that feed this page (dashboard/xeberler → NewsEditorForm):
- * - «Xəbər manşet olsun?» (isManset, fresh ≤ 7 days) → MansetVitrin slider in the lead area;
- *   no manşet → single lead story (getVitrinNewsArticles: manşet/top first, then newest).
- * - «Xəbər top olsun?» (isTop) → those cards come first in the grid.
- * - dashboard/reklamlar placement «news-inline» → AdSlot between the lead and the grid
- *   (renders nothing when no active ad).
- *
- * TASK-0529 (owner 10.10, «xəbərlər axmalı, sağda trend — biznesmerkezi kimi»): the first «all» page is a
- * newsroom front — lead/manşet on the left, «Xəbər axını» rail (newest stories, scrolls inside) on the
- * right, then a «Trend xəbərlər» strip (top / gündəm / editor pick, getTrendNewsArticles). Category and
- * later pages keep the card grid; page 2 continues right after the stories the rail showed.
- */
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import AdSlot from '@/components/ads/AdSlot';
 import MansetVitrin from '@/components/news/MansetVitrin';
-import NewsFeedRail from '@/components/news/NewsFeedRail';
+import NewsArchive from '@/components/news/NewsArchive';
+import n from '@/components/news/newsroom.module.css';
 import {
   getApprovedNewsArticles,
   getMansetNewsArticles,
   getPublicNewsStats,
-  getTrendNewsArticles,
   getVitrinNewsArticles,
   type NewsCategoryKey,
   type PublicNewsArticle,
@@ -37,7 +19,6 @@ import home from '@/components/home/v2/homeV2.module.css';
 import { inter } from '@/components/home/v2/font';
 import {
   BackLink,
-  Eyebrow,
   NewsCover,
   TelegramBand,
   formatInnerDate,
@@ -79,38 +60,24 @@ export default async function HaberlerPage({
   const category: NewsCategoryKey = (CATEGORIES as string[]).includes(params.category ?? '')
     ? (params.category as NewsCategoryKey)
     : 'all';
-  const page = Math.max(1, Number(params.page || '1') || 1);
+  const requestedPage = Number(params.page || '1');
+  const page = Number.isFinite(requestedPage) ? Math.max(1, Math.floor(requestedPage)) : 1;
   const offset = (page - 1) * PAGE_SIZE;
   const firstAllPage = category === 'all' && page === 1;
 
-  const [result, vitrin, manset, stats, trendPool] = await Promise.all([
+  const [result, vitrin, manset, stats] = await Promise.all([
     getApprovedNewsArticles({ category, limit: PAGE_SIZE, offset }, locale),
     firstAllPage ? getVitrinNewsArticles(1, locale) : Promise.resolve([] as PublicNewsArticle[]),
     firstAllPage ? getMansetNewsArticles(6, locale).catch(() => [] as PublicNewsArticle[]) : Promise.resolve([] as PublicNewsArticle[]),
     getPublicNewsStats().catch(() => null),
-    firstAllPage ? getTrendNewsArticles(10, locale).catch(() => [] as PublicNewsArticle[]) : Promise.resolve([] as PublicNewsArticle[]),
   ]);
 
-  const lead: PublicNewsArticle | undefined = manset.length > 0 ? undefined : (vitrin[0] ?? result.items[0]);
+  const lead: PublicNewsArticle | undefined = !firstAllPage || manset.length > 0 ? undefined : (vitrin[0] ?? result.items[0]);
   const shownInLead = new Set<number>([...manset.map((m) => m.id), ...(lead ? [lead.id] : [])]);
-  // «Xəbər top olsun?» cards first; stable otherwise (Array.prototype.sort is stable).
-  const grid = result.items
-    .filter((item) => !shownInLead.has(item.id))
-    .sort((a, b) => Number('isTop' in b && b.isTop) - Number('isTop' in a && a.isTop));
+  const rail = firstAllPage ? result.items.filter((item) => !shownInLead.has(item.id)).slice(0, 4) : [];
+  const railIds = new Set(rail.map((item) => item.id));
+  const grid = result.items.filter((item) => !shownInLead.has(item.id) && !railIds.has(item.id));
   const totalPages = Math.max(1, Math.ceil(result.total / PAGE_SIZE));
-  // TASK-0529: front page = lead + feed rail + trend strip (no grid, so nothing shows twice side by side).
-  const rail = firstAllPage ? result.items.filter((item) => !shownInLead.has(item.id)) : [];
-  const trend = (() => {
-    type Story = (typeof result.items)[number];
-    if (!firstAllPage) return [] as Story[];
-    const picked: Story[] = trendPool.filter((item) => !shownInLead.has(item.id));
-    const seen = new Set(picked.map((item) => item.id));
-    for (const item of result.items) {
-      if (picked.length >= 4) break;
-      if (!shownInLead.has(item.id) && !seen.has(item.id)) picked.push(item);
-    }
-    return picked.slice(0, 10);
-  })();
 
   const listHref = (cat: NewsCategoryKey, p = 1) => {
     const qs = new URLSearchParams();
@@ -126,23 +93,18 @@ export default async function HaberlerPage({
   const date = (iso: string) => formatInnerDate(iso, locale, false);
 
   return (
-    <div className={`${s.page} ${inter.className}`}>
+    <div className={`${s.page} ${n.newsroom} ${inter.className}`}>
       <div className={home.wrap}>
         <div className={s.crumbs}>
           <BackLink href={withLocale(locale, '/')} label={tc('home')} />
         </div>
-        <div className={s.nwHero}>
+        <div className={n.header}>
           <div>
-            <Eyebrow>{t('eyebrow')}</Eyebrow>
-            <h1 className={s.hBig}>
-              {t('title1')}
-              <br />
-              {t.rich('title2', { em: (chunks) => <em>{chunks}</em> })}
-            </h1>
+            <h1>{t('eyebrow')}</h1>
             <p className={s.lead}>{t('lead')}</p>
           </div>
           {stats ? (
-            <div className={s.counters} role="group" aria-label={t('countersLabel')}>
+            <div className={n.stats} role="group" aria-label={t('countersLabel')}>
               <div className={s.ctr}>
                 <b>{stats.last7Days}</b>
                 <span>{t('last7')}</span>
@@ -182,7 +144,7 @@ export default async function HaberlerPage({
 
       <div className={home.wrap}>
         <div className={firstAllPage && rail.length > 0 ? s.nwTop : undefined}>
-          <div className="min-w-0">
+          <div className={`min-w-0 ${n.featured}`}>
             {manset.length > 0 ? (
               <MansetVitrin
                 label={t('mansetLabel')}
@@ -210,11 +172,11 @@ export default async function HaberlerPage({
                   ),
                 }))}
               />
-            ) : !lead ? (
+            ) : !lead && result.items.length === 0 ? (
               <div className={s.empty} style={{ marginTop: 26 }}>
                 {category === 'all' ? t('empty') : t('emptyCat')}
               </div>
-            ) : (
+            ) : lead ? (
               <Link href={articleHref(lead.slug)} className={s.leadStory}>
                 <NewsCover
                   category={lead.category}
@@ -237,121 +199,37 @@ export default async function HaberlerPage({
                   <p>{stripMarkdown(lead.summary)}</p>
                 </div>
               </Link>
-            )}
+            ) : null}
           </div>
-          {firstAllPage ? (
-            <NewsFeedRail
-              eyebrow={t('feedEyebrow')}
-              title={t('feedTitle')}
-              upLabel={t('feedUp')}
-              downLabel={t('feedDown')}
-              items={rail.map((item) => ({
-                id: item.id,
-                href: articleHref(item.slug),
-                title: item.title,
-                category: catLabel(item.category),
-                date: date(item.publishedAt),
-                thumb: (
-                  <NewsCover
-                    category={item.category}
-                    categoryLabel={catLabel(item.category)}
-                    source={source(item)}
-                    brand={t('brand')}
-                    imageUrl={item.imageUrl}
-                    alt=""
-                    compact
-                    sizes="96px"
-                  />
-                ),
-              }))}
-            />
+          {firstAllPage && rail.length > 0 ? (
+            <aside className={n.latest} aria-label={t('feedEyebrow')}>
+              <h2>{t('feedEyebrow')}</h2>
+              {rail.map((item) => (
+                <Link key={item.id} href={articleHref(item.slug)} className={n.latestItem}>
+                  <span className={n.thumb}><NewsCover category={item.category} categoryLabel={catLabel(item.category)} source={source(item)} brand={t('brand')} imageUrl={item.imageUrl} alt="" compact sizes="96px" /></span>
+                  <span><small>{catLabel(item.category)} · {date(item.publishedAt)}</small><strong>{item.title}</strong></span>
+                </Link>
+              ))}
+            </aside>
           ) : null}
         </div>
 
         <AdSlot placement="news-inline" className={s.adInline} />
 
-        {trend.length > 0 ? (
-          <section className={s.trendSec} aria-labelledby="news-trend-title" data-testid="news-trend">
-            <div className={s.trendHead}>
-              <div>
-                <p className={s.trendEyebrow}>{t('trendEyebrow')}</p>
-                <h2 id="news-trend-title">{t('trendTitle')}</h2>
-              </div>
-              {totalPages > 1 ? (
-                <Link href={listHref('all', 2)} className={s.trendMore}>
-                  {t('moreNews')} →
-                </Link>
-              ) : null}
-            </div>
-            <div className={s.trendRow}>
-              {trend.map((item) => (
-                <Link key={item.id} href={articleHref(item.slug)} className={s.trendCard}>
-                  <NewsCover
-                    category={item.category}
-                    categoryLabel={catLabel(item.category)}
-                    source={source(item)}
-                    brand={t('brand')}
-                    imageUrl={item.imageUrl}
-                    alt={item.title}
-                    sizes="260px"
-                  />
-                  <div className={s.nb}>
-                    <div className={s.metaRow}>
-                      <span>{catLabel(item.category)}</span>
-                      <span>·</span>
-                      <span>{date(item.publishedAt)}</span>
-                    </div>
-                    <h3>{item.title}</h3>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {!firstAllPage && grid.length > 0 ? (
-          <div className={s.newsGrid}>
-            {grid.map((item) => (
-              <Link key={item.id} href={articleHref(item.slug)} className={s.ncard}>
-                <NewsCover
-                  category={item.category}
-                  categoryLabel={catLabel(item.category)}
-                  source={source(item)}
-                  brand={t('brand')}
-                  imageUrl={item.imageUrl}
-                  alt={item.title}
-                />
-                <div className={s.nb}>
-                  <div className={s.metaRow}>
-                    <span>{catLabel(item.category)}</span>
-                    <span>·</span>
-                    <span>{source(item)}</span>
-                    <span>·</span>
-                    <span>{date(item.publishedAt)}</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{stripMarkdown(item.summary)}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : null}
-
+        <NewsArchive
+          key={`${category}-${page}`}
+          initialItems={grid}
+          excludedIds={[...shownInLead, ...railIds]}
+          initialOffset={offset + PAGE_SIZE}
+          total={result.total}
+          category={category}
+          locale={locale}
+        />
         {totalPages > 1 ? (
-          <nav className={s.pager} aria-label={t('pagerLabel')}>
-            {Array.from({ length: totalPages }).map((_, i) => {
-              const p = i + 1;
-              return (
-                <Link
-                  key={p}
-                  href={listHref(category, p)}
-                  className={s.pillB}
-                  aria-current={page === p ? 'page' : undefined}
-                >
-                  {p}
-                </Link>
-              );
-            })}
+          <nav className={n.pagination} aria-label={t('pagerLabel')}>
+            {page > 1 ? <Link href={listHref(category, page - 1)} className={s.pillB}>← {page - 1}</Link> : null}
+            <span>{page} / {totalPages}</span>
+            {page < totalPages ? <Link href={listHref(category, page + 1)} className={s.pillB}>{page + 1} →</Link> : null}
           </nav>
         ) : null}
 
