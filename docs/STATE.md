@@ -3,8 +3,8 @@
 Auto-generated. Do not edit manually.
 
 ## Snapshot
-- GeneratedAt: 2026-11-23T15:44:02.757Z
-- BuildStatus: PASS
+- GeneratedAt: 2026-11-30T16:36:15.433Z
+- BuildStatus: main CI (ci.yml)
 
 ## Routes (254)
 - /
