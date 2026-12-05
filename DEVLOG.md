@@ -1,5 +1,10 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-05 — TASK-0572: yazma turu çağırışları proxy vaxtına sığır
+- İlk canlı tur (Bakı 18:00): `news_pipeline_budget` 4 sətir, 18:00:56–18:02:36; sahib 2 ✅ / 2 ❌. Havuz dolu (~300 sinyal), 2–4-cü çağırışdan iz yoxdur. hPanel yalnız son run-ın çıxışını saxlayır (19:00, boş) — 18:00 çıxışı itib, səbəb ehtimaldır: 1-ci çağırış ~150 s, proxy cavabı kəsib, skript `!res.ok` ilə turu bitirib.
+- Həll: `CALL_BUDGET_MS` 90 → 50 s; skript 502/503/504-də dayanmır (60 s gözləyir, növbəti çağırış); hər sətir `NEWS_CRON_LOG` (default `~/logs/news-synthesize.log`, 512 KB-dan sonra yarıya kəsilir) faylına da yazılır.
+- Yoxlama: mock server ilə 504 → 200 more → 200 son ssenarisi, fayl kəsilməsi, slot olmayan saatda exit 0. Növbəti canlı yoxlama: 06.12 09:00 turu + log faylı.
+
 ## 2026-12-05 — TASK-0571: xəbər turları vaxtında + bir hadisə = bir qaralama
 - Ölçmə: toplama normaldır (115–168/gün); yazma turları GitHub-da 7–9 saat gecikir, 01–05.12 gündə 1 tur (01.12: 0) → sahibə 7–15 qaralama.
 - Eyni hadisə başqa sözlə/dildə: La Quzu yanğını bir turda 4 qaralama (3 «Təkrar»). story-dedupe söz əsaslıdır, parafrazı tutmur.
