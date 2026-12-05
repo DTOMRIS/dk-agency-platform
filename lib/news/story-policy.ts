@@ -14,13 +14,29 @@ export const REGULATION_SLOTS = 3;
 /** TASK-0557: one source may take at most this many synthesis slots per Baku day. */
 export const SOURCE_DAILY_CAP = 5;
 
+/** TASK-0573: rank bonus per extra independent source reporting the same event, and its ceiling. */
+export const SOURCE_BONUS = 3;
+export const SOURCE_BONUS_MAX = 9;
+
+function sourceName(x: Signal): string {
+  if (x.author) return x.author;
+  try { return new URL(x.externalUrl).hostname.replace(/^www\./, ''); } catch { return x.externalUrl; }
+}
+
+/** TASK-0573: an event's rank = best relevance score + SOURCE_BONUS per extra source (≤ SOURCE_BONUS_MAX). */
+export function eventRank(group: Signal[]): number {
+  const best = Math.max(...group.map((x) => x.relevanceScore ?? 0));
+  const sources = new Set(group.map(sourceName)).size;
+  return best + Math.min(SOURCE_BONUS * (sources - 1), SOURCE_BONUS_MAX);
+}
+
 /**
  * TASK-0557: synthesis order. Up to REGULATION_SLOTS tax/regulation events go first (owner: the tax-relief
- * story lost every slot to routine agency items), then every other event by its best relevance score.
+ * story lost every slot to routine agency items), then every other event by its rank (TASK-0573: best
+ * relevance score plus a bonus for each extra source reporting it).
  */
 export function orderForSynthesis(groups: Signal[][], isRegulation: (text: string) => boolean): Signal[][] {
-  const best = (g: Signal[]) => Math.max(...g.map((x) => x.relevanceScore ?? 0));
-  const sorted = [...groups].sort((a, b) => best(b) - best(a));
+  const sorted = [...groups].sort((a, b) => eventRank(b) - eventRank(a));
   const regulation = sorted
     .filter((g) => g.some((x) => isRegulation(x.title)))
     .slice(0, REGULATION_SLOTS);

@@ -8,7 +8,7 @@ import { draftNewsArticle } from './editorial';
 import { conflictingSignals, groupSignals, orderForSynthesis, preferredSignal, SOURCE_DAILY_CAP, type Signal } from './story-policy';
 import { deliverPendingApprovals, queueApproval, recentSignals, reserveSynthesis, todaySourceCounts } from './pipeline-state';
 import { MAX_AI_ATTEMPTS_PER_RUN, RUN_SYNTHESIS_CAP } from './pipeline-sql';
-import { isRegulationTopic } from './scoring-config';
+import { isRegulationTopic, scoreNewsItem } from './scoring-config';
 import { loadDecisionContext } from './owner-feedback';
 import { mergeSameEvents } from './event-clusters';
 
@@ -63,7 +63,11 @@ export async function synthesizeFetchedNews(
   // Missing migration must fail before an AI request. Historical queue is never backfilled.
   const delivery = await deliverPendingApprovals();
   result.errors.push(...delivery.errors);
-  const signals = await recentSignals();
+  // TASK-0573: score with today's vocabulary too — signals stored before a scoring change keep their old score
+  // in the DB, so a waiting story (Michelin Türkiye, 03.12) would never move up. The DB is not rewritten.
+  const signals = (await recentSignals()).map((x) => ({
+    ...x, relevanceScore: Math.max(x.relevanceScore ?? 0, scoreNewsItem(x.title, x.summary ?? '', x.externalUrl)),
+  }));
   const ordered = orderForSynthesis(groupSignals(signals), isRegulationTopic);
   // TASK-0571: one AI pass folds reports of the same concrete event (other words / other language) into one
   // group before drafting. Open candidates come first; recently handled events follow as context, so a new

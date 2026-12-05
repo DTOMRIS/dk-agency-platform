@@ -123,6 +123,20 @@ export const CORE_TERMS: Record<string, number> = {
   'medical tourism': 3,
   ahttsa: 3,
   'ceyhun aşurov': 3,
+  // TASK-0573: restaurant guides / awards are HoReCa by themselves ("Michelin Rehberi Türkiye 2027 açıklandı").
+  'michelin rehber': 3,
+  'michelin guide': 3,
+  'guide michelin': 3,
+  'michelin bələdçi': 3,
+  'mişlen bələdçi': 3,
+  'гид michelin': 3,
+  'гид мишлен': 3,
+  'bib gourmand': 3,
+  "world's 50 best": 3,
+  '50 best restaurants': 3,
+  '50 best hotels': 3,
+  'gault&millau': 3,
+  'gault millau': 3,
 };
 
 /** Supporting signals — only count when a core term is present. */
@@ -195,6 +209,22 @@ export const KEYWORD_WEIGHTS: Record<string, number> = {
   sponsored: -3,
   advertisement: -3,
   reklam: -3,
+};
+
+/**
+ * TASK-0573: sector awards, scored on the TITLE only (a summary that mentions «a Michelin-starred chef» is a
+ * routine hotel story). The 2027 Michelin Türkiye guide (286 restaurants, 19 stars, 03.12, five sources)
+ * scored 5–7, sat behind 409 signals and never reached a writing run.
+ */
+export const AWARD_TITLE_WEIGHTS: Record<string, number> = {
+  michelin: 10,
+  mişlen: 10,
+  мишлен: 10,
+  'bib gourmand': 8,
+  "world's 50 best": 8,
+  '50 best': 6,
+  'gault&millau': 8,
+  'gault millau': 8,
 };
 
 /** AI / tech vocabulary — an item matching any of these is categorised as "technology". */
@@ -466,6 +496,10 @@ export function scoreNewsItem(title: string, description: string, sourceUrl: str
   let score = core;
   for (const [term, weight] of Object.entries(KEYWORD_WEIGHTS)) {
     if (hasTerm(variants, term)) score += weight;
+  }
+  const titleVariants = foldVariants(title || '');
+  for (const [term, weight] of Object.entries(AWARD_TITLE_WEIGHTS)) {
+    if (hasTerm(titleVariants, term)) score += weight;
   }
   if (description && isBlockedTopic(description)) score -= 4;
 

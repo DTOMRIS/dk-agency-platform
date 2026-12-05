@@ -1,5 +1,10 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-05 — TASK-0573: vacib hadisə sıralamada yuxarı
+- Sahib: «Türkiyədə Michelin ulduzları açıqlandı, mənə bu xəbəri vermədin». Neon: 03–05.12 beş Michelin siqnalı (Dünya, Turizm Ajansı ×3, Haberler) toplanıb, `relevance_score` 5–7; açıq növbədə 409 siqnal yuxarıda, tur başına ~10 qaralama → heç vaxt çatmırdı. Səbəb: lüğətdə «michelin» yox, çox mənbə önəm sayılmır.
+- Həll: `AWARD_TITLE_WEIGHTS` (yalnız başlıq), Michelin bələdçi adları CORE-da; `eventRank` = ən yaxşı bal + 3 × (mənbə − 1), maks. +9; `synthesize` siqnalları yaddaşda yenidən ballayır (max(köhnə, yeni)), DB-yə yazmır.
+- İlk versiya xülasəni də sayırdı → Fairmont Quasar / Arizona Biltmore (xülasədə «Michelin») yuxarı çıxdı; yalnız başlığa keçirildi. Quru sıralama (canlı havuz, oxuma): Michelin 396 → 3, 4, 7, 10.
+
 ## 2026-12-05 — TASK-0572: yazma turu çağırışları proxy vaxtına sığır
 - İlk canlı tur (Bakı 18:00): `news_pipeline_budget` 4 sətir, 18:00:56–18:02:36; sahib 2 ✅ / 2 ❌. Havuz dolu (~300 sinyal), 2–4-cü çağırışdan iz yoxdur. hPanel yalnız son run-ın çıxışını saxlayır (19:00, boş) — 18:00 çıxışı itib, səbəb ehtimaldır: 1-ci çağırış ~150 s, proxy cavabı kəsib, skript `!res.ok` ilə turu bitirib.
 - Həll: `CALL_BUDGET_MS` 90 → 50 s; skript 502/503/504-də dayanmır (60 s gözləyir, növbəti çağırış); hər sətir `NEWS_CRON_LOG` (default `~/logs/news-synthesize.log`, 512 KB-dan sonra yarıya kəsilir) faylına da yazılır.
