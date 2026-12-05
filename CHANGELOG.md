@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `TASK-0571` fix(news): **xəbər yazma turları vaxtında** — GitHub cədvəli turları 7–9 saat gecikdirirdi (18:00 turu gecə 01:45-də) və 01.12-dən gündə 1 tur qalmışdı (sahibə 24–28 əvəzinə 7–15 qaralama). Turlar Hostinger cron-a köçdü: Bakı 09:00 / 13:00 / 18:00, hər turda ≤ 10 qaralama (gündə 30). **Eyni hadisə = bir qaralama:** yazmadan əvvəl DeepSeek başlıqları (bütün dillər) hadisəyə görə qruplaşdırır — La Quzu yanğını 4 qaralama əvəzinə 1, artıq təsdiqlənmiş hadisənin yeni xəbəri yenidən göndərilmir. 30 günlük replay: sahibin «Təkrar» rəddlərinin 5/6-sı tutulur. Actions: −2 run/gün. **Hostinger-də saatlıq cron əlavə edilməlidir** (docs/tasks/TASK-0571.md).
+
 - `TASK-0570` fix(security): girişsiz `GET /api/listings?status=submitted` (və istənilən başqa status) təsdiqlənməmiş elanları sahibin telefonu və e-poçtu ilə qaytarırdı — indi 403; ictimai vitrin siyahısında e-poçt, maraqlanan alıcılar (leads) və rəy qeydləri yoxdur (detal səhifəsi ilə eyni qayda, telefon WhatsApp düyməsi üçün qalır). `/haberler/[slug]?preview=true` qaralamanı yalnız admin-ə göstərir, başqaları üçün parametr nəzərə alınmır.
 
 - `TASK-0569` perf(db): ictimai xəbər, elan və reklam oxunuşları 10 dəqiqəlik server keşindədir (`unstable_cache`, teq: `public-news` / `public-listings` / `public-ads`); admin dəyişikliyi (təsdiq, redaktə, reklam söndürmə, elan statusu) teqi dərhal sıfırlayır. Eyni xəbər səhifəsi: 1-ci açılış 6 sorğu, sonrakılar 0. Önizləmə, admin və owner oxunuşları keşə girmir. Məqsəd: Neon compute gecə yatsın (~19 $ → 3–5 $/ay). Layout/middleware dəyişməyib.

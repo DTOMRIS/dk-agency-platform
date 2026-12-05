@@ -106,11 +106,12 @@ QAYDA: yeni fakt əlavə etmə. Mətni yaxşılaşdırarkən uzatma — qısaltm
 - "fixed": düzəliş etdin (düzəldilmiş mətni qaytar).
 - "reject": dərc olunmamalıdır (reject_reason doldur).`;
 
-async function callDeepSeek(
+export async function callDeepSeek(
   apiKey: string,
   system: string,
   user: string,
-  maxTokens: number
+  maxTokens: number,
+  temperature = 0.4
 ): Promise<{ ok: true; json: Record<string, unknown> } | { ok: false; error: string }> {
   let res: Response;
   try {
@@ -119,7 +120,7 @@ async function callDeepSeek(
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: AI_MODELS.deepseek.chat,
-        temperature: 0.4,
+        temperature,
         max_tokens: maxTokens,
         // TASK-0488: v4-flash reasoning otherwise eats the budget and truncates the JSON.
         thinking: { type: 'disabled' },

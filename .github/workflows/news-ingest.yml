@@ -5,8 +5,9 @@ on:
     # TASK-0557: RSS collection moved to news-collect.yml (every 2 h, server-side curl). Here: official press
     # pages once daily (04:00 Baku) plus NewsData/RSS right before each writing run.
     - cron: '0 0 * * *'
-    # AI + owner delivery at 09:00 / 18:00 Baku (collects first). GitHub may delay scheduled jobs.
-    - cron: '0 5,14 * * *'
+    # TASK-0571: the AI writing runs (09:00 / 13:00 / 18:00 Baku) moved to the Hostinger cron
+    # (scripts/cron/news-synthesize.mjs → /api/cron/news-synthesize). This schedule started them 7–9 h late
+    # and skipped runs (01–05.12: one run a day). Manual `synthesize` runs below still work.
   workflow_dispatch:
     inputs:
       synthesize:
@@ -71,7 +72,7 @@ jobs:
 
       - name: Synthesize with DeepSeek
         # TASK-0557: a failed collection step must not block writing what is already collected.
-        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && (github.event.schedule == '0 5,14 * * *' || inputs.synthesize) }}
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && inputs.synthesize }}
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
