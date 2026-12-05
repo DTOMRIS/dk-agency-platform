@@ -8,6 +8,7 @@ import { inArray } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { listings } from '@/lib/db/schema';
 import { canTransition, type ListingWorkflowStatus } from '@/lib/utils/listingStatus';
+import { PUBLIC_CACHE_TAGS, invalidatePublicCache } from '@/lib/cache/public-cache';
 
 export type SetStatusResult = { updated: number; skipped: number; errors: string[] };
 
@@ -47,6 +48,7 @@ export async function setListingsStatus(
 
     await db.update(listings).set(set).where(inArray(listings.id, validIds));
     results.updated = validIds.length;
+    invalidatePublicCache(PUBLIC_CACHE_TAGS.listings);
   }
   return results;
 }

@@ -1,8 +1,10 @@
+import { unstable_cache } from 'next/cache';
 import { and, asc, desc, eq, gte, inArray, isNull, lte } from 'drizzle-orm';
 import { db } from './index';
 import { listingLeads, listingMedia, listingReviews, listings } from './schema';
 import { type MockListing } from '@/lib/data/mockListings';
 import { type ContentLocale, localizedField, sanitizeLocale } from '@/lib/utils/locale-fields';
+import { PUBLIC_CACHE_SECONDS, PUBLIC_CACHE_TAGS } from '@/lib/cache/public-cache';
 
 export interface ListingFilters {
   type?: string | null;
@@ -155,7 +157,7 @@ export interface LatestListingCard {
  * (status `showcase_ready`, same default as GET /api/listings, not deleted/expired). Selects just
  * the card fields — no contact data, leads or reviews. Empty array when the DB is unavailable.
  */
-export async function getLatestShowcaseListings(limit = 3, locale?: string): Promise<LatestListingCard[]> {
+async function queryLatestShowcaseListings(limit = 3, locale?: string): Promise<LatestListingCard[]> {
   const loc = sanitizeLocale(locale);
   if (!db) return [];
 
@@ -197,4 +199,58 @@ export async function getLatestShowcaseListings(limit = 3, locale?: string): Pro
     priceLabel: r.priceLabel,
     currency: r.currency,
   }));
+}
+
+// ===========================================================================
+// TASK-0569: cached public reads (see lib/cache/public-cache.ts). Key = key part + all arguments.
+// Listing writes (set-status, listingRepository.updateListingStatus, PATCH/DELETE /api/listings/[id],
+// create-listing) expire the `public-listings` tag.
+// ===========================================================================
+
+const LISTINGS_CACHE = { revalidate: PUBLIC_CACHE_SECONDS, tags: [PUBLIC_CACHE_TAGS.listings] };
+
+const cachedLatestShowcaseListings = unstable_cache(
+  (limit: number, locale: ContentLocale) => queryLatestShowcaseListings(limit, locale),
+  ['public-listings:latest'],
+  LISTINGS_CACHE
+);
+
+export async function getLatestShowcaseListings(limit = 3, locale?: string): Promise<LatestListingCard[]> {
+  return cachedLatestShowcaseListings(limit, sanitizeLocale(locale));
+}
+
+/** Filters of the anonymous GET /api/listings showcase read — the only listing list that is cached. */
+export interface PublicShowcaseFilters {
+  type: string | null;
+  sector: string | null;
+  city: string | null;
+  showcase: boolean;
+  minPrice: number | null;
+  maxPrice: number | null;
+}
+
+const cachedPublicShowcaseListings = unstable_cache(
+  (filters: PublicShowcaseFilters, locale: ContentLocale) =>
+    getListings(
+      {
+        type: filters.type,
+        sector: filters.sector,
+        city: filters.city,
+        status: 'showcase_ready',
+        showcase: filters.showcase || undefined,
+        minPrice: filters.minPrice,
+        maxPrice: filters.maxPrice,
+      },
+      locale
+    ),
+  ['public-listings:showcase'],
+  LISTINGS_CACHE
+);
+
+/**
+ * Public showcase list (status `showcase_ready` only). Results are MockListing objects whose dates
+ * are ISO strings already (mapDbListing), so the JSON cache round-trip does not change them.
+ */
+export async function getPublicShowcaseListings(filters: PublicShowcaseFilters, locale?: string) {
+  return cachedPublicShowcaseListings(filters, sanitizeLocale(locale));
 }

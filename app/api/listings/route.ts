@@ -1,7 +1,8 @@
 import { and, eq, ne } from 'drizzle-orm';
 import { NextRequest, NextResponse } from 'next/server';
 import { db, dbAvailable } from '@/lib/db';
-import { getListings } from '@/lib/db/listings-repository';
+import { getListings, getPublicShowcaseListings } from '@/lib/db/listings-repository';
+import { PUBLIC_API_CACHE_CONTROL } from '@/lib/cache/public-cache';
 import { getAdminListings, getOwnerListings } from '@/lib/repositories/listingRepository';
 import { listings } from '@/lib/db/schema';
 import { createListing } from '@/lib/listings/create-listing';
@@ -61,15 +62,42 @@ export async function GET(request: NextRequest) {
 
   const locale = searchParams.get('locale') || 'az';
 
-  const results = await getListings({
-    type,
-    sector,
-    city,
-    status: status || 'showcase_ready',
-    showcase: showcase || undefined,
-    minPrice: minPrice ? Number(minPrice) : undefined,
-    maxPrice: maxPrice ? Number(maxPrice) : undefined,
-  }, locale);
+  // TASK-0569: the anonymous showcase read (default status) is served from the public cache and
+  // may be cached by a CDN for a short time. Any other status filter stays uncached and private.
+  if (!status || status === 'showcase_ready') {
+    const toPrice = (value: string | null) => {
+      const n = value ? Number(value) : NaN;
+      return Number.isFinite(n) ? n : null;
+    };
+    const showcaseResults = await getPublicShowcaseListings(
+      {
+        type: type || null,
+        sector: sector || null,
+        city: city || null,
+        showcase,
+        minPrice: toPrice(minPrice),
+        maxPrice: toPrice(maxPrice),
+      },
+      locale
+    );
+    return NextResponse.json(
+      { success: true, data: showcaseResults, source: dbAvailable ? 'db' : 'mock' },
+      { headers: { 'Cache-Control': PUBLIC_API_CACHE_CONTROL } }
+    );
+  }
+
+  const results = await getListings(
+    {
+      type,
+      sector,
+      city,
+      status: status || 'showcase_ready',
+      showcase: showcase || undefined,
+      minPrice: minPrice ? Number(minPrice) : undefined,
+      maxPrice: maxPrice ? Number(maxPrice) : undefined,
+    },
+    locale
+  );
 
   return NextResponse.json({ success: true, data: results, source: dbAvailable ? 'db' : 'mock' });
 }
@@ -89,7 +117,7 @@ export async function POST(request: NextRequest) {
   if (body.sector && !isValidSector(body.sector)) {
     return NextResponse.json(
       { success: false, error: `Yanlış sektor dəyəri: "${body.sector}". Düzgün sektor seçin.` },
-      { status: 400 },
+      { status: 400 }
     );
   }
 
@@ -112,8 +140,11 @@ export async function POST(request: NextRequest) {
 
     if (existingCount >= MAX_FREE_LISTINGS) {
       return NextResponse.json(
-        { success: false, error: `Pulsuz dövrdə maksimum ${MAX_FREE_LISTINGS} elan yerləşdirə bilərsiniz.` },
-        { status: 403 },
+        {
+          success: false,
+          error: `Pulsuz dövrdə maksimum ${MAX_FREE_LISTINGS} elan yerləşdirə bilərsiniz.`,
+        },
+        { status: 403 }
       );
     }
   }
@@ -145,15 +176,20 @@ export async function POST(request: NextRequest) {
       equipment: Array.isArray(body.equipment) ? body.equipment : [],
       aiAnalysis: null,
     },
-    { images: Array.isArray(body.images) ? body.images : [], attribution: readAttribution(request) },
+    { images: Array.isArray(body.images) ? body.images : [], attribution: readAttribution(request) }
   );
 
   // Send confirmation email to submitter (fire-and-forget)
   const submitterEmail = body.email || session.email;
   if (submitterEmail) {
-    import('@/lib/email/templates').then(({ emailTemplates, sendEmail }) => {
-      sendEmail(submitterEmail, emailTemplates.listingSubmitted(trackingCode, body.ownerName || session.name || 'Üzv')).catch((err) => console.error('[email] Listing submitted mail failed:', err));
-    }).catch((err) => console.error('[email] Listing submitted import failed:', err));
+    import('@/lib/email/templates')
+      .then(({ emailTemplates, sendEmail }) => {
+        sendEmail(
+          submitterEmail,
+          emailTemplates.listingSubmitted(trackingCode, body.ownerName || session.name || 'Üzv')
+        ).catch((err) => console.error('[email] Listing submitted mail failed:', err));
+      })
+      .catch((err) => console.error('[email] Listing submitted import failed:', err));
   }
 
   return NextResponse.json({ success: true, source: 'db', data: listing }, { status: 201 });

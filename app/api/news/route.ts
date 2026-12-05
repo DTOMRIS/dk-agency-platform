@@ -1,6 +1,7 @@
 // public-ok: approved news list (same data as /haberler)
 import { NextRequest, NextResponse } from 'next/server';
 import { getApprovedNewsArticles } from '@/lib/repositories/newsRepository';
+import { PUBLIC_API_CACHE_CONTROL } from '@/lib/cache/public-cache';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -34,7 +35,8 @@ export async function GET(request: NextRequest) {
         pagination: { total, limit, offset, hasMore: offset + limit < total },
         data: items,
       },
-      { headers: corsHeaders },
+      // TASK-0569: anonymous public list — short CDN cache (error response below stays uncached).
+      { headers: { ...corsHeaders, 'Cache-Control': PUBLIC_API_CACHE_CONTROL } },
     );
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);

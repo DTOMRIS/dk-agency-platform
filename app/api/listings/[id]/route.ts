@@ -7,6 +7,7 @@ import { getAuthFromCookie } from '@/lib/auth/jwt';
 import { getServerMemberSession } from '@/lib/members/server-session';
 import { isValidSector } from '@/lib/data/listingSectors';
 import type { ListingWorkflowStatus } from '@/lib/utils/listingStatus';
+import { PUBLIC_CACHE_TAGS, invalidatePublicCache } from '@/lib/cache/public-cache';
 
 /** TASK-0499: statuses a visitor may read through this public GET (matches the public showcase). */
 const PUBLIC_READ_STATUSES: ListingWorkflowStatus[] = ['showcase_ready', 'sold'];
@@ -163,6 +164,7 @@ export async function PATCH(
       });
     }
   }
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.listings);
 
   return NextResponse.json({ success: true, source: 'db' });
 }
@@ -191,6 +193,7 @@ export async function DELETE(
   await db.delete(listingLeads).where(eq(listingLeads.listingId, listingId));
   await db.delete(listingMedia).where(eq(listingMedia.listingId, listingId));
   await db.delete(listings).where(eq(listings.id, listingId));
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.listings);
 
   return NextResponse.json({ success: true, source: 'db' });
 }
