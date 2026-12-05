@@ -1,5 +1,11 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-05 — TASK-0571: xəbər turları vaxtında + bir hadisə = bir qaralama
+- Ölçmə: toplama normaldır (115–168/gün); yazma turları GitHub-da 7–9 saat gecikir, 01–05.12 gündə 1 tur (01.12: 0) → sahibə 7–15 qaralama.
+- Eyni hadisə başqa sözlə/dildə: La Quzu yanğını bir turda 4 qaralama (3 «Təkrar»). story-dedupe söz əsaslıdır, parafrazı tutmur.
+- Həll: `event-clusters.ts` (DeepSeek, yalnız başlıqlar, obyekt adı məcburi), Hostinger cron endpoint-i (`/api/cron/news-synthesize`, 90 s/çağırış, `more` ilə davam), GitHub 05/14 cədvəli silindi.
+- Replay (30 gün, 48 tur): ilk versiya «bu həftə görülüb» sualı ilə 38 təsdiqlənmiş qaralamanı atırdı → çıxarıldı; ikinci versiya 54 klaster, hamısı eyni hadisə, 5/6 «Təkrar» tutulur. Quru yoxlamada tapılan səhv: handled kontekst 800 qrupun arxasında qalırdı (pəncərə 60) → ayrıca pəncərə.
+
 ## 2026-12-05 — TASK-0570: ictimai elan API-sında şəxsi məlumat sızması
 - Tapıntı (TASK-0569 yoxlamasında): `app/api/listings/route.ts` ictimai dalı istənilən `status`-u qəbul edirdi → girişsiz `?status=submitted` 20 təsdiqlənməmiş elanı telefon/e-poçt/leads/rəy qeydləri ilə qaytarırdı. Vitrin siyahısında da `mapDbListing` e-poçt, leads, rəy qeydlərini verirdi.
 - Həll: ictimai dal yalnız `showcase_ready`, qalan status → 403 (admin `scope=admin`, sahib `scope=owner` istifadə edir). `toPublicListing` (lib/db/listings-repository.ts) TASK-0499 detal qaydası ilə eyni: e-poçt boş, leads/reviewNotes boş; keşə də PII girmir.

@@ -1,5 +1,7 @@
 # CHANGELOG
 
+- `TASK-0571` fix(news): **xəbər yazma turları vaxtında** — GitHub cədvəli turları 7–9 saat gecikdirirdi (18:00 turu gecə 01:45-də) və 01.12-dən gündə 1 tur qalmışdı (sahibə 24–28 əvəzinə 7–15 qaralama). Turlar Hostinger cron-a köçdü: Bakı 09:00 / 13:00 / 18:00, hər turda ≤ 10 qaralama (gündə 30). **Eyni hadisə = bir qaralama:** yazmadan əvvəl DeepSeek başlıqları (bütün dillər) hadisəyə görə qruplaşdırır — La Quzu yanğını 4 qaralama əvəzinə 1, artıq təsdiqlənmiş hadisənin yeni xəbəri yenidən göndərilmir. 30 günlük replay: sahibin «Təkrar» rəddlərinin 5/6-sı tutulur. Actions: −2 run/gün. **Hostinger-də saatlıq cron əlavə edilməlidir** (docs/tasks/TASK-0571.md).
+
 - `TASK-0567` chore(news): **xəbər toplama Hostinger cron-a köçdü** — `scripts/cron/news-collect.mjs` (CRON_SECRET saytın öz env-indən), GitHub `news-collect.yml` cədvəli söndürüldü (~360 dəq/ay qənaət).
 - `TASK-0566` fix(news): **run limiti sahibə gedən qaralamaları sayır** — 15 slot yalnız redaktordan keçən qaralamaya ayrılır; «yayınlanmaz» nəticələr slot yemir (26–27.11-də 15 cəhddən 3–4 xəbər gəlirdi). AI cəhdi/run ≤ 40.
 - `TASK-0565` content(blog): **159–163 üz qabığı şəkilləri** — `public/images/blog/*.webp` (1600×900); Cloudinary yükləməni rədd edir (`cloud_name is disabled`), ona görə lokal yol.

@@ -5,22 +5,56 @@ import { db } from '@/lib/db';
 import { newsArticles } from '@/lib/db/schema';
 import { slugifyAz } from '@/lib/utils/slugify-az';
 import { draftNewsArticle } from './editorial';
-import { conflictingSignals, groupSignals, orderForSynthesis, preferredSignal, SOURCE_DAILY_CAP } from './story-policy';
+import { conflictingSignals, groupSignals, orderForSynthesis, preferredSignal, SOURCE_DAILY_CAP, type Signal } from './story-policy';
 import { deliverPendingApprovals, queueApproval, recentSignals, reserveSynthesis, todaySourceCounts } from './pipeline-state';
 import { MAX_AI_ATTEMPTS_PER_RUN, RUN_SYNTHESIS_CAP } from './pipeline-sql';
 import { isRegulationTopic } from './scoring-config';
 import { loadDecisionContext } from './owner-feedback';
+import { mergeSameEvents } from './event-clusters';
 
 export interface SynthesizeResult {
   synthesized: number; skipped: number; unpublishable: number;
+  /** TASK-0571: reports folded into another report of the same event before drafting. */
+  mergedReports: number;
+  /** TASK-0571: the run stopped on its time/attempt budget with work left — the caller may call again. */
+  more: boolean;
   /** System failures (DB, API key, Telegram delivery): the run must go red. */
   errors: string[];
   /** TASK-0563: one article the AI could not draft (forbidden word, bad JSON). The rest still ship. */
   warnings: string[];
 }
 
-export async function synthesizeFetchedNews(limit = RUN_SYNTHESIS_CAP, runKey: string = randomUUID()): Promise<SynthesizeResult> {
-  const result: SynthesizeResult = { synthesized: 0, skipped: 0, unpublishable: 0, errors: [], warnings: [] };
+export interface SynthesizeOptions {
+  /** TASK-0571: stop starting new AI attempts after this many ms (HTTP-triggered runs on the web server). */
+  timeBudgetMs?: number;
+  /** AI attempts in this call (default MAX_AI_ATTEMPTS_PER_RUN). */
+  maxAttempts?: number;
+}
+
+/** TASK-0571: recently handled events (drafted/approved) shown to the clusterer so a new report of one is skipped. */
+const HANDLED_CONTEXT = 30;
+/** Open candidates (best first) the clusterer sees; a run drafts at most RUN_SYNTHESIS_CAP of them. */
+const OPEN_CANDIDATES = 60;
+const ELIGIBLE_ORIGINS = ['rss', 'newsdata'];
+
+function isEligible(x: Signal): boolean {
+  return ELIGIBLE_ORIGINS.includes(x.origin) && x.status === 'fetched' && !x.contentAz && Boolean(x.publishedAt)
+    && +x.publishedAt! >= Date.now() - 14 * 86400_000 && +x.publishedAt! <= Date.now() + 3600_000;
+}
+
+function isHandled(group: Signal[]): boolean {
+  return group.some((x) => x.status === 'approved' || x.origin === 'synthesized');
+}
+
+export async function synthesizeFetchedNews(
+  limit = RUN_SYNTHESIS_CAP,
+  runKey: string = randomUUID(),
+  options: SynthesizeOptions = {},
+): Promise<SynthesizeResult> {
+  const started = Date.now();
+  const result: SynthesizeResult = {
+    synthesized: 0, skipped: 0, unpublishable: 0, mergedReports: 0, more: false, errors: [], warnings: [],
+  };
   const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!db || !apiKey) {
     result.errors.push(!db ? 'Database not available' : 'DEEPSEEK_API_KEY not set');
@@ -30,7 +64,19 @@ export async function synthesizeFetchedNews(limit = RUN_SYNTHESIS_CAP, runKey: s
   const delivery = await deliverPendingApprovals();
   result.errors.push(...delivery.errors);
   const signals = await recentSignals();
-  const groups = orderForSynthesis(groupSignals(signals), isRegulationTopic);
+  const ordered = orderForSynthesis(groupSignals(signals), isRegulationTopic);
+  // TASK-0571: one AI pass folds reports of the same concrete event (other words / other language) into one
+  // group before drafting. Open candidates come first; recently handled events follow as context, so a new
+  // report of an event already drafted or published lands in that group and is skipped below.
+  const open = ordered.filter((g) => !isHandled(g) && g.some(isEligible));
+  const handled = ordered.filter(isHandled)
+    .filter((g) => g.some((x) => x.publishedAt && +x.publishedAt >= Date.now() - 3 * 86400_000))
+    .slice(0, HANDLED_CONTEXT);
+  const head = [...open.slice(0, OPEN_CANDIDATES), ...handled];
+  const clustered = await mergeSameEvents(head, apiKey);
+  if (clustered.error) result.warnings.push(`[clusters] ${clustered.error}`);
+  result.mergedReports = clustered.merged;
+  const groups = [...clustered.groups, ...open.slice(OPEN_CANDIDATES)];
   const perSource = await todaySourceCounts();
   // TASK-0561: the owner's last decisions + titles he already saw this week steer the editor pass.
   const decisions = await loadDecisionContext();
@@ -39,14 +85,15 @@ export async function synthesizeFetchedNews(limit = RUN_SYNTHESIS_CAP, runKey: s
   // run delivered only 3–4 drafts (26–27.11). Budget slots are now reserved only for publishable drafts;
   // AI calls per run are bounded separately by MAX_AI_ATTEMPTS_PER_RUN.
   const cap = Math.min(RUN_SYNTHESIS_CAP, Math.max(0, limit));
+  const maxAttempts = Math.min(MAX_AI_ATTEMPTS_PER_RUN, options.maxAttempts ?? MAX_AI_ATTEMPTS_PER_RUN);
+  const outOfTime = () => options.timeBudgetMs !== undefined && Date.now() - started >= options.timeBudgetMs;
   let attempts = 0;
   let drafted = 0;
   let reviews = 0;
   for (const group of groups) {
-    if (drafted >= cap || attempts >= MAX_AI_ATTEMPTS_PER_RUN) break;
-    const eligible = group.filter((x) => ['rss', 'newsdata'].includes(x.origin)
-      && x.status === 'fetched' && !x.contentAz && x.publishedAt
-      && +x.publishedAt >= Date.now() - 14 * 86400_000 && +x.publishedAt <= Date.now() + 3600_000);
+    if (drafted >= cap) break;
+    if (attempts >= maxAttempts || outOfTime()) { result.more = true; break; }
+    const eligible = group.filter(isEligible);
     if (group.some((x) => group.some((y) => conflictingSignals(x, y)))) {
       if (reviews < 2) {
         const drafted = group.filter((x) => x.origin === 'synthesized');
@@ -58,7 +105,7 @@ export async function synthesizeFetchedNews(limit = RUN_SYNTHESIS_CAP, runKey: s
       result.skipped++;
       continue;
     }
-    if (!eligible.length || group.some((x) => x.status === 'approved' || x.origin === 'synthesized')) {
+    if (!eligible.length || isHandled(group)) {
       result.skipped++;
       continue;
     }
