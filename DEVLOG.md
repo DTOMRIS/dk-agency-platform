@@ -1,5 +1,11 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-05 — TASK-0569: ictimai məlumat keşi (Neon 7/24 oyaq idi)
+- Ölçmə (sahib, pg_stat_statements 63.5 saat): ads 13 364, xəbər siyahısı 8 991 + 3 855, listings 3 855. Say `/haberler/[slug]`-ın dəqiqədə ~1 açılmasına uyğundur (bot): slug sorğusu 2 dəfə (metadata + səhifə), related, son elanlar, 2 reklam yeri.
+- Kök səbəb: `app/layout.tsx` `getLocale()` → bütün səhifələr dinamikdir; route ISR işləmir. Həll veri qatında: `lib/cache/public-cache.ts` + repository-lərdə `unstable_cache`, yazma nöqtələrində `revalidateTag(tag, { expire: 0 })` (Next 16.4 mənbəsində yoxlanıldı: expired teq → növbəti oxu DB-dən).
+- JSON keş: keşlənən bütün nəticələrdə tarixlər artıq ISO string-dir; reklamın `startsAt/endsAt` keş içində string-ə çevrilir, cədvəl pəncərəsi və təsadüfi seçim keşdən kənarda. İstehlakçılarda tarix metodu grep → 0.
+- Yoxlama: production build + `next start`, real DB yalnız oxu; neon-http fetch sayğacı ilə 6/0/0/0/0, açar ayrımı, preview/admin/owner keşsiz. Yazma testləri (təsdiq → dərhal görünür, reklam söndür → dərhal itir) Neon test branch icazəsi gözləyir — TASK-0569 kartı.
+
 ## 2026-11-25 — TASK-0561: xəbər hattı sahibin qərarlarından öyrənir
 - Ölçmə (Neon, read-only): 30 gündə 405 qaralama, 43% rədd; təkrar hadisə, otel proqram təminatı PR-ı, uzaq layihələr.
 - Kök səbəb: `recentSignals()` rədd ediləni qrupa salmır; mənbə başlıqları müxtəlif dildədir.

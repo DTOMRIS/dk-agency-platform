@@ -1,9 +1,12 @@
+import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
 import { and, desc, eq, inArray, isNotNull, ne, or, sql } from 'drizzle-orm';
 import { db, dbAvailable } from '@/lib/db';
 import { newsArticles, newsSources } from '@/lib/db/schema';
 import { defaultNewsSources } from '@/lib/data/newsSources';
 import { type ContentLocale, localizedField, sanitizeLocale } from '@/lib/utils/locale-fields';
 import { translateText } from '@/lib/ai/translate';
+import { PUBLIC_CACHE_SECONDS, PUBLIC_CACHE_TAGS, invalidatePublicCache } from '@/lib/cache/public-cache';
 
 export interface NewsAdminFilters {
   status?: string | null;
@@ -174,6 +177,7 @@ export async function setNewsArticlesStatus(
     .set({ status, ...(status === 'rejected' ? { isEditorPick: false } : {}) })
     .where(inArray(newsArticles.id, ids))
     .returning({ id: newsArticles.id });
+  if (rows.length > 0) invalidatePublicCache(PUBLIC_CACHE_TAGS.news);
   return rows.map((r) => r.id);
 }
 
@@ -201,6 +205,7 @@ export async function deleteNewsArticles(ids: number[], options: { includeApprov
     .delete(newsArticles)
     .where(inArray(newsArticles.id, targets))
     .returning({ id: newsArticles.id });
+  if (rows.length > 0) invalidatePublicCache(PUBLIC_CACHE_TAGS.news);
   return { deleted: rows.map((r) => r.id), protectedIds };
 }
 
@@ -219,6 +224,7 @@ export async function updateNewsArticleReviewState(
       isEditorPick: input.isEditorPick,
     })
     .where(eq(newsArticles.id, id));
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.news);
 
   return { success: true, source: 'db' as const };
 }
@@ -275,6 +281,7 @@ export async function updateNewsArticleAdmin(
   }
 
   await db.update(newsArticles).set(setData).where(eq(newsArticles.id, id));
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.news);
 
   return { success: true, source: 'db' as const };
 }
@@ -285,6 +292,7 @@ export async function deleteNewsArticle(id: number) {
   }
 
   await db.delete(newsArticles).where(eq(newsArticles.id, id));
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.news);
   return { success: true, source: 'db' as const };
 }
 
@@ -460,6 +468,8 @@ export async function updateTranslatedNewsArticle(
       status: 'translated',
     })
     .where(eq(newsArticles.id, id));
+  // «translated» rows feed the related-news sidebar (getRelatedNewsConditions).
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.news);
 
   return { success: true, source: 'db' as const };
 }
@@ -570,7 +580,7 @@ function buildPublicArticleSelect() {
   };
 }
 
-export async function getApprovedNewsArticles(filters: PublicNewsFilters = {}, locale?: string) {
+async function queryApprovedNewsArticles(filters: PublicNewsFilters = {}, locale?: string) {
   const loc = sanitizeLocale(locale);
 
   // TASK-0530: no DB → empty list (before: invented stories from lib/data/mockNewsDB on the public page).
@@ -609,7 +619,7 @@ export async function getApprovedNewsArticles(filters: PublicNewsFilters = {}, l
  * all approved public articles, and active RSS sources. `null` when the DB is not available —
  * the page then hides the counters instead of showing invented numbers.
  */
-export async function getPublicNewsStats(): Promise<{
+async function queryPublicNewsStats(): Promise<{
   last7Days: number;
   total: number;
   activeSources: number;
@@ -668,7 +678,7 @@ export async function getApprovedEditorPick(category?: NewsCategoryKey, locale?:
 }
 
 /** Fetch up to `limit` vitrin articles for the slider (all pages) */
-export async function getVitrinNewsArticles(limit = 8, locale?: string) {
+async function queryVitrinNewsArticles(limit = 8, locale?: string) {
   const loc = sanitizeLocale(locale);
 
   if (!dbAvailable || !db) return [];
@@ -700,7 +710,7 @@ export async function getVitrinNewsArticles(limit = 8, locale?: string) {
  * NewsEditorForm `isManset`), still fresh (≤ 7 days, same rule as TASK-0490). Feeds the /haberler
  * lead slider; an empty result means "no manşet chosen" and the page falls back to one lead story.
  */
-export async function getMansetNewsArticles(limit = 6, locale?: string) {
+async function queryMansetNewsArticles(limit = 6, locale?: string) {
   const loc = sanitizeLocale(locale);
 
   if (!dbAvailable || !db) return [];
@@ -722,7 +732,7 @@ export async function getMansetNewsArticles(limit = 6, locale?: string) {
   return rows.map((row) => mapPublicArticle(row, loc));
 }
 
-export async function getNewsArticleBySlug(slug: string, locale?: string, preview = false) {
+async function queryNewsArticleBySlug(slug: string, locale?: string, preview = false) {
   const loc = sanitizeLocale(locale);
 
   if (!dbAvailable || !db) return null;
@@ -796,7 +806,7 @@ function getRelatedNewsConditions(category?: NewsCategoryKey) {
   return conditions;
 }
 
-export async function getRelatedApprovedNewsArticles(
+async function queryRelatedApprovedNewsArticles(
   articleId: number,
   category: Exclude<NewsCategoryKey, 'all'>,
   locale?: string
@@ -950,6 +960,7 @@ export async function createNewsArticle(input: CreateNewsInput) {
       seoDescription: input.seoDescription?.trim()?.slice(0, 160) || null,
     })
     .returning({ id: newsArticles.id, slug: newsArticles.slug });
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.news);
 
   return row;
 }
@@ -1046,6 +1057,8 @@ export async function autoTranslateNewsArticle(id: number): Promise<NewsTranslat
     if (failedFields.length > 0) {
       result.error = `Failed fields: ${failedFields.join(', ')}`;
     }
+    // RU/EN/TR texts of a live article may have changed.
+    invalidatePublicCache(PUBLIC_CACHE_TAGS.news);
 
     return result;
   } catch (e) {
@@ -1090,4 +1103,91 @@ export async function getTrendNewsArticles(limit = 10, locale?: string) {
     .limit(limit);
 
   return rows.map((row) => mapPublicArticle(row, loc));
+}
+
+// ===========================================================================
+// TASK-0569: cached public reads (see lib/cache/public-cache.ts)
+// ---------------------------------------------------------------------------
+// The cache key is the wrapper's key part + every argument (JSON), so locale, category, limit,
+// offset, slug, article id all make separate entries. All results are plain JSON (dates are ISO
+// strings already — PublicNewsArticle.publishedAt). Preview reads never touch the cache.
+// ===========================================================================
+
+const NEWS_CACHE = { revalidate: PUBLIC_CACHE_SECONDS, tags: [PUBLIC_CACHE_TAGS.news] };
+const PUBLIC_CATEGORY_KEYS: readonly string[] = ['all', 'finance', 'operations', 'growth', 'market', 'technology'];
+/** Bigger lists (sitemap/RSS: up to 1000 rows) skip the cache — one entry would be megabytes. */
+const MAX_CACHED_LIST = 50;
+
+const cachedApprovedNewsArticles = unstable_cache(
+  (category: NewsCategoryKey, limit: number, offset: number, locale: ContentLocale) =>
+    queryApprovedNewsArticles({ category, limit, offset }, locale),
+  ['public-news:list'],
+  NEWS_CACHE
+);
+
+export async function getApprovedNewsArticles(filters: PublicNewsFilters = {}, locale?: string) {
+  const category = filters.category ?? 'all';
+  const limit = filters.limit ?? 12;
+  const offset = filters.offset ?? 0;
+  // Unknown category strings come straight from query strings — do not let them mint cache entries.
+  if (limit > MAX_CACHED_LIST || !PUBLIC_CATEGORY_KEYS.includes(category)) {
+    return queryApprovedNewsArticles(filters, locale);
+  }
+  return cachedApprovedNewsArticles(category, limit, offset, sanitizeLocale(locale));
+}
+
+export const getPublicNewsStats = unstable_cache(
+  () => queryPublicNewsStats(),
+  ['public-news:stats'],
+  NEWS_CACHE
+);
+
+const cachedVitrinNewsArticles = unstable_cache(
+  (limit: number, locale: ContentLocale) => queryVitrinNewsArticles(limit, locale),
+  ['public-news:vitrin'],
+  NEWS_CACHE
+);
+
+export async function getVitrinNewsArticles(limit = 8, locale?: string) {
+  return cachedVitrinNewsArticles(limit, sanitizeLocale(locale));
+}
+
+const cachedMansetNewsArticles = unstable_cache(
+  (limit: number, locale: ContentLocale) => queryMansetNewsArticles(limit, locale),
+  ['public-news:manset'],
+  NEWS_CACHE
+);
+
+export async function getMansetNewsArticles(limit = 6, locale?: string) {
+  return cachedMansetNewsArticles(limit, sanitizeLocale(locale));
+}
+
+const cachedNewsArticleBySlug = unstable_cache(
+  (slug: string, locale: ContentLocale) => queryNewsArticleBySlug(slug, locale, false),
+  ['public-news:article'],
+  NEWS_CACHE
+);
+
+/**
+ * Article by slug. `preview` (admin «Önizlə», any status) always reads the DB and is never cached.
+ * React `cache` dedupes generateMetadata + page within one request.
+ */
+export const getNewsArticleBySlug = cache(async (slug: string, locale?: string, preview = false) => {
+  if (preview) return queryNewsArticleBySlug(slug, locale, true);
+  return cachedNewsArticleBySlug(slug, sanitizeLocale(locale));
+});
+
+const cachedRelatedApprovedNewsArticles = unstable_cache(
+  (articleId: number, category: Exclude<NewsCategoryKey, 'all'>, locale: ContentLocale) =>
+    queryRelatedApprovedNewsArticles(articleId, category, locale),
+  ['public-news:related'],
+  NEWS_CACHE
+);
+
+export async function getRelatedApprovedNewsArticles(
+  articleId: number,
+  category: Exclude<NewsCategoryKey, 'all'>,
+  locale?: string
+) {
+  return cachedRelatedApprovedNewsArticles(articleId, category, sanitizeLocale(locale));
 }

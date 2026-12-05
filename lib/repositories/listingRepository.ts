@@ -4,6 +4,7 @@ import { listingLeads, listingMedia, listingReviews, listings } from '@/lib/db/s
 import { MOCK_LISTINGS, type MockListing } from '@/lib/data/mockListings';
 import type { ListingWorkflowStatus } from '@/lib/utils/listingStatus';
 import { pendingCountSql } from '@/lib/listings/pending-statuses';
+import { PUBLIC_CACHE_TAGS, invalidatePublicCache } from '@/lib/cache/public-cache';
 
 export interface AdminListingFilters {
   status?: string | null;
@@ -221,6 +222,7 @@ export async function updateListingStatus(
   }
 
   await db.update(listings).set(set).where(eq(listings.id, id));
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.listings);
 
   return { success: true, source: 'db' as const };
 }

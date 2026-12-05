@@ -12,6 +12,7 @@ import { listingMedia, listings } from '@/lib/db/schema';
 import { notifyOwner, SITE_URL } from '@/lib/telegram/notify-owner';
 import { attributionLine, type Attribution } from '@/lib/analytics/attribution';
 import { recordLeadSource } from '@/lib/analytics/attribution-server';
+import { PUBLIC_CACHE_TAGS, invalidatePublicCache } from '@/lib/cache/public-cache';
 
 type ListingInsert = typeof listings.$inferInsert;
 
@@ -48,6 +49,8 @@ export async function createListing(
       sortOrder: index,
     });
   }
+
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.listings);
 
   if (options.analyze !== false) {
     // Fire-and-forget: AI analysis via DeepSeek

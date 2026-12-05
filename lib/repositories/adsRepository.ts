@@ -1,6 +1,8 @@
-import { and, desc, eq, gte, isNull, lte, or, sql } from 'drizzle-orm';
+import { unstable_cache } from 'next/cache';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import { db, dbAvailable } from '@/lib/db';
 import { ads } from '@/lib/db/schema';
+import { PUBLIC_CACHE_SECONDS, PUBLIC_CACHE_TAGS, invalidatePublicCache } from '@/lib/cache/public-cache';
 
 export const AD_FORMATS = ['image', 'gif', 'video'] as const;
 export type AdFormat = (typeof AD_FORMATS)[number];
@@ -48,13 +50,25 @@ export async function getAdById(id: number) {
   }
 }
 
-// Public: active ads for a placement whose schedule window includes now.
-// Must NEVER throw — a missing/empty ads table must not break a public page.
-export async function getActiveAdsByPlacement(placement: string) {
-  if (!dbAvailable || !db) return [];
-  const now = new Date();
-  try {
-    return await db
+/** Active ad of a placement as stored in the public cache — dates as ISO strings (cache is JSON). */
+interface CachedActiveAd {
+  id: number;
+  format: string;
+  mediaUrl: string;
+  targetUrl: string;
+  altText: string | null;
+  placement: string;
+  startsAt: string | null;
+  endsAt: string | null;
+}
+
+// TASK-0569: one cached list per placement (10 min, tag `public-ads`). Ad writes below expire the
+// tag, so switching an ad off in dashboard/reklamlar removes it on the next request. The schedule
+// window and the random pick run per request, outside the cache.
+const cachedActiveAdsByPlacement = unstable_cache(
+  async (placement: string): Promise<CachedActiveAd[]> => {
+    if (!dbAvailable || !db) return [];
+    const rows = await db
       .select({
         id: ads.id,
         format: ads.format,
@@ -62,20 +76,52 @@ export async function getActiveAdsByPlacement(placement: string) {
         targetUrl: ads.targetUrl,
         altText: ads.altText,
         placement: ads.placement,
+        startsAt: ads.startsAt,
+        endsAt: ads.endsAt,
       })
       .from(ads)
-      .where(
-        and(
-          eq(ads.placement, placement),
-          eq(ads.isActive, true),
-          or(isNull(ads.startsAt), lte(ads.startsAt, now)),
-          or(isNull(ads.endsAt), gte(ads.endsAt, now))
-        )
-      )
-      .orderBy(sql`random()`);
+      .where(and(eq(ads.placement, placement), eq(ads.isActive, true)))
+      .orderBy(ads.id);
+    return rows.map((row) => ({
+      ...row,
+      startsAt: row.startsAt ? row.startsAt.toISOString() : null,
+      endsAt: row.endsAt ? row.endsAt.toISOString() : null,
+    }));
+  },
+  ['public-ads:placement'],
+  { revalidate: PUBLIC_CACHE_SECONDS, tags: [PUBLIC_CACHE_TAGS.ads] }
+);
+
+// Public: active ads for a placement whose schedule window includes now, in random order.
+// Must NEVER throw — a missing/empty ads table must not break a public page.
+export async function getActiveAdsByPlacement(placement: string) {
+  if (!(AD_PLACEMENTS as readonly string[]).includes(placement)) return [];
+  let rows: CachedActiveAd[];
+  try {
+    rows = await cachedActiveAdsByPlacement(placement);
   } catch {
+    // Table may not exist yet (migration not run) — degrade to empty.
     return [];
   }
+  const now = Date.now();
+  const live = rows.filter(
+    (ad) =>
+      (!ad.startsAt || new Date(ad.startsAt).getTime() <= now) &&
+      (!ad.endsAt || new Date(ad.endsAt).getTime() >= now)
+  );
+  // Fisher–Yates: rotation per request, as before (was ORDER BY random()).
+  for (let i = live.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [live[i], live[j]] = [live[j], live[i]];
+  }
+  return live.map(({ id, format, mediaUrl, targetUrl, altText, placement: slot }) => ({
+    id,
+    format,
+    mediaUrl,
+    targetUrl,
+    altText,
+    placement: slot,
+  }));
 }
 
 function toDate(value?: string | null): Date | null {
@@ -101,6 +147,7 @@ export async function createAd(input: AdInput) {
       endsAt: toDate(input.endsAt),
     })
     .returning({ id: ads.id });
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.ads);
   return row;
 }
 
@@ -120,12 +167,14 @@ export async function updateAd(id: number, input: Partial<AdInput>) {
   if (input.endsAt !== undefined) setData.endsAt = toDate(input.endsAt);
 
   await db.update(ads).set(setData).where(eq(ads.id, id));
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.ads);
   return { success: true, source: 'db' as const };
 }
 
 export async function deleteAd(id: number) {
   if (!dbAvailable || !db) return { success: true, source: 'mock' as const };
   await db.delete(ads).where(eq(ads.id, id));
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.ads);
   return { success: true, source: 'db' as const };
 }
 
