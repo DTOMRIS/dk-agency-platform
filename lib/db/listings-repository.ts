@@ -229,9 +229,18 @@ export interface PublicShowcaseFilters {
   maxPrice: number | null;
 }
 
+/**
+ * TASK-0570 (security): what an anonymous visitor may see of a listing. Same rule as the public
+ * GET /api/listings/[id] (TASK-0499): no owner e-mail, no buyer leads, no review notes. The owner
+ * phone stays — it is the public WhatsApp contact button on the showcase.
+ */
+export function toPublicListing(listing: MockListing): MockListing {
+  return { ...listing, email: '', leads: [], reviewNotes: [] };
+}
+
 const cachedPublicShowcaseListings = unstable_cache(
-  (filters: PublicShowcaseFilters, locale: ContentLocale) =>
-    getListings(
+  async (filters: PublicShowcaseFilters, locale: ContentLocale) => {
+    const rows = await getListings(
       {
         type: filters.type,
         sector: filters.sector,
@@ -242,13 +251,15 @@ const cachedPublicShowcaseListings = unstable_cache(
         maxPrice: filters.maxPrice,
       },
       locale
-    ),
+    );
+    return rows.map(toPublicListing);
+  },
   ['public-listings:showcase'],
   LISTINGS_CACHE
 );
 
 /**
- * Public showcase list (status `showcase_ready` only). Results are MockListing objects whose dates
+ * Public showcase list (status `showcase_ready` only, PII stripped by toPublicListing). Results are MockListing objects whose dates
  * are ISO strings already (mapDbListing), so the JSON cache round-trip does not change them.
  */
 export async function getPublicShowcaseListings(filters: PublicShowcaseFilters, locale?: string) {

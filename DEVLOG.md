@@ -1,5 +1,10 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-05 — TASK-0570: ictimai elan API-sında şəxsi məlumat sızması
+- Tapıntı (TASK-0569 yoxlamasında): `app/api/listings/route.ts` ictimai dalı istənilən `status`-u qəbul edirdi → girişsiz `?status=submitted` 20 təsdiqlənməmiş elanı telefon/e-poçt/leads/rəy qeydləri ilə qaytarırdı. Vitrin siyahısında da `mapDbListing` e-poçt, leads, rəy qeydlərini verirdi.
+- Həll: ictimai dal yalnız `showcase_ready`, qalan status → 403 (admin `scope=admin`, sahib `scope=owner` istifadə edir). `toPublicListing` (lib/db/listings-repository.ts) TASK-0499 detal qaydası ilə eyni: e-poçt boş, leads/reviewNotes boş; keşə də PII girmir.
+- `/haberler/[slug]?preview=true` yalnız admin sessiyası ilə qaralama göstərir; cookie yalnız parametr olanda oxunur.
+
 ## 2026-12-05 — TASK-0569: ictimai məlumat keşi (Neon 7/24 oyaq idi)
 - Ölçmə (sahib, pg_stat_statements 63.5 saat): ads 13 364, xəbər siyahısı 8 991 + 3 855, listings 3 855. Say `/haberler/[slug]`-ın dəqiqədə ~1 açılmasına uyğundur (bot): slug sorğusu 2 dəfə (metadata + səhifə), related, son elanlar, 2 reklam yeri.
 - Kök səbəb: `app/layout.tsx` `getLocale()` → bütün səhifələr dinamikdir; route ISR işləmir. Həll veri qatında: `lib/cache/public-cache.ts` + repository-lərdə `unstable_cache`, yazma nöqtələrində `revalidateTag(tag, { expire: 0 })` (Next 16.4 mənbəsində yoxlanıldı: expired teq → növbəti oxu DB-dən).
