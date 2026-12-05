@@ -18,8 +18,12 @@ export const dynamic = 'force-dynamic';
 
 /** Drafts per writing slot: three slots share the daily cap of 30 (pipeline-sql DAILY_SYNTHESIS_CAP). */
 const SLOT_CAP = 10;
-/** Stop starting new AI attempts after this; one attempt is ≤ 2 DeepSeek calls (~6 s typical). */
-const CALL_BUDGET_MS = 90_000;
+/**
+ * Stop starting new AI attempts after this; one attempt is ≤ 2 DeepSeek calls (6–30 s). TASK-0572: the clustering
+ * call alone takes ~40 s and an attempt can overrun the budget, so 90 s made the first live call (05.12 18:00)
+ * last ~2.5 min and the cron got no usable answer; 50 s keeps a call well under the proxy timeout.
+ */
+const CALL_BUDGET_MS = 50_000;
 const CALL_MAX_ATTEMPTS = 14;
 
 export async function GET(request: NextRequest): Promise<NextResponse> {

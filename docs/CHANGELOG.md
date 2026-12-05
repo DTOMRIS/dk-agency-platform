@@ -1,5 +1,7 @@
 # CHANGELOG
 
+- `TASK-0572` fix(news): **yazma turu 10 əvəzinə 4 qaralamada dayanırdı** — 05.12 18:00 ilk canlı tur: 1-ci çağırış ~2,5 dəq çəkdi (klaster ~40 s + 90 s büdcə aşıldı), cron cavab ala bilmədi və 2–4-cü çağırışlar olmadı → 10 əvəzinə 4 qaralama. Çağırış büdcəsi 90 → 50 s; 502/503/504 (proxy səbri bitdi, iş yox) turu bitirmir — 60 s gözləyib növbəti çağırış. Cron çıxışı `~/logs/news-synthesize.log`-a da yazılır (hPanel yalnız son run-ı göstərir). Hostinger-də dəyişiklik lazım deyil.
+
 - `TASK-0571` fix(news): **xəbər yazma turları vaxtında** — GitHub cədvəli turları 7–9 saat gecikdirirdi (18:00 turu gecə 01:45-də) və 01.12-dən gündə 1 tur qalmışdı (sahibə 24–28 əvəzinə 7–15 qaralama). Turlar Hostinger cron-a köçdü: Bakı 09:00 / 13:00 / 18:00, hər turda ≤ 10 qaralama (gündə 30). **Eyni hadisə = bir qaralama:** yazmadan əvvəl DeepSeek başlıqları (bütün dillər) hadisəyə görə qruplaşdırır — La Quzu yanğını 4 qaralama əvəzinə 1, artıq təsdiqlənmiş hadisənin yeni xəbəri yenidən göndərilmir. 30 günlük replay: sahibin «Təkrar» rəddlərinin 5/6-sı tutulur. Actions: −2 run/gün. **Hostinger-də saatlıq cron əlavə edilməlidir** (docs/tasks/TASK-0571.md).
 
 - `TASK-0567` chore(news): **xəbər toplama Hostinger cron-a köçdü** — `scripts/cron/news-collect.mjs` (CRON_SECRET saytın öz env-indən), GitHub `news-collect.yml` cədvəli söndürüldü (~360 dəq/ay qənaət).
