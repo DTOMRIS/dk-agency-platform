@@ -35,6 +35,12 @@ const FIXTURES: Fixture[] = [
   },
   { title: 'Bakıdakı kafelərində menyu qiymətləri dəyişdi', pass: true },
   { title: 'Azərbaycana gələn turistlərin sayı 20% artıb', url: 'https://apa.az/x', pass: true },
+  // --- TASK-0573: restaurant guides / awards (real headlines, 03–05.12.2026) ---
+  { title: 'Michelin Rehberi Türkiye 2027 açıklandı', pass: true },
+  { title: "MICHELIN Rehberi'nde Türkiye için yeni dönem: 286 restoran listeye girdi, 19'u yıldız aldı", pass: true },
+  { title: "Kapadokya'nın ACE Restaurant'ı MICHELIN gastronomi dünyasına damga vurdu", pass: true },
+  { title: 'Bakıdan iki restoran “Gault&Millau” siyahısında', pass: true },
+  { title: 'Michelin lastik fiyatlarına zam geldi', pass: false },
   // --- Turkish: should pass ---
   {
     title: 'İstanbul restoranlardaki fiyat artışı sürüyor',
@@ -92,6 +98,15 @@ const FIXTURES: Fixture[] = [
   },
 ];
 
+// TASK-0573: a Michelin guide story must outrank routine agency items (stored 5–7 → behind 409 signals).
+const michelin = scoreNewsItem(
+  "MICHELIN Rehberi'nde Türkiye için yeni dönem: 286 restoran listeye girdi, 19'u yıldız aldı", '', NEUTRAL,
+);
+if (michelin < 15) {
+  console.log(`FAIL Michelin guide story scored ${michelin}, expected ≥ 15`);
+  process.exitCode = 1;
+}
+
 let failures = 0;
 for (const f of FIXTURES) {
   const score = scoreNewsItem(f.title, f.summary ?? '', f.url ?? NEUTRAL);
@@ -104,4 +119,4 @@ for (const f of FIXTURES) {
 }
 
 console.log(`\n${FIXTURES.length - failures}/${FIXTURES.length} fixtures OK`);
-process.exit(failures === 0 ? 0 : 1);
+process.exit(failures === 0 && !process.exitCode ? 0 : 1);
