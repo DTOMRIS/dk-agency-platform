@@ -23,6 +23,7 @@ import { normalizeLocale, withLocale } from '@/i18n/config';
 import { localeUrl } from '@/lib/seo/structured-data';
 import { TELEGRAM_HANDLE, TELEGRAM_URL } from '@/lib/contact-channels';
 import { getBlogPostDetail } from '@/lib/db/blog-repository';
+import { getServerMemberSession } from '@/lib/members/server-session';
 import { getLatestShowcaseListings } from '@/lib/db/listings-repository';
 import { getToolkitEntries } from '@/lib/news/toolkit-catalog';
 import { newsCategoryCoverAbsolute } from '@/lib/news/category-covers';
@@ -169,7 +170,9 @@ export default async function HaberDetailPage({
 }) {
   const { slug } = await params;
   const sp = await searchParams;
-  const isPreview = sp.preview === 'true';
+  // TASK-0570 (security): `?preview=true` shows drafts / rejected articles — admins only. For anyone
+  // else the flag is ignored and the public (approved, cached) article is served.
+  const isPreview = sp.preview === 'true' && (await getServerMemberSession()).plan === 'admin';
   const locale = normalizeLocale(await getLocale());
   const article = await getNewsArticleBySlug(slug, locale, isPreview);
 

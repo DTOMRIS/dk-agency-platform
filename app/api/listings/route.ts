@@ -1,7 +1,7 @@
 import { and, eq, ne } from 'drizzle-orm';
 import { NextRequest, NextResponse } from 'next/server';
 import { db, dbAvailable } from '@/lib/db';
-import { getListings, getPublicShowcaseListings } from '@/lib/db/listings-repository';
+import { getPublicShowcaseListings } from '@/lib/db/listings-repository';
 import { PUBLIC_API_CACHE_CONTROL } from '@/lib/cache/public-cache';
 import { getAdminListings, getOwnerListings } from '@/lib/repositories/listingRepository';
 import { listings } from '@/lib/db/schema';
@@ -62,44 +62,38 @@ export async function GET(request: NextRequest) {
 
   const locale = searchParams.get('locale') || 'az';
 
-  // TASK-0569: the anonymous showcase read (default status) is served from the public cache and
-  // may be cached by a CDN for a short time. Any other status filter stays uncached and private.
-  if (!status || status === 'showcase_ready') {
-    const toPrice = (value: string | null) => {
-      const n = value ? Number(value) : NaN;
-      return Number.isFinite(n) ? n : null;
-    };
-    const showcaseResults = await getPublicShowcaseListings(
-      {
-        type: type || null,
-        sector: sector || null,
-        city: city || null,
-        showcase,
-        minPrice: toPrice(minPrice),
-        maxPrice: toPrice(maxPrice),
-      },
-      locale
-    );
+  // TASK-0570 (security): anonymous callers may only read the public showcase. Any other status
+  // filter (`submitted`, `draft`, `rejected` …) used to return unapproved listings with the owner's
+  // phone, e-mail, buyer leads and review notes to anyone. Admins use `scope=admin`, owners
+  // `scope=owner`.
+  if (status && status !== 'showcase_ready') {
     return NextResponse.json(
-      { success: true, data: showcaseResults, source: dbAvailable ? 'db' : 'mock' },
-      { headers: { 'Cache-Control': PUBLIC_API_CACHE_CONTROL } }
+      { success: false, error: 'Bu status yalnız admin üçün açıqdır.' },
+      { status: 403 }
     );
   }
 
-  const results = await getListings(
+  // TASK-0569: the anonymous showcase read is served from the public cache and may be cached by a
+  // CDN for a short time. TASK-0570: the result carries no e-mail, leads or review notes.
+  const toPrice = (value: string | null) => {
+    const n = value ? Number(value) : NaN;
+    return Number.isFinite(n) ? n : null;
+  };
+  const showcaseResults = await getPublicShowcaseListings(
     {
-      type,
-      sector,
-      city,
-      status: status || 'showcase_ready',
-      showcase: showcase || undefined,
-      minPrice: minPrice ? Number(minPrice) : undefined,
-      maxPrice: maxPrice ? Number(maxPrice) : undefined,
+      type: type || null,
+      sector: sector || null,
+      city: city || null,
+      showcase,
+      minPrice: toPrice(minPrice),
+      maxPrice: toPrice(maxPrice),
     },
     locale
   );
-
-  return NextResponse.json({ success: true, data: results, source: dbAvailable ? 'db' : 'mock' });
+  return NextResponse.json(
+    { success: true, data: showcaseResults, source: dbAvailable ? 'db' : 'mock' },
+    { headers: { 'Cache-Control': PUBLIC_API_CACHE_CONTROL } }
+  );
 }
 
 export async function POST(request: NextRequest) {

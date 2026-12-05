@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `TASK-0570` fix(security): girişsiz `GET /api/listings?status=submitted` (və istənilən başqa status) təsdiqlənməmiş elanları sahibin telefonu və e-poçtu ilə qaytarırdı — indi 403; ictimai vitrin siyahısında e-poçt, maraqlanan alıcılar (leads) və rəy qeydləri yoxdur (detal səhifəsi ilə eyni qayda, telefon WhatsApp düyməsi üçün qalır). `/haberler/[slug]?preview=true` qaralamanı yalnız admin-ə göstərir, başqaları üçün parametr nəzərə alınmır.
+
 - `TASK-0569` perf(db): ictimai xəbər, elan və reklam oxunuşları 10 dəqiqəlik server keşindədir (`unstable_cache`, teq: `public-news` / `public-listings` / `public-ads`); admin dəyişikliyi (təsdiq, redaktə, reklam söndürmə, elan statusu) teqi dərhal sıfırlayır. Eyni xəbər səhifəsi: 1-ci açılış 6 sorğu, sonrakılar 0. Önizləmə, admin və owner oxunuşları keşə girmir. Məqsəd: Neon compute gecə yatsın (~19 $ → 3–5 $/ay). Layout/middleware dəyişməyib.
 
 - `TASK-0568` design(news): kompakt Sektor Nəbzi başlığı, manşet + dörd son xəbər, təkrarsız kiçik şəkilli axın və 12-lik «Daha çox xəbər yüklə»; uzun səhifə düymələri və təkrarlanan trend zolağı çıxarıldı. Xəbərlərdə avtomatik KAZAN sualı açılmır. Dörd dil; tarix sırası və arxiv keçidləri saxlanılır.
