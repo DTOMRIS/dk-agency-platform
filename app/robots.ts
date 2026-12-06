@@ -23,6 +23,13 @@ const AI_CRAWLERS = [
 ];
 
 /**
+ * TASK-0574: Google's non-search crawler (research / product crawls, not Google Search — Googlebot is
+ * separate and stays allowed). It made ~1.1k requests a day, two thirds of all crawler traffic, and kept
+ * the database awake at night.
+ */
+const BLOCKED_CRAWLERS = ["GoogleOther", "GoogleOther-Image", "GoogleOther-Video"];
+
+/**
  * TASK-0474: private sections (login-gated, redirect to /auth/login) are disallowed for every
  * locale. Account / email-token / placeholder pages are NOT disallowed here on purpose — they
  * carry `noindex` in their layout, and crawlers must be able to fetch them to see it.
@@ -32,6 +39,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       { userAgent: "*", allow: "/", disallow: DISALLOW },
       { userAgent: AI_CRAWLERS, allow: "/", disallow: DISALLOW },
+      { userAgent: BLOCKED_CRAWLERS, disallow: "/" },
     ],
     sitemap: "https://dkagency.com.tr/sitemap.xml",
     host: "https://dkagency.com.tr",

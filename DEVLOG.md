@@ -1,5 +1,11 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-06 — TASK-0574: Neon gecə yatsın — keş 24 saat, GoogleOther bağlı
+- Ölçmə: `get_branch_consumption` saatlıq — 03.12-dən 06.12-yə qədər hər saat ~900 CU-s (deploy-dan əvvəl də, sonra da). TASK-0569 sorğuları azaldıb (16 dəqiqədə 22 xəbər, 6 reklam), amma 5 dəqiqəlik boşluq yaranmır.
+- hPanel Analitik (24 saat): 8,6k sorğu, gecə də ~100 ziyarətçi/30 dəq; ölkə: ABŞ 45%, Çin 15%, Sinqapur 10%. IP `129.153.181.255` (Oracle Cloud) 923 sorğu; AI tarayıcıları: GoogleOther 1,1k, OAI-SearchBot 316, ClaudeBot 97.
+- Həll: `PUBLIC_CACHE_SECONDS` 600 → 86 400 (bütün yazma yolları teqi sıfırlayır — Telegram təsdiqi `approveNewsArticle` → `updateNewsArticleAdmin` daxil); `robots.ts`-də GoogleOther qrupu `Disallow: /`. IP bloku sahibin cavabını gözləyir.
+- Yoxlama: deploy-dan sonrakı ilk gecə saatlıq CU-s.
+
 ## 2026-12-05 — TASK-0573: vacib hadisə sıralamada yuxarı
 - Sahib: «Türkiyədə Michelin ulduzları açıqlandı, mənə bu xəbəri vermədin». Neon: 03–05.12 beş Michelin siqnalı (Dünya, Turizm Ajansı ×3, Haberler) toplanıb, `relevance_score` 5–7; açıq növbədə 409 siqnal yuxarıda, tur başına ~10 qaralama → heç vaxt çatmırdı. Səbəb: lüğətdə «michelin» yox, çox mənbə önəm sayılmır.
 - Həll: `AWARD_TITLE_WEIGHTS` (yalnız başlıq), Michelin bələdçi adları CORE-da; `eventRank` = ən yaxşı bal + 3 × (mənbə − 1), maks. +9; `synthesize` siqnalları yaddaşda yenidən ballayır (max(köhnə, yeni)), DB-yə yazmır.
