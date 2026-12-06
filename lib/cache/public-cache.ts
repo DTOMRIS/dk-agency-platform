@@ -14,7 +14,14 @@
  */
 import { revalidateTag } from 'next/cache';
 
-export const PUBLIC_CACHE_SECONDS = 600;
+/**
+ * TASK-0574: 24 h (was 10 min). Every write that changes public data expires the tag at once, so the TTL only
+ * bounds how long an unchanged page is served from memory. With 10 min the bots (GoogleOther, OAI-SearchBot,
+ * an Oracle Cloud IP every ~90 s; ~8.6k requests a day, around the clock) re-read the DB on almost every
+ * visit and the Neon compute never had the 5 idle minutes it needs to suspend (900 CU-s every hour,
+ * 03–06.12). Writes outside a Next.js request (manual backfill scripts) show up within this TTL.
+ */
+export const PUBLIC_CACHE_SECONDS = 86_400;
 
 export const PUBLIC_CACHE_TAGS = {
   news: 'public-news',
@@ -24,7 +31,7 @@ export const PUBLIC_CACHE_TAGS = {
 
 /**
  * Cache-Control for anonymous public JSON (GET /api/news, showcase GET /api/listings). Kept short
- * (60 s) so a CDN in front cannot hold an admin change for the full 10 minutes; the server-side
+ * (60 s) so a CDN in front cannot hold an admin change for long; the server-side
  * data cache above does the real work. Never send this on admin / owner / error responses.
  */
 export const PUBLIC_API_CACHE_CONTROL = 'public, max-age=0, s-maxage=60, stale-while-revalidate=60';

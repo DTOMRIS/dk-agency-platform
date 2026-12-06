@@ -62,7 +62,7 @@ interface CachedActiveAd {
   endsAt: string | null;
 }
 
-// TASK-0569: one cached list per placement (10 min, tag `public-ads`). Ad writes below expire the
+// TASK-0569: one cached list per placement (PUBLIC_CACHE_SECONDS, tag `public-ads`). Ad writes below expire the
 // tag, so switching an ad off in dashboard/reklamlar removes it on the next request. The schedule
 // window and the random pick run per request, outside the cache.
 const cachedActiveAdsByPlacement = unstable_cache(

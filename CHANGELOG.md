@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `TASK-0574` perf(db): **ictimai məlumat keşi 10 dəq → 24 saat, GoogleOther bağlandı** — Neon 03–06.12 hər saat 900 CU-s (0,25 CU fasiləsiz) işləyib, gecə də yatmayıb: botlar (gündə ~8,6k sorğu, gecə-gündüz; GoogleOther 1,1k, bir Oracle Cloud IP ~90 s-dən bir) 10 dəqiqəlik keşdən sonra demək olar hər ziyarətdə DB-ni oxuyurdu. Hər yazma (xəbər təsdiqi, reklam, elan) keşi teqlə dərhal sıfırladığı üçün 24 saat köhnə məzmun göstərmir. `robots.txt`: GoogleOther (Google Axtarış deyil) `Disallow: /`; Googlebot, ChatGPT/Claude/Perplexity açıq qalır.
+
 - `TASK-0573` fix(news): **vacib sektor hadisəsi növbədə itmirdi** — Michelin Türkiyə 2027 bələdçisi (286 restoran, 19 ulduz; 03.12, 5 mənbə) 5–7 bal alıb 409 siqnalın arxasında qalmışdı və heç bir tura düşmədi. İndi: (1) başlıqda Michelin / Bib Gourmand / World's 50 Best / Gault&Millau +6…+10 bal (yalnız başlıq — xülasədə «Michelin ulduzlu aşpaz» adi otel xəbərini qaldırmır); (2) eyni hadisəni verən hər əlavə mənbə +3 (maks. +9); (3) növbədəki köhnə siqnallar sıralamada bugünkü lüğətlə yenidən ballanır (DB yazılmır). Canlı havuzda quru sıralama: Michelin xəbərləri 396-cı yerdən 3, 4, 7, 10-cu yerə.
 
 - `TASK-0572` fix(news): **yazma turu 10 əvəzinə 4 qaralamada dayanırdı** — 05.12 18:00 ilk canlı tur: 1-ci çağırış ~2,5 dəq çəkdi (klaster ~40 s + 90 s büdcə aşıldı), cron cavab ala bilmədi və 2–4-cü çağırışlar olmadı → 10 əvəzinə 4 qaralama. Çağırış büdcəsi 90 → 50 s; 502/503/504 (proxy səbri bitdi, iş yox) turu bitirmir — 60 s gözləyib növbəti çağırış. Cron çıxışı `~/logs/news-synthesize.log`-a da yazılır (hPanel yalnız son run-ı göstərir). Hostinger-də dəyişiklik lazım deyil.
