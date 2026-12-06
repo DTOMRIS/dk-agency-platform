@@ -9,7 +9,7 @@ import { useEffect, useRef } from 'react';
 
 type Flake = { x: number; y: number; size: number; speed: number; sway: number; phase: number; spin: number; alpha: number; kind: number };
 
-/** Six-armed crystal: blue-grey outline under a white core so it reads on the cream (#F6F1E9) background. */
+/** Six-armed crystal: white core with a thin icy-blue edge so it reads on the cream (#F6F1E9) background. */
 function crystalSprite(kind: number) {
   const sprite = document.createElement('canvas');
   sprite.width = sprite.height = 64;
@@ -30,10 +30,15 @@ function crystalSprite(kind: number) {
     }
     ctx.stroke();
   };
-  for (const [color, width] of [['rgba(110,152,180,0.9)', 4.2], ['#ffffff', 1.8]] as const) {
+  // TASK-0579: the grey outline read as grey snow (owner: «kar gri»). Now: a thin icy-blue edge with a soft
+  // blue glow, then a white core — white snow that still shows on the cream background.
+  ctx.shadowColor = 'rgba(80,160,225,0.55)';
+  ctx.shadowBlur = 4;
+  for (const [color, width] of [['#a9d8f5', 3.6], ['#ffffff', 2.2]] as const) {
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
     for (let i = 0; i < 6; i++) { ctx.save(); ctx.rotate((i * Math.PI) / 3); arm(); ctx.restore(); }
+    ctx.shadowBlur = 0;
   }
   return sprite;
 }
@@ -67,7 +72,7 @@ export default function WinterSnow() {
           x: Math.random() * width, y: Math.random() * height,
           size: 13 + depth * 7 + Math.random() * 4, speed: 14 + depth * 10 + Math.random() * 6,
           sway: 6 + depth * 3, phase: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.6, alpha: 0.45 + depth * 0.18, kind: i % 3,
+          spin: (Math.random() - 0.5) * 0.6, alpha: 0.55 + depth * 0.12, kind: i % 3, // TASK-0579: lighter so text under a flake stays readable
         };
       });
     };
