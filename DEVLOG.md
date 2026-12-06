@@ -1,5 +1,10 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-06 — TASK-0578: qış qarı
+- Sahib: «siteye kar yağsın … sayfayı ağırlaştırmasın … yuvarlak değil». TQTA-dakı `WinterSeason` əsasən dairəvi parıltı çəkir; burada yalnız kristal (3 növ sprite, bir dəfə çəkilir).
+- `PublicChrome`-a qoşuldu (qorunan fayl deyil); `LazyWinterSnow` mövsüm + reduced-motion + idle yoxlayır, sonra 1,3 KB-lıq chunk yüklənir.
+- Krem fonda ağ qar görünmür — mavi-boz kontur + ağ nüvə. İlk ölçü (9–19 px) çox xırda idi, 13–31 px-ə böyüdüldü.
+
 ## 2026-12-06 — TASK-0577: taslaq blog yazıları ictimai idi
 - 3 yeni yazı (franchise qanunu, Michelin, paxlava) sahibin baxışı üçün panelə `draft` kimi əlavə olundu (id 164–166); `/blog/<slug>` onları 200 ilə göstərdi. `getBlogPostDetail` statusu yoxlamırdı (əvvəllər taslaq 150 də açıq idi).
 - Düzəliş: detail sorğusuna `status = 'published'`. DB: published 43, draft 3, NULL yoxdur.

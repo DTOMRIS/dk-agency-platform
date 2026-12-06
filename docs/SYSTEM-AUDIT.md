@@ -1,7 +1,7 @@
 # DK Agency — System Audit (CANLI)
 
 > Avtomatik: `node scripts/generate-audit.mjs` | Hər PR-ın DoD-una daxil.
-> Son güncəlləmə: 2026-12-06 11:32:44 | Branch: fix/TASK-0577-blog-drafts-private | c7f61708
+> Son güncəlləmə: 2026-12-06 16:01:13 | Branch: feat/TASK-0578-winter-snow | 69f057c8
 
 ## Route İnventarı
 | Kateqoriya | Say |
@@ -43,10 +43,10 @@ AI Insight bağlı səhifə: **9**
 ## ENV (.env.local)
 | Key | Status |
 |-----|--------|
-| DEEPSEEK_API_KEY | ❌ |
+| DEEPSEEK_API_KEY | ✅ |
 | GEMINI_API_KEY | ❌ Yoxdur / İstifadə edilmir (DeepSeek/Claude aktiv) |
 | ANTHROPIC_API_KEY | ⚠️ fallback yox |
-| SMTP_USER | ❌ |
+| SMTP_USER | ✅ |
 
 ## Email Backend
 | Komponent | Status |
@@ -54,7 +54,7 @@ AI Insight bağlı səhifə: **9**
 | Provider | ✅ Hostinger SMTP (nodemailer) |
 | Templates | ✅ lib/email/templates.ts |
 | Routes | ✅ 11 API route sendEmail() |
-| SMTP_USER | ⚠️ boş → console.log mock |
+| SMTP_USER | ✅ .env.local-da dolu |
 
 ## Fatura OCR
 | Komponent | Status |
