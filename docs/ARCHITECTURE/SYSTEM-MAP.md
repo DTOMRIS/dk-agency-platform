@@ -1,14 +1,14 @@
 # DK Agency — Sistem xəritəsi (avtomatik)
 
-> `node scripts/generate-system-map.mjs` · 2026-12-06 · perf/TASK-0574-cache-ttl-bots · 6c54302b
+> `node scripts/generate-system-map.mjs` · 2026-12-06 · feat/TASK-0575-subscribe-books-social · 7a6d9ff8
 > **Qayda (Doğan 10.10.2026):** səhifəyə toxunmazdan əvvəl bu faylı oxu. Eyni işi görən başqa səhifə / komponent varsa, düzəlişi ORADA və ya ortaq komponentdə et — yeni yamaq yazma. İş bitəndə xəritəni yenidən yarat.
 
 ## Xülasə
-- Ünvan: **137** (həqiqi səhifə 123, yönləndirmə 10, güzgü 4) · page faylı 253
-- Dizayn (həqiqi səhifələr): v2 **102** · köhnə **0** · qarışıq **0** · işarəsiz 21
+- Ünvan: **138** (həqiqi səhifə 124, yönləndirmə 10, güzgü 4) · page faylı 255
+- Dizayn (həqiqi səhifələr): v2 **103** · köhnə **0** · qarışıq **0** · işarəsiz 21
 - Geri düyməsi yoxdur: **0** səhifə
 - API: **118** route · yoxlanmamış qorumasız: **0** · qəsdən ictimai (səbəbli): 34
-- Sənəd: 65 (+ 409 tapşırıq kartı)
+- Sənəd: 65 (+ 410 tapşırıq kartı)
 
 ## Eyni işi görən yerlər (dublikat riski)
 | İş | Səhifələr | Komponentlər | API |
@@ -69,7 +69,7 @@ Cəmi **9**. Silməzdən əvvəl dinamik import / string ilə çağırış yoxla
 ## Səhifələr — bölmə üzrə
 Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 = krem + Inter + inner/v2 tokenləri; köhnə = navy/gold/serif/boz fon) · **Giriş** · **Geri** · **AZ** = faylda sabit Azərbaycan mətni (i18n olmalıdır).
 
-### İctimai səhifələr — 26 ünvan (v2 14 · köhnə 0 · qarışıq 0)
+### İctimai səhifələr — 27 ünvan (v2 15 · köhnə 0 · qarışıq 0)
 | Ünvan | Növ | Dizayn | Giriş | Geri | AZ | Əsas komponent |
 |---|---|---|---|---|---|---|
 | `/` | səhifə | v2 | — | ✓ |  | ads/AdSlot.tsx, home/v2/HomeV2.tsx, home/v2/homeV2.module.css |
@@ -83,6 +83,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `/haqqimizda` | səhifə | v2 | — | ✓ |  | home/v2/homeV2.module.css, home/v2/font.ts, inner/InnerParts.tsx |
 | `/is-elanlari` | səhifə | v2 | — | ✓ |  | jobs/JobsPage.tsx, inner/PageBack.tsx |
 | `/kazan-ai` | səhifə | v2 | — | ✓ |  | kazan-ai/KazanAiChatClient.tsx, inner/PageBack.tsx |
+| `/kitablar` | səhifə | v2 | — | ✓ |  | books/BooksPage.tsx |
 | `/listings` | → /ilanlar | — | — | ✗ |  |  |
 | `/news` | → /haberler | — | — | ✗ |  |  |
 | `/pricing` | səhifə | v2 | — | ✓ |  | pricing/PricingPage.tsx, inner/PageBack.tsx |
@@ -304,10 +305,10 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/ADR/README.md` | Architecture Decision Records (ADR) | 2026-10-08 | 37 |
 | `docs/ADR/_TEMPLATE.md` | ADR-NNNN: {Başlıq} | 2026-05-27 | 25 |
 | `docs/API-MAP.md` | API Map — DK Agency Platform | 2026-05-27 | 167 |
-| `docs/ARCHITECTURE/SYSTEM-MAP.md` | DK Agency — Sistem xəritəsi (avtomatik) | 2026-12-05 | 352 |
+| `docs/ARCHITECTURE/SYSTEM-MAP.md` | DK Agency — Sistem xəritəsi (avtomatik) | 2026-12-06 | 352 |
 | `docs/BLOG-CITATION-AUDIT.md` | Blog Atıf (Citation) Auditi — Tiered | 2026-06-06 | 73 |
 | `docs/BRAND-GUIDE.md` | DK Agency -- Marka Qaydalari | 2026-03-24 | 47 |
-| `docs/CHANGELOG.md` | CHANGELOG | 2026-12-05 | 674 |
+| `docs/CHANGELOG.md` | CHANGELOG | 2026-12-06 | 676 |
 | `docs/CLAUDE-DESIGN.md` | CLAUDE DESIGN | 2026-06-03 | 11 |
 | `docs/CODING-STANDARDS.md` | DK Agency -- Kod Yazma Qaydalari | 2026-03-24 | 35 |
 | `docs/DATA-MODEL.md` | DK Agency Data Model | 2026-05-27 | 147 |
@@ -331,7 +332,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/RUNBOOK.md` | RUNBOOK | 2026-09-13 | 67 |
 | `docs/SKILL-MATRIX.md` | DK Agency Skill Matrix (v1) | 2026-06-07 | 80 |
 | `docs/STATE.md` | STATE | 2026-11-30 | 384 |
-| `docs/SYSTEM-AUDIT.md` | DK Agency — System Audit (CANLI) | 2026-12-05 | 76 |
+| `docs/SYSTEM-AUDIT.md` | DK Agency — System Audit (CANLI) | 2026-12-06 | 76 |
 | `docs/TASK-CARD-TEMPLATE.md` | Task Card Template | 2026-03-26 | 15 |
 | `docs/TECH_DEBT.md` | Tech Debt Registry — DK Agency Platform | 2026-09-29 | 281 |
 | `docs/XEBER-TERCUME-SISTEMI.md` | Xəbər Tərcümə Sistemi — Texniki Sənəd | 2026-03-26 | 142 |

@@ -24,15 +24,15 @@ export function localeUrl(rawLocale: string | null | undefined, path: string): s
   return `${SITE_URL}${prefix}${clean}` || SITE_URL;
 }
 
-/** Owner-confirmed public profiles (same list as components/layout/SocialIcons.tsx, TASK-0513). */
-export const ORG_SAME_AS = [
-  'https://instagram.com/dkagency',
-  'https://linkedin.com/company/dkagency',
-  'https://facebook.com/dkagency',
-  'https://twitter.com/dkagency',
-  'https://youtube.com/@dkagency',
-  TELEGRAM_URL,
-];
+/**
+ * Public profiles. TASK-0575 (owner 2026-12-06): the old list guessed `/dkagency` handles — the Instagram one
+ * is someone else's (0 posts). Real accounts: Instagram @dkagencybaku, LinkedIn company/dkagency, Facebook page
+ * id 100075735679872. No Twitter/X or YouTube account.
+ */
+export const INSTAGRAM_URL = 'https://www.instagram.com/dkagencybaku/';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/dkagency';
+export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=100075735679872';
+export const ORG_SAME_AS = [INSTAGRAM_URL, LINKEDIN_URL, FACEBOOK_URL, TELEGRAM_URL];
 
 /** Founder Person @id — blog authors and the About page point here (TASK-0475). */
 export const FOUNDER_ID = `${SITE_URL}/haqqimizda#dogan-tomris`;

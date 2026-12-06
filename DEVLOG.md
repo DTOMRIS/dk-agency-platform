@@ -1,5 +1,13 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-06 — TASK-0575: abunəçi qutusu, /kitablar, sosial hesablar
+- Pazarlama araşdırması (`~/codelar/_arsiv/dk-pazarlama/reports/DK pazarlama ve rakip analizi.md`) + sahibin cavabları: abunəçi istəyirik (Telegram kanalında 5 nəfər), Instagram = @dkagencybaku, kitablar nağd / kartdan karta.
+- Neon: `email_preferences` 4 sətir, 1 bülleten abunəçisi. Forma yalnız footer-də idi; Telegram yan paneldə çılpaq «t.me/dkagenc» linki.
+- `SubscribeBox` (Telegram + e-poçt, `/api/newsletter/subscribe`, yeni mənbə `news_newsletter`) xəbər və blog yazısının içində; TASK-0542-nin «e-poçt qapısı yox» qaydası pozulmur — mətn bağlanmır, qutu könüllüdür.
+- `/kitablar` + kök mirror (L-038), `lib/books/tqta-books.ts` (tqta.az/kitablar 06.12 ilə yoxlanıb: Barista 62, Ofisiant 50, Növbə liderliyi 22, Restoran idarəetməsi 44 dərs, 59 AZN). Sifariş WhatsApp-la (`/api/leads/whatsapp` sayğacı).
+- `ORG_SAME_AS`: real hesablar (Instagram @dkagencybaku 1 448 izləyici, LinkedIn 115, Facebook səhifəsi).
+- Açıq: həftəlik e-poçt göndərişi (`/api/cron/weekly-digest`) heç yerdə planlaşdırılmayıb — yeni cron sahibin təsdiqi ilə; Footer-də sosial ikonlar (qorunan fayl); qurulma ili ziddiyyəti (ana səhifə 1986, llms.txt 2010, LinkedIn 2021).
+
 ## 2026-12-06 — TASK-0574: Neon gecə yatsın — keş 24 saat, GoogleOther bağlı
 - Ölçmə: `get_branch_consumption` saatlıq — 03.12-dən 06.12-yə qədər hər saat ~900 CU-s (deploy-dan əvvəl də, sonra da). TASK-0569 sorğuları azaldıb (16 dəqiqədə 22 xəbər, 6 reklam), amma 5 dəqiqəlik boşluq yaranmır.
 - hPanel Analitik (24 saat): 8,6k sorğu, gecə də ~100 ziyarətçi/30 dəq; ölkə: ABŞ 45%, Çin 15%, Sinqapur 10%. IP `129.153.181.255` (Oracle Cloud) 923 sorğu; AI tarayıcıları: GoogleOther 1,1k, OAI-SearchBot 316, ClaudeBot 97.

@@ -5,7 +5,7 @@ import { eq } from 'drizzle-orm';
 import { db, dbAvailable } from '@/lib/db';
 import { emailPreferences } from '@/lib/db/schema';
 
-type PreferenceSource = 'registration' | 'homepage_newsletter' | 'blog_newsletter';
+type PreferenceSource = 'registration' | 'homepage_newsletter' | 'blog_newsletter' | 'news_newsletter';
 
 interface SaveEmailPreferencesInput {
   email: string;
