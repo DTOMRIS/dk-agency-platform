@@ -1,5 +1,11 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-06 — TASK-0576: həftəlik bülleten + footer sosial
+- Sahib: «1 ekle, 2 ekle» (bülleten cron-u, footer ikonları). Qurulma ili: 2010 (məsləhətçilik), 1986 = sektora başlanğıc — kodda ziddiyyət yox, yalnız LinkedIn-də 2021 (sahib düzəldir).
+- `weekly-digest` əvvəl yalnız blog yazılarını göndərirdi, boş həftədə də «yeni yazı yoxdur» e-poçtu gedərdi, DB mətni HTML-escape olunmurdu. Gövdə `lib/email/weekly-digest.ts`-ə köçdü (test: `e2e/weekly-digest.test.ts`).
+- Cron skripti bazar ertəsindən başqa gün işləmir (`--now` istisna) — səhv cədvəl abunəçilərə hər gün yazmasın. Log: `~/logs/weekly-digest.log`.
+- hPanel-də cron işi merge-dən sonra əlavə olunur (skript canlı build-də olmalıdır).
+
 ## 2026-12-06 — TASK-0575: abunəçi qutusu, /kitablar, sosial hesablar
 - Pazarlama araşdırması (`~/codelar/_arsiv/dk-pazarlama/reports/DK pazarlama ve rakip analizi.md`) + sahibin cavabları: abunəçi istəyirik (Telegram kanalında 5 nəfər), Instagram = @dkagencybaku, kitablar nağd / kartdan karta.
 - Neon: `email_preferences` 4 sətir, 1 bülleten abunəçisi. Forma yalnız footer-də idi; Telegram yan paneldə çılpaq «t.me/dkagenc» linki.

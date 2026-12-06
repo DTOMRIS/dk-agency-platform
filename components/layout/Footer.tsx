@@ -7,6 +7,32 @@ import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import FloatingKazanWidget from '@/components/kazan-ai/FloatingKazanWidget';
 import { normalizeLocale, withLocale } from '@/i18n/config';
+import { Facebook, Instagram, Linkedin, Send } from 'lucide-react';
+import { FACEBOOK_URL, INSTAGRAM_URL, LINKEDIN_URL } from '@/lib/seo/structured-data';
+import { TELEGRAM_URL } from '@/lib/contact-channels';
+
+/** TASK-0576 (owner 2026-12-06): the real accounts, same list as structured data `sameAs`. */
+const SOCIAL = [
+  { name: 'Instagram', href: INSTAGRAM_URL, Icon: Instagram },
+  { name: 'Telegram', href: TELEGRAM_URL, Icon: Send },
+  { name: 'LinkedIn', href: LINKEDIN_URL, Icon: Linkedin },
+  { name: 'Facebook', href: FACEBOOK_URL, Icon: Facebook },
+] as const;
+
+function FooterSocial({ label }: { label: string }) {
+  return (
+    <ul className="mt-5 flex gap-2" aria-label={label} data-testid="footer-social">
+      {SOCIAL.map(({ name, href, Icon }) => (
+        <li key={name}>
+          <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--dk-warm-border)] bg-white text-[var(--dk-ink)] transition-colors hover:border-[#BE2F47] hover:text-[#BE2F47]">
+            <Icon size={16} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function FooterNewsletter() {
   const t = useTranslations('footer');
@@ -86,6 +112,7 @@ export function Footer() {
       { label: t('resNews'), href: '/haberler' },
       { label: t('resListings'), href: '/ilanlar' },
       { label: t('resToolkit'), href: '/toolkit' },
+      { label: t('resBooks'), href: '/kitablar' },
     ]},
     { title: t('colCompany'), links: [
       { label: t('compAbout'), href: '/haqqimizda' },
@@ -117,6 +144,7 @@ export function Footer() {
             </div>
             <p className="max-w-[240px] text-sm leading-relaxed text-[var(--dk-ink-soft)]">{t('slogan')}</p>
             <FooterNewsletter />
+            <FooterSocial label={t('socialLabel')} />
           </div>
 
           {/* Link columns */}
