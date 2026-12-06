@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import HolidayBanner from '@/components/brand/HolidayBanner';
+import LazyWinterSnow from '@/components/brand/LazyWinterSnow';
 import Header from '@/components/layout/Header';
 import { Footer, KazanAIBot } from '@/components/layout/Footer';
 import MobileBottomNav from '@/components/layout/MobileBottomNav';
@@ -45,6 +46,8 @@ export default function PublicChrome({ children }: { children: React.ReactNode }
       <AttributionCapture />
       {/* TASK-0551: cookieless visitor counts (countries, pages, referrers) in Cloudflare Web Analytics. */}
       <CloudflareWebAnalytics />
+      {/* TASK-0578: crystal snow 28 Nov – 7 Jan, loaded after the page is idle. */}
+      <LazyWinterSnow />
     </>
   );
 }

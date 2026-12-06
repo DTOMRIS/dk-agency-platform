@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `TASK-0578` feat(brand): **saytda qış qarı** — 28 noyabr – 7 yanvar (Bakı vaxtı) ictimai səhifələrdə altıqollu kristal qar dənələri (dairəvi nöqtə yox). Tək `canvas`, telefonda 22, kompüterdə 45 dənə; kod səhifə boş qalanda yüklənir (1,3 KB gzip), gizli tabda dayanır, «hərəkəti azalt» seçimində qar yoxdur. Panel (`/dashboard`) qarsızdır. Eyni tarixlərdə başlıqda **Yeni il loqosu** (sahibin «2027 dk logo»-sundan Codex ilə sadələşdirilib: qarlı DK, Şaxta baba papağı, şam budağı; kiçik ölçüdə oxunmayan «2027 / MUTLU YILLAR» yazısı çıxarıldı).
+
 - `TASK-0577` fix(blog): **taslaq yazılar artıq ictimai deyil** — `/blog/<slug>` və `/api/blog/<slug>` statusa baxmırdı: panelə əlavə olunan taslaq (sahibin baxışı üçün) linki bilən hər kəsə açılırdı. İndi yalnız `published`; panel taslaqları `getBlogPostRaw` ilə oxuyur, dəyişmədi. Canlıda 43 yazının hamısı `published` — heç biri itmir.
 
 - `TASK-0576` feat(marketing): **həftəlik e-poçt bülleteni işə düşür + footer-də sosial hesablar** — `/api/cron/weekly-digest` heç vaxt planlaşdırılmamışdı; indi Hostinger cron (`scripts/cron/weekly-digest.mjs`, bazar ertəsi 10:00 Bakı). Bülletenə həftənin ən vacib 5 təsdiqlənmiş xəbəri əlavə olundu (abunə qutusu bunu vəd edir), başlıq/xülasə HTML-escape olunur, boş həftədə e-poçt getmir. Footer-də Instagram, Telegram, LinkedIn, Facebook ikonları və «TQTA kitabları» linki (/kitablar) (sahib icazəsi 2026-12-06, qorunan fayl).
