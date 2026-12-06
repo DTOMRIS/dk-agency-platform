@@ -1,5 +1,11 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-06 — TASK-0579: qar boz görünürdü
+- Sahib canlıda ekran şəkli ilə: «kar gri», dənələr «OCAQ» yazısının üstünə düşür.
+- Səbəb: `rgba(110,152,180,0.9)` 4,2 px kontur ağ nüvədən qalın idi → boz. İndi `#a9d8f5` 3,6 px + `shadowBlur 4` mavi parıltı, ağ nüvə 2,2 px.
+- Qarı məzmunun ARXASINA salmaq düşünüldü: bölmələrin öz krem/ağ fonu var, qar görünməz olardı. Üstdə qaldı, şəffaflıq 0,55–0,79.
+- Yoxlama: krem fon + ağ kart üzərində Playwright ekran şəkli (scratchpad), mətn oxunur.
+
 ## 2026-12-06 — TASK-0578: qış qarı
 - Sahib: «siteye kar yağsın … sayfayı ağırlaştırmasın … yuvarlak değil». TQTA-dakı `WinterSeason` əsasən dairəvi parıltı çəkir; burada yalnız kristal (3 növ sprite, bir dəfə çəkilir).
 - `PublicChrome`-a qoşuldu (qorunan fayl deyil); `LazyWinterSnow` mövsüm + reduced-motion + idle yoxlayır, sonra 1,3 KB-lıq chunk yüklənir.
