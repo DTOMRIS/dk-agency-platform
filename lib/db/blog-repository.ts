@@ -215,10 +215,12 @@ export async function getBlogPostDetail(slug: string, locale?: string) {
   }
 
   const slugsToTry = getSlugsToTry(slug);
+  // TASK-0577: public detail = published only. A draft (owner review) was readable by anyone with its URL;
+  // the dashboard reads drafts through getBlogPostRaw, which is unchanged.
   const row = await db
     .select()
     .from(blogPosts)
-    .where(or(...slugsToTry.map((s) => eq(blogPosts.slug, s))))
+    .where(and(or(...slugsToTry.map((s) => eq(blogPosts.slug, s))), eq(blogPosts.status, 'published')))
     .then((items) => items[0]);
   if (!row) return null;
 
