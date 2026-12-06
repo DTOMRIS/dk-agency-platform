@@ -1,5 +1,9 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-06 — TASK-0577: taslaq blog yazıları ictimai idi
+- 3 yeni yazı (franchise qanunu, Michelin, paxlava) sahibin baxışı üçün panelə `draft` kimi əlavə olundu (id 164–166); `/blog/<slug>` onları 200 ilə göstərdi. `getBlogPostDetail` statusu yoxlamırdı (əvvəllər taslaq 150 də açıq idi).
+- Düzəliş: detail sorğusuna `status = 'published'`. DB: published 43, draft 3, NULL yoxdur.
+
 ## 2026-12-06 — TASK-0576: həftəlik bülleten + footer sosial
 - Sahib: «1 ekle, 2 ekle» (bülleten cron-u, footer ikonları). Qurulma ili: 2010 (məsləhətçilik), 1986 = sektora başlanğıc — kodda ziddiyyət yox, yalnız LinkedIn-də 2021 (sahib düzəldir).
 - `weekly-digest` əvvəl yalnız blog yazılarını göndərirdi, boş həftədə də «yeni yazı yoxdur» e-poçtu gedərdi, DB mətni HTML-escape olunmurdu. Gövdə `lib/email/weekly-digest.ts`-ə köçdü (test: `e2e/weekly-digest.test.ts`).
