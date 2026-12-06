@@ -46,3 +46,15 @@ test('mobile: snow shows, page does not scroll sideways', async ({ page }) => {
   await page.waitForTimeout(800);
   await page.screenshot({ path: '/private/tmp/claude-502/s/103832448297/scratchpad/snow-mobile.png' });
 });
+
+test('New Year logo in the header while it snows, everyday logo after 7 Jan', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-06T12:00:00+04:00'));
+  await page.goto('/blog');
+  const logo = page.locator('header img').first();
+  await expect(logo).toHaveAttribute('src', '/images/dk-newyear-2027.webp');
+  expect(await logo.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth === 256)).toBeTruthy();
+  await page.screenshot({ path: '/private/tmp/claude-502/s/103832448297/scratchpad/newyear-header.png', clip: { x: 0, y: 0, width: 640, height: 80 } });
+  await page.clock.setFixedTime(new Date('2027-01-08T00:30:00+04:00'));
+  await page.goto('/blog');
+  await expect(page.locator('header img').first()).toHaveAttribute('src', '/images/logo-mobil.png');
+});

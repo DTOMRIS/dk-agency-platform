@@ -4,6 +4,7 @@
 - Sahib: «siteye kar yağsın … sayfayı ağırlaştırmasın … yuvarlak değil». TQTA-dakı `WinterSeason` əsasən dairəvi parıltı çəkir; burada yalnız kristal (3 növ sprite, bir dəfə çəkilir).
 - `PublicChrome`-a qoşuldu (qorunan fayl deyil); `LazyWinterSnow` mövsüm + reduced-motion + idle yoxlayır, sonra 1,3 KB-lıq chunk yüklənir.
 - Krem fonda ağ qar görünmür — mavi-boz kontur + ağ nüvə. İlk ölçü (9–19 px) çox xırda idi, 13–31 px-ə böyüdüldü.
+- Yeni il loqosu: sahibin şəkli 36 px-də ağ kvadrat + oxunmayan qızılı yazı idi. Codex dairəvi sadə variant çəkdi, PIL ilə dairə maskası → şəffaf 256 px webp/png. `seasonalLogoStem` qələbə loqosunu da əhatə edir; `.seasonal` (multiply) yalnız qələbə loqosuna qalır, yoxsa ağ hərflər krem rəngə düşərdi.
 
 ## 2026-12-06 — TASK-0577: taslaq blog yazıları ictimai idi
 - 3 yeni yazı (franchise qanunu, Michelin, paxlava) sahibin baxışı üçün panelə `draft` kimi əlavə olundu (id 164–166); `/blog/<slug>` onları 200 ilə göstərdi. `getBlogPostDetail` statusu yoxlamırdı (əvvəllər taslaq 150 də açıq idi).

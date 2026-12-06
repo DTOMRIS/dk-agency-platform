@@ -6,9 +6,17 @@ export const CAMPAIGN_END = Date.parse('2026-11-10T00:00:00+04:00');
 export function holidayPhase(now: number) {
   return now < BANNER_START || now >= CAMPAIGN_END ? null : now >= FLAG_START ? 'flag' : 'victory';
 }
-export function seasonalLogo(now: number) { return now >= LOGO_START && now < CAMPAIGN_END; }
+function victoryLogo(now: number) { return now >= LOGO_START && now < CAMPAIGN_END; }
+/** TASK-0578: seasonal logo file stem (no extension), or null for the everyday logo. */
+export function seasonalLogoStem(now: number): string | null {
+  if (victoryLogo(now)) return '/images/dk-victory-2026';
+  if (isSnowSeason(now)) return '/images/dk-newyear-2027'; // owner 2026-12-06: New Year logo while it snows
+  return null;
+}
+export function seasonalLogo(now: number) { return seasonalLogoStem(now) !== null; }
 export function brandLogoPath(now = Date.now()) {
-  return seasonalLogo(now) ? '/images/dk-victory-2026.png' : '/images/logo-mobil.png';
+  const stem = seasonalLogoStem(now);
+  return stem ? `${stem}.png` : '/images/logo-mobil.png';
 }
 
 /** TASK-0578: winter snow on public pages, 28 Nov – 7 Jan every year, boundaries in Baku (UTC+4). */

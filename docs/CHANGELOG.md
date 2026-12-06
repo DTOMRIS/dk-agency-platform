@@ -1,6 +1,6 @@
 # CHANGELOG
 
-- `TASK-0578` feat(brand): **saytda qış qarı** — 28 noyabr – 7 yanvar (Bakı vaxtı) ictimai səhifələrdə altıqollu kristal qar dənələri (dairəvi nöqtə yox). Tək `canvas`, telefonda 22, kompüterdə 45 dənə; kod səhifə boş qalanda yüklənir (1,3 KB gzip), gizli tabda dayanır, «hərəkəti azalt» seçimində qar yoxdur. Panel (`/dashboard`) qarsızdır.
+- `TASK-0578` feat(brand): **saytda qış qarı** — 28 noyabr – 7 yanvar (Bakı vaxtı) ictimai səhifələrdə altıqollu kristal qar dənələri (dairəvi nöqtə yox). Tək `canvas`, telefonda 22, kompüterdə 45 dənə; kod səhifə boş qalanda yüklənir (1,3 KB gzip), gizli tabda dayanır, «hərəkəti azalt» seçimində qar yoxdur. Panel (`/dashboard`) qarsızdır. Eyni tarixlərdə başlıqda **Yeni il loqosu** (sahibin «2027 dk logo»-sundan Codex ilə sadələşdirilib: qarlı DK, Şaxta baba papağı, şam budağı; kiçik ölçüdə oxunmayan «2027 / MUTLU YILLAR» yazısı çıxarıldı).
 
 - `TASK-0577` fix(blog): **taslaq yazılar artıq ictimai deyil** — `/blog/<slug>` və `/api/blog/<slug>` statusa baxmırdı: panelə əlavə olunan taslaq (sahibin baxışı üçün) linki bilən hər kəsə açılırdı. İndi yalnız `published`; panel taslaqları `getBlogPostRaw` ilə oxuyur, dəyişmədi. Canlıda 43 yazının hamısı `published` — heç biri itmir.
 
