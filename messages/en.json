@@ -8452,5 +8452,59 @@
     "previous": "Previous",
     "next": "Next",
     "pageNumber": "Page {page}"
+  },
+  "subscribeBox": {
+    "eyebrow": "Sektor Nəbzi",
+    "title": "Don’t miss the sector news that matters",
+    "body": "Daily picked news for restaurant, café and hotel owners on our Telegram channel, and the week’s most important stories in your inbox.",
+    "tgCta": "Join the Telegram channel",
+    "tgHint": "Every approved story — t.me/dkagenc",
+    "emailLabel": "Weekly bulletin (email)",
+    "emailPlaceholder": "Your email address",
+    "emailSubmit": "Subscribe",
+    "success": "You are subscribed. Thank you!",
+    "error": "Something went wrong. Please try again."
+  },
+  "booksPage": {
+    "back": "Home",
+    "eyebrow": "TQTA books",
+    "title": "Professional books",
+    "lead": "TQTA books for kitchen, floor and bar staff, shift leaders and restaurant managers. The books are in Azerbaijani and are read online on tqta.az; every lesson has a self-check test and new editions are free.",
+    "seriesManagement": "Restaurant management",
+    "seriesStaff": "For your team",
+    "forLabel": "For:",
+    "lessons": "{count} lessons",
+    "orderCta": "Order on WhatsApp",
+    "sampleCta": "See a sample lesson",
+    "orderMessage": "Hello! I would like to buy the book «{title}».",
+    "howTitle": "How to buy",
+    "step1Title": "Order",
+    "step1Body": "Tell us on WhatsApp which book you want.",
+    "step2Title": "Pay",
+    "step2Body": "Cash or card-to-card transfer. We send the card details on WhatsApp.",
+    "step3Title": "Read",
+    "step3Body": "Once payment is confirmed you get an access link by email; the book opens on tqta.az on phone and computer.",
+    "note": "Need several copies for your team? Write to us on WhatsApp — we take bulk orders from restaurants and hotels.",
+    "items": {
+      "novbeLiderliyi": {
+        "sub": "Restaurant management · Book 1",
+        "for": "staff who run a shift, lead a team and prepare for management."
+      },
+      "restoranIdareetmesi": {
+        "sub": "Restaurant management · Book 2",
+        "for": "restaurant managers, branch managers and people opening their own restaurant."
+      },
+      "barista": {
+        "sub": "From knowing coffee to running a café",
+        "for": "aspiring baristas, bar staff and café openers."
+      },
+      "ofisiant": {
+        "sub": "Floor, service, guests and selling",
+        "for": "waiters, commis and people starting on the floor."
+      }
+    },
+    "promoTitle": "TQTA books",
+    "promoBody": "Shift leadership and Restaurant management — for your team, 59 AZN.",
+    "promoCta": "See the books"
   }
 }

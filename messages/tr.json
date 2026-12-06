@@ -8452,5 +8452,59 @@
     "previous": "Önceki",
     "next": "Sonraki",
     "pageNumber": "Sayfa {page}"
+  },
+  "subscribeBox": {
+    "eyebrow": "Sektor Nəbzi",
+    "title": "Sektördeki önemli haberi kaçırmayın",
+    "body": "Restoran, kafe ve otel sahipleri için her gün seçilmiş haberler Telegram kanalımızda, haftanın en önemlileri e-postanızda.",
+    "tgCta": "Telegram kanalına katılın",
+    "tgHint": "Onaylanan her haber — t.me/dkagenc",
+    "emailLabel": "Haftalık bülten (e-posta)",
+    "emailPlaceholder": "E-posta adresiniz",
+    "emailSubmit": "Abone ol",
+    "success": "Abone oldunuz. Teşekkürler!",
+    "error": "Bir hata oluştu. Tekrar deneyin."
+  },
+  "booksPage": {
+    "back": "Ana sayfa",
+    "eyebrow": "TQTA kitapları",
+    "title": "Meslek kitapları",
+    "lead": "Mutfakta, salonda ve barda çalışanlar, vardiya liderleri ve restoran müdürleri için TQTA kitapları. Kitaplar Azerbaycan Türkçesindedir, tqta.az üzerinde çevrimiçi okunur; her derste test var, yeni baskı ücretsizdir.",
+    "seriesManagement": "Restoran yönetimi",
+    "seriesStaff": "Ekip için",
+    "forLabel": "Kimin için:",
+    "lessons": "{count} ders",
+    "orderCta": "WhatsApp ile sipariş",
+    "sampleCta": "Örnek derse bakın",
+    "orderMessage": "Merhaba! «{title}» kitabını almak istiyorum.",
+    "howTitle": "Nasıl alınır",
+    "step1Title": "Sipariş verin",
+    "step1Body": "WhatsApp’tan hangi kitabı istediğinizi yazın.",
+    "step2Title": "Ödeyin",
+    "step2Body": "Nakit veya karttan karta. Kart bilgisini size WhatsApp’tan göndeririz.",
+    "step3Title": "Okuyun",
+    "step3Body": "Ödeme onaylanınca e-postanıza giriş linki gelir; kitap tqta.az’da telefonda ve bilgisayarda açılır.",
+    "note": "Ekibiniz için birden fazla kopya gerekiyorsa WhatsApp’tan yazın — restoran ve oteller için toplu sipariş alıyoruz.",
+    "items": {
+      "novbeLiderliyi": {
+        "sub": "Restoran yönetimi · Kitap 1",
+        "for": "vardiyayı yöneten, ekibe bakan ve yöneticiliğe hazırlanan çalışanlar."
+      },
+      "restoranIdareetmesi": {
+        "sub": "Restoran yönetimi · Kitap 2",
+        "for": "restoran müdürleri, şube yöneticileri ve kendi restoranını açanlar."
+      },
+      "barista": {
+        "sub": "Kahveyi tanımaktan kafe yönetimine",
+        "for": "barista olmak isteyenler, barda çalışanlar ve kafe açanlar."
+      },
+      "ofisiant": {
+        "sub": "Salon, servis, misafir ve satış kültürü",
+        "for": "garson, komi ve salonda işe başlayanlar."
+      }
+    },
+    "promoTitle": "TQTA kitapları",
+    "promoBody": "Vardiya liderliği ve Restoran yönetimi — ekibiniz için, 59 AZN.",
+    "promoCta": "Kitaplara bakın"
   }
 }

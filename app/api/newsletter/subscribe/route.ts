@@ -10,7 +10,7 @@ import { readAttribution, recordLeadSource } from '@/lib/analytics/attribution-s
 
 const subscribeSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
-  source: z.enum(['homepage_newsletter', 'blog_newsletter']).default('homepage_newsletter'),
+  source: z.enum(['homepage_newsletter', 'blog_newsletter', 'news_newsletter']).default('homepage_newsletter'),
 });
 
 export async function POST(request: NextRequest) {

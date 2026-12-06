@@ -9,7 +9,7 @@
  * (getLatestShowcaseListings — status showcase_ready, i.e. approved in dashboard/ilanlar); the box
  * is hidden when there are none. Ads from dashboard/reklamlar: «news-sidebar» (sidebar) and
  * «news-inline» (after the article); AdSlot renders nothing without an active ad. The fake
- * read-only newsletter form stays removed.
+ * read-only newsletter form stays removed; TASK-0575 adds a working SubscribeBox (Telegram + weekly e-mail).
  */
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -30,6 +30,7 @@ import { newsCategoryCoverAbsolute } from '@/lib/news/category-covers';
 import { getToolMeta } from '@/lib/toolkit/tool-directory';
 import home from '@/components/home/v2/homeV2.module.css';
 import { inter } from '@/components/home/v2/font';
+import SubscribeBox from '@/components/marketing/SubscribeBox';
 import { Icon } from '@/components/home/v2/shared';
 import {
   Crumbs,
@@ -348,6 +349,7 @@ export default async function HaberDetailPage({
                 )}
                 <ShareLinks url={shareUrl} title={article.title} waLabel={tc('share')} tgLabel={tc('share')} />
               </div>
+              <SubscribeBox source="news_newsletter" />
               <AdSlot placement="news-inline" className={s.adInline} />
             </article>
 

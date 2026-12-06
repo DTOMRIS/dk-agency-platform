@@ -5,6 +5,8 @@
  * «Yekun» section; a live mini-calculator instead of the plain tool link for food-cost / basabas /
  * delivery / P&L posts; «Ustadan qeyd» in the middle of the article; «DK Agency necə kömək edir?» as one
  * CTA card; «Növbəti addım» by stage; KAZAN opens with a question about the post (?q=).
+ * TASK-0575 (owner 2026-12-06: «abone olsunlar»): SubscribeBox (Telegram + weekly e-mail, opt-in, never a
+ * gate over the text) before KAZAN; «TQTA kitabları» card in the sidebar → /kitablar.
  * Earlier:
  * serif hero, real cover, sticky TOC from `##` headings, reading progress (BlogContentWrapper),
  * a mid-article tool card only when the post maps to a tool (BLOG_TOOL_MAP), founder card,
@@ -44,6 +46,8 @@ import { BLOG_TOOL_MAP, getToolMeta } from '@/lib/toolkit/tool-directory';
 import { TELEGRAM_HANDLE, TELEGRAM_URL, whatsappHref } from '@/lib/contact-channels';
 import home from '@/components/home/v2/homeV2.module.css';
 import { inter } from '@/components/home/v2/font';
+import SubscribeBox from '@/components/marketing/SubscribeBox';
+import BooksPromo from '@/components/books/BooksPromo';
 import { Icon } from '@/components/home/v2/shared';
 import {
   Crumbs,
@@ -414,6 +418,8 @@ export default async function BlogDetailPage({
                 </div>
               </section>
 
+              <SubscribeBox source="blog_newsletter" />
+
               <KazanBox
                 eyebrow={ti('kazanEyebrow')}
                 title={ti('kazanTitle')}
@@ -452,6 +458,7 @@ export default async function BlogDetailPage({
                 <Icon name="tg" />
                 t.me/{TELEGRAM_HANDLE}
               </a>
+              <BooksPromo />
               <AdSlot placement="blog-sidebar" />
             </aside>
           </div>
