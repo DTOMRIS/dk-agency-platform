@@ -178,7 +178,9 @@
     "newsletterSubmit": "Subscribe",
     "newsletterSuccess": "You are subscribed!",
     "newsletterError": "Something went wrong. Please try again.",
-    "legalNav": "Legal"
+    "legalNav": "Legal",
+    "socialLabel": "Follow us",
+    "resBooks": "TQTA books"
   },
   "toolkit": {
     "metbexIstasyon": {
