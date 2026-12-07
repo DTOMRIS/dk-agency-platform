@@ -3,10 +3,10 @@
 Auto-generated. Do not edit manually.
 
 ## Snapshot
-- GeneratedAt: 2026-11-30T16:36:15.433Z
+- GeneratedAt: 2026-12-07T16:40:50.119Z
 - BuildStatus: main CI (ci.yml)
 
-## Routes (254)
+## Routes (256)
 - /
 - /(dev)/heromotif
 - /[locale]
@@ -78,6 +78,7 @@ Auto-generated. Do not edit manually.
 - /[locale]/ilanlar/[slug]
 - /[locale]/is-elanlari
 - /[locale]/kazan-ai
+- /[locale]/kitablar
 - /[locale]/listings
 - /[locale]/marketinq
 - /[locale]/marketinq/lokasyon-analiz
@@ -212,6 +213,7 @@ Auto-generated. Do not edit manually.
 - /ilanlar/[slug]
 - /is-elanlari
 - /kazan-ai
+- /kitablar
 - /listings
 - /marketinq
 - /marketinq/lokasyon-analiz
@@ -262,7 +264,7 @@ Auto-generated. Do not edit manually.
 - /xeberler
 - /xeberler/[slug]
 
-## API Routes (115)
+## API Routes (116)
 - /api/admin/ads
 - /api/admin/ads/[id]
 - /api/admin/audit-logs
@@ -300,6 +302,7 @@ Auto-generated. Do not edit manually.
 - /api/blog/translate/all
 - /api/cron/admin-digest
 - /api/cron/news-collect
+- /api/cron/news-synthesize
 - /api/cron/onboarding-drip
 - /api/cron/weekly-digest
 - /api/cron/weekly-telegram
