@@ -1,4 +1,75 @@
 {
+  "devirWizard": {
+    "title": "Devirə qərar verməzdən əvvəl",
+    "intro": "6 əsas riski və ilkin büdcəni addım-addım müqayisə edin.",
+    "open": "Biznesi yoxla",
+    "close": "Bağla",
+    "back": "Geri",
+    "next": "Büdcəyə keç",
+    "result": "Nəticəyə bax",
+    "done": "Bitir",
+    "progress": "{current} / {total} addım",
+    "steps": {
+      "checks": "Əvvəl əsas risklər",
+      "costs": "Nə qədər pul lazımdır?",
+      "result": "Sizin ilkin nəticəniz"
+    },
+    "help": {
+      "checks": "Bildiyiniz vəziyyəti seçin. Əmin deyilsinizsə, yoxlanmamış saxlayın.",
+      "costs": "AZN ilə daxil edin. Xərc yoxdursa 0 yazın.",
+      "result": "Cavablarınıza əsasən növbəti addım və büdcə müqayisəsi."
+    },
+    "evidence": "Nəyi yoxlamalı?",
+    "priorities": "Əvvəl yoxlanmalı məsələlər",
+    "honesty": "Bu, sizin məlumatlarınıza əsaslanan ilkin yoxlamadır; bazar qiyməti və alış tövsiyəsi deyil. Məbləğ fərqi yalnız ilkin pul ehtiyacını göstərir. Cavablar səhifədən çıxanda itir; AI yalnız seçilmiş statusları və məbləğləri alır."
+  },
+  "marketplace": {
+    "eyebrow": "HoReCa biznes bazarı",
+    "title": "Biznes fürsətini rəqəmlərlə müqayisə edin",
+    "intro": "İşlək biznes, françayz, məkan və avadanlıq elanları. Yerə, büdcəyə və fəaliyyət sahəsinə görə axtarın.",
+    "filters": "Filtrlər",
+    "search": "Açar söz",
+    "searchPlaceholder": "Biznes, məkan və ya elan adı",
+    "category": "Elan növü",
+    "sector": "Fəaliyyət sahəsi",
+    "city": "Şəhər",
+    "budget": "Qiymət aralığı",
+    "allCities": "Bütün şəhərlər",
+    "anyBudget": "İstənilən büdcə",
+    "showResults": "{count} elanı göstər",
+    "results": "Elanlar",
+    "loading": "Elanlar yüklənir…",
+    "dataNote": "Məlumatlar elan sahibinin bəyanıdır",
+    "retry": "Yenidən yüklə",
+    "resources": "Qərardan əvvəl oxuyun",
+    "allBooks": "Bütün kitablar",
+    "jobs": "İş elanları",
+    "published": "Yayımlanıb",
+    "declared": "Rəqəmlər elan sahibi tərəfindən bildirilib; ayrıca yoxlayın.",
+    "askingPrice": "İstənilən qiymət",
+    "priceOnRequest": "Qiymət sorğu ilə",
+    "viewListing": "Elana bax",
+    "viewImage": "Elanın şəklinə bax",
+    "facts": {
+      "monthlyRevenue": "Aylıq gəlir",
+      "monthlyNetProfit": "Aylıq xalis mənfəət",
+      "rentAmount": "Aylıq icarə",
+      "area": "Sahə"
+    }
+  },
+  "homeBooks": {
+    "eyebrow": "TQTA kitabları",
+    "title": "İşi alətlə ölçün, kitabla öyrənin",
+    "body": "Restoran açan, idarə edən və qonağa xidmət göstərənlər üçün peşə kitabları.",
+    "all": "Bütün kitablar",
+    "sample": "Nümunə dərsi oxu",
+    "note": "Kitablar Azərbaycancadır. Tam kitab tqta.az hesabında onlayn oxunur.",
+    "roles": {
+      "ozRestoranin": "Sahibkar üçün",
+      "restoranIdareetmesi": "Restoran müdiri üçün",
+      "ofisiant": "Zal komandası üçün"
+    }
+  },
   "franchiseNews": {
     "filter": "Françayz",
     "title": "Françayz xəbərləri",

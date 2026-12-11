@@ -21,6 +21,8 @@ function isDashboardRoute(pathname: string) {
 
 export default function PublicChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const path = stripLocalePrefix(pathname);
+  const marketplaceFlow = path === '/ilanlar' || path.startsWith('/ilanlar/') || path === '/ilan-ver';
 
   if (isDashboardRoute(pathname)) {
     return <>{children}</>;
@@ -32,14 +34,14 @@ export default function PublicChrome({ children }: { children: React.ReactNode }
       <Header />
       <main className="pb-16 lg:pb-0">{children}</main>
       <Footer />
-      {/* TASK-0529: one floating set on every public page (WhatsApp left, KAZAN AI right) — before,
+      {/* TASK-0529: one floating set on every public page (WhatsApp left, KAZAN AI right); marketplace pages use their own contextual actions — before,
           WhatsApp lived only on the home page. */}
-      <WhatsAppButton />
+      {!marketplaceFlow && <WhatsAppButton />}
       {/* TASK-0558: WhatsApp buttons open the site message form first — the text reaches Telegram + e-mail. */}
       <MessageFormModal />
-      <KazanAIBot />
+      {!marketplaceFlow && <KazanAIBot />}
       {/* TASK-0536: proactive one-question bubble above the KAZAN launcher (desktop). */}
-      <KazanNudge />
+      {!marketplaceFlow && <KazanNudge />}
       <MobileBottomNav />
       <LazyCookiesBanner />
       {/* TASK-0541: remembers where the visitor came from (utm / ad / referring site) for lead sources. */}
@@ -47,7 +49,7 @@ export default function PublicChrome({ children }: { children: React.ReactNode }
       {/* TASK-0551: cookieless visitor counts (countries, pages, referrers) in Cloudflare Web Analytics. */}
       <CloudflareWebAnalytics />
       {/* TASK-0578: crystal snow 28 Nov – 7 Jan, loaded after the page is idle. */}
-      <LazyWinterSnow />
+      {!marketplaceFlow && <LazyWinterSnow />}
     </>
   );
 }

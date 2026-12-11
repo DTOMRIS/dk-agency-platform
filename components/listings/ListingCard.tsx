@@ -2,129 +2,66 @@
 
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { MapPin, ShieldCheck, Star } from 'lucide-react';
+import { ArrowUpRight, MapPin, Star } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import type { MockListing } from '@/lib/data/mockListings';
-import { getCategoryById } from '@/lib/data/listingCategories';
 import { getSectorLabel } from '@/lib/data/listingSectors';
 import { AZ_NUMBER_LOCALE } from '@/lib/i18n/format';
-import { LISTING_CARD_TONES, type ListingTone } from '@/components/listings/listing-tones';
+import type { ListingTone } from '@/components/listings/listing-tones';
 
-interface ListingCardProps {
-  listing: MockListing;
-  onOpen: (listing: MockListing) => void;
-  /** `v2` on the public /ilanlar showcase; `panel` (default) keeps the member-panel look. */
-  tone?: ListingTone;
+interface ListingCardProps { listing: MockListing; onOpen: (listing: MockListing) => void; tone?: ListingTone; }
+function readFavorites(): number[] {
+  try { const value: unknown = JSON.parse(localStorage.getItem('dk_favorites') || '[]'); return Array.isArray(value) ? value.filter((id): id is number => typeof id === 'number') : []; }
+  catch { return []; }
 }
-
-function formatPrice(listing: MockListing) {
-  if (listing.priceLabel) return listing.priceLabel;
-  return `${new Intl.NumberFormat(AZ_NUMBER_LOCALE).format(listing.price)} ${listing.currency}`;
-}
-
 export default function ListingCard({ listing, onOpen, tone = 'panel' }: ListingCardProps) {
-  const t = useTranslations('devir');
-  const tCard = useTranslations('listingsV2.card');
-  const ui = LISTING_CARD_TONES[tone];
+  const t = useTranslations('marketplace');
+  const tc = useTranslations('listingsV2.card');
+  const tCategory = useTranslations('createListing');
   const locale = useLocale() as 'az' | 'en' | 'ru' | 'tr';
-  const category = getCategoryById(listing.type);
-
   const [isFavorite, setIsFavorite] = useState(false);
-
   useEffect(() => {
-    const timer = setTimeout(() => {
-      const favorites = JSON.parse(localStorage.getItem('dk_favorites') || '[]') as number[];
-      setIsFavorite(favorites.includes(listing.id));
-    }, 0);
-    return () => clearTimeout(timer);
+    const sync = () => setIsFavorite(readFavorites().includes(listing.id));
+    const timer = window.setTimeout(sync, 0);
+    window.addEventListener('dk_favorites_changed', sync);
+    window.addEventListener('storage', sync);
+    return () => { window.clearTimeout(timer); window.removeEventListener('dk_favorites_changed', sync); window.removeEventListener('storage', sync); };
   }, [listing.id]);
-
-  const toggleFavorite = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const favorites = JSON.parse(localStorage.getItem('dk_favorites') || '[]') as number[];
-    let nextFavs: number[];
-    if (favorites.includes(listing.id)) {
-      nextFavs = favorites.filter((id) => id !== listing.id);
-      setIsFavorite(false);
-    } else {
-      nextFavs = [...favorites, listing.id];
-      setIsFavorite(true);
-    }
-    localStorage.setItem('dk_favorites', JSON.stringify(nextFavs));
-    window.dispatchEvent(new Event('dk_favorites_changed'));
+  const toggleFavorite = () => {
+    const favorites = readFavorites();
+    const next = favorites.includes(listing.id) ? favorites.filter(id => id !== listing.id) : [...favorites, listing.id];
+    try { localStorage.setItem('dk_favorites', JSON.stringify(next)); setIsFavorite(next.includes(listing.id)); window.dispatchEvent(new Event('dk_favorites_changed')); } catch { /* Storage may be disabled; do not claim it was saved. */ }
   };
-
-  return (
-    <button
-      type="button"
-      onClick={() => onOpen(listing)}
-      className={ui.root}
-    >
-      <div className="relative aspect-[16/9] overflow-hidden">
-        <Image
-          src={listing.images[0]?.url ?? '/images/listings/placeholder-1.svg'}
-          alt={listing.images[0]?.alt ?? listing.title}
-          fill
-          className="object-cover transition duration-500 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[rgba(26,26,46,0.55)] via-transparent to-transparent" />
-
-        {/* Category + Sector badges — sol üst */}
-        <div className="absolute left-3 top-3 flex max-w-[55%] flex-col gap-1.5">
-          <span className={`inline-flex truncate rounded-full px-3 py-1 text-[11px] font-bold ${category?.badgeClass ?? 'bg-white text-slate-700'}`}>
-            {category?.label ?? listing.type}
-          </span>
-          {listing.sector ? (
-            <span className="inline-flex truncate rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-slate-700 shadow-sm backdrop-blur-sm">
-              {getSectorLabel(listing.sector, locale)}
-            </span>
-          ) : null}
-        </div>
-
-        {/* Status / Featured badge — sağ üst */}
-        <div className="absolute right-3 top-3 flex max-w-[42%] flex-col items-end gap-1.5">
-          {listing.isFeatured && (
-            <span className={`inline-flex items-center gap-1 truncate rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black ${ui.featured} shadow-sm backdrop-blur-sm`}>
-              ⭐ {t('featured')}
-            </span>
-          )}
-          {/* DK Onaylı badge (statik — M5-də real verification) */}
-          <span className="inline-flex items-center gap-1 truncate rounded-full bg-emerald-500/90 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm backdrop-blur-sm">
-            <ShieldCheck size={10} />
-            {t('dkVerified')}
-          </span>
-        </div>
-
-        {/* Favorite overlay button — sağ alt */}
-        <button
-          type="button"
-          onClick={toggleFavorite}
-          className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm backdrop-blur-sm transition hover:scale-110 hover:text-amber-500 z-10"
-          title={isFavorite ? tCard('favRemove') : tCard('favAdd')}
-          aria-label={isFavorite ? tCard('favRemove') : tCard('favAdd')}
-        >
-          <Star size={16} className={isFavorite ? 'fill-amber-500 text-amber-500' : ''} />
-        </button>
+  const facts = (['monthlyRevenue', 'monthlyNetProfit', 'rentAmount', 'area'] as const).flatMap(key => {
+    const raw = listing.typeSpecificData[key];
+    if ((typeof raw !== 'number' && typeof raw !== 'string') || (typeof raw === 'string' && raw.trim() === '') || !Number.isFinite(Number(raw))) return [];
+    const value = Number(raw);
+    if (value < 0 && key !== 'monthlyNetProfit') return [];
+    return [{ key, value: `${new Intl.NumberFormat(AZ_NUMBER_LOCALE).format(value)} ${key === 'area' ? 'm²' : 'AZN'}` }];
+  }).slice(0, 3);
+  const price = listing.priceLabel || (listing.price > 0 ? `${new Intl.NumberFormat(AZ_NUMBER_LOCALE).format(listing.price)} ${listing.currency}` : t('priceOnRequest'));
+  return <article data-testid="marketplace-listing" className={`group overflow-hidden rounded-[20px] border border-[#E4DCCD] bg-white text-slate-900 transition hover:border-slate-400 hover:shadow-[0_12px_35px_-28px_rgba(15,23,42,0.4)] ${tone === 'v2' ? 'md:grid md:grid-cols-[180px_minmax(0,1fr)] xl:grid-cols-[190px_minmax(0,1fr)_180px]' : ''}`}>
+    <div className="relative min-w-0">
+      <button type="button" aria-label={t('viewImage')} onClick={() => onOpen(listing)} className="relative block aspect-[16/9] w-full overflow-hidden bg-[#EFE9DE] text-slate-900 md:h-full md:min-h-[210px]">
+        <Image src={listing.images[0]?.url ?? '/images/listings/placeholder-1.svg'} alt={listing.images[0]?.alt ?? listing.title} fill className="object-cover transition duration-500 group-hover:scale-[1.03]" sizes="(max-width: 768px) 100vw, 190px" />
+      </button>
+      <button type="button" onClick={toggleFavorite} aria-label={isFavorite ? tc('favRemove') : tc('favAdd')} aria-pressed={isFavorite} className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/95 text-slate-900 shadow-sm">
+        <Star size={18} className={isFavorite ? 'fill-amber-300 text-slate-900' : ''} aria-hidden="true" />
+      </button>
+    </div>
+    <div className="min-w-0 p-5">
+      <div className="flex flex-wrap gap-2 text-[11px] font-bold">
+        <span className="rounded-md bg-[#F5F1E9] px-2 py-1 text-slate-800">{tCategory(`categories.${listing.type}.label`)}</span>
+        {listing.status === 'showcase_ready' && <span className="rounded-md bg-slate-100 px-2 py-1 text-slate-700">{t('published')}</span>}
       </div>
-
-      <div className="space-y-3 p-5">
-        <div>
-          <h3 className={ui.title}>{listing.title}</h3>
-          <div className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-slate-500">
-            <MapPin className={ui.pin} />
-            {listing.city}{listing.district ? `, ${listing.district}` : ''}
-          </div>
-        </div>
-
-        <div className={ui.price}>{formatPrice(listing)}</div>
-
-        <p className="line-clamp-2 text-sm leading-relaxed text-slate-500">{listing.description}</p>
-
-        <div className={ui.more}>
-          {t('viewDetails')} →
-        </div>
-      </div>
-    </button>
-  );
+      <h3 className="mt-3 text-lg font-extrabold leading-snug tracking-tight text-slate-900"><button type="button" onClick={() => onOpen(listing)} className="min-h-11 text-left text-slate-900 hover:underline">{listing.title}</button></h3>
+      <p className="mt-2 flex flex-wrap items-center gap-1 text-xs text-slate-600"><MapPin size={13} aria-hidden="true" />{listing.city}{listing.district ? `, ${listing.district}` : ''}{listing.sector ? ` · ${getSectorLabel(listing.sector, locale)}` : ''}</p>
+      <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-700">{listing.description}</p>
+      {facts.length > 0 && <><dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[#EFE9DE] pt-3 sm:grid-cols-3">{facts.map(fact => <div key={fact.key} className="min-w-0"><dt className="text-[11px] text-slate-600">{t(`facts.${fact.key}`)}</dt><dd className="mt-1 break-words text-sm font-bold text-slate-900">{fact.value}</dd></div>)}</dl><p className="mt-2 text-[10px] leading-relaxed text-slate-600">{t('declared')}</p></>}
+    </div>
+    <div className={`flex min-w-0 flex-wrap items-center justify-between gap-4 border-t border-[#EFE9DE] bg-[#FCFBF8] px-5 py-4 ${tone === 'v2' ? 'md:col-span-2 xl:col-span-1 xl:flex-col xl:items-start xl:justify-center xl:border-l xl:border-t-0' : ''}`}>
+      <div><p className="text-[11px] font-medium text-slate-600">{t('askingPrice')}</p><p className="mt-1 break-words text-xl font-black tracking-tight text-slate-900">{price}</p></div>
+      <button type="button" onClick={() => onOpen(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#D5CABB] bg-white px-4 py-2 text-sm font-bold text-slate-900 hover:border-slate-900">{t('viewListing')}<ArrowUpRight size={16} aria-hidden="true" /></button>
+    </div>
+  </article>;
 }

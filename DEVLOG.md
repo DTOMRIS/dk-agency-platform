@@ -1805,3 +1805,9 @@ Yekun: 14/14 Chromium, 16/16 sərhəd testi, dk-validator8/8 PASS (43 smoke keç
 
 ## 2026-12-11 — TASK-0581
 Canlı qar ağ/buz-mavisi kristallarla işləyir, mobil daşma və klik maneəsi yoxdur, reduced-motion-da bağlanır. Xəbərlər üçün françayz mövzu filtri və hub-da son təsdiqli xəbərlər əlavə edilir; kateqoriya enum-u/schema dəyişmir. Mövcud kitablar səhifəsi canlı TQTA kataloquna əsasən yenilənir; beş real üzlük, nümunə fəsillər və uyğun mövzu keçidləri. Haber toplama/yazma/yayın diaqnozu ayrıca hesabatda.
+
+
+## 2026-12-11 — TASK-0582
+Sahib iri devir cədvəlini və kitabların görünməməsini göstərdi; SMERGERS nümunəsi araşdırıldı. İlan vitrini yan filtr+siyahı kartlarına, ilkin yoxlama üçaddımlı dialoqa çevrilir. Mənbəsiz profil skoru/təsdiq nişanı yoxdur. Kar/KAZAN/WhatsApp ümumi üzən elementləri yalnız marketplace yollarında gizlənir, kontekst əlaqə/AI qalır. Ana səhifədə faktiki kataloqdan kitab vitrini və ilk elan başlığında birbaşa kitab keçidi.
+
+Yekun0582:17/17Chromium,44smoke,33offline skript,dk-validator8/8PASS. Həqiqi vitrində0elan;20elan submitted vəziyyətindədir. Önizləmə nümunələri yalnız brauzer testindədir. İlk yükləmə düymə hazırlığı və klavye odak dövrü ayrıca düzəldilib/yoxlanıb.

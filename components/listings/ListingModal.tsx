@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useId, useMemo, useState } from 'react';
+import { keepDialogFocus } from '@/lib/ui/dialog-focus';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Check, Copy, MapPin, Share2, X } from 'lucide-react';
 import LeadForm from '@/components/listings/LeadForm';
@@ -8,7 +9,7 @@ import ListingContactActions from '@/components/listings/ListingContactActions';
 import { getCategoryById } from '@/lib/data/listingCategories';
 import { getFieldsForType } from '@/lib/data/listingFieldConfig';
 import type { MockListing } from '@/lib/data/mockListings';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AZ_NUMBER_LOCALE } from '@/lib/i18n/format';
 import { LISTING_MODAL_TONES, type ListingTone } from '@/components/listings/listing-tones';
 
@@ -34,6 +35,9 @@ function renderFieldValue(value: string | number | boolean | undefined, yes: str
 
 export default function ListingModal({ listing, onClose, tone = 'panel' }: ListingModalProps) {
   const t = useTranslations('listingsV2.detail');
+  const locale = useLocale();
+  const modal = useRef<HTMLDialogElement>(null);
+  const modalTitleId = useId();
   const contactFormId = `listing-modal-contact-${useId()}`;
   const ui = LISTING_MODAL_TONES[tone];
   const [activeImage, setActiveImage] = useState(0);
@@ -42,12 +46,17 @@ export default function ListingModal({ listing, onClose, tone = 'panel' }: Listi
 
   useEffect(() => {
     if (!listing) return;
+    const element = modal.current;
+    const previousFocus = document.activeElement;
+    element?.showModal();
     const timer = window.setTimeout(() => setActiveImage(0), 0);
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       window.clearTimeout(timer);
+      element?.close();
       document.body.style.overflow = previous;
+      if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
     };
   }, [listing]);
 
@@ -61,7 +70,7 @@ export default function ListingModal({ listing, onClose, tone = 'panel' }: Listi
   const shareLink =
     typeof window === 'undefined'
       ? ''
-      : `${window.location.origin}/ilanlar?tracking=${listing.trackingCode}`;
+      : `${window.location.origin}${locale === 'az' ? '' : `/${locale}`}/ilanlar/${encodeURIComponent(listing.slug || listing.trackingCode.toLowerCase())}`;
 
   const handleCopy = async () => {
     if (!shareLink || !navigator.clipboard) return;
@@ -79,7 +88,7 @@ export default function ListingModal({ listing, onClose, tone = 'panel' }: Listi
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[rgba(15,23,42,0.72)] p-0 md:p-6">
+    <dialog onKeyDown={keepDialogFocus} ref={modal} aria-labelledby={modalTitleId} onCancel={event => { event.preventDefault(); onClose(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none border-0 bg-transparent p-0 backdrop:bg-slate-950/70 md:p-6">
       <div className={ui.sheet}>
         <button
           type="button"
@@ -129,7 +138,7 @@ export default function ListingModal({ listing, onClose, tone = 'panel' }: Listi
                 </span>
               </div>
 
-              <h2 className={ui.title}>{listing.title}</h2>
+              <h2 id={modalTitleId} className={ui.title}>{listing.title}</h2>
               <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate-500">
                 <span className="inline-flex items-center gap-2">
                   <MapPin className={ui.pin} />
@@ -192,6 +201,6 @@ export default function ListingModal({ listing, onClose, tone = 'panel' }: Listi
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

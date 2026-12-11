@@ -1,287 +1,111 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
-import { ArrowRight, Briefcase, ChevronDown, ChevronUp, PackageSearch, Search, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, Briefcase, ChevronDown, PackageSearch, Search, SlidersHorizontal } from 'lucide-react';
 import DevirAssessment from '@/components/listings/DevirAssessment';
 import ListingCard from '@/components/listings/ListingCard';
 import ListingModal from '@/components/listings/ListingModal';
-import {
-  CITY_OPTIONS,
-  LISTING_CATEGORIES,
-  PRICE_RANGE_OPTIONS,
-  type ListingCategory,
-} from '@/lib/data/listingCategories';
-import { type MockListing } from '@/lib/data/mockListings';
+import BooksPromo from '@/components/books/BooksPromo';
+import { CITY_OPTIONS, LISTING_CATEGORIES, PRICE_RANGE_OPTIONS, type ListingCategory } from '@/lib/data/listingCategories';
+import type { MockListing } from '@/lib/data/mockListings';
 import { getAllSectors } from '@/lib/data/listingSectors';
 import PageBack from '@/components/inner/PageBack';
 import home from '@/components/home/v2/homeV2.module.css';
 import s from '@/components/inner/inner.module.css';
 
 type FilterType = 'all' | ListingCategory;
-
-function normalizeParam(value: string | null) {
-  return value ?? 'all';
-}
-
 function normalizeCityForQuery(city: string) {
-  const map: Record<string, string> = {
-    Bakı: 'baki', Sumqayıt: 'sumqayit', Gəncə: 'gence',
-    Mingəçevir: 'mingecevir', Lənkəran: 'lenkeran', Şəki: 'seki', Qusar: 'qusar',
-  };
-  return map[city] ?? city.toLowerCase();
+  const cities: Record<string, string> = { Bakı: 'baki', Sumqayıt: 'sumqayit', Gəncə: 'gence', Mingəçevir: 'mingecevir', Lənkəran: 'lenkeran', Şəki: 'seki', Qusar: 'qusar' };
+  return cities[city] ?? city.toLowerCase();
 }
-
 export default function ListingsShowcasePage() {
   const t = useTranslations('devir');
-  const tJobs = useTranslations('jobs');
+  const tm = useTranslations('marketplace');
+  const tc = useTranslations('createListing');
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
-
-  const [type, setType] = useState<FilterType>('all');
-  const [sector, setSector] = useState('all');
-  const [city, setCity] = useState('all');
-  const [priceRange, setPriceRange] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const type = (searchParams.get('type') || 'all') as FilterType;
+  const sector = searchParams.get('sector') || 'all';
+  const city = searchParams.get('city') || 'all';
+  const priceRange = searchParams.get('price') || 'all';
+  const urlSearch = searchParams.get('q') || '';
+  const [searchQuery, setSearchQuery] = useState(urlSearch);
   const [loading, setLoading] = useState(true);
   const [listings, setListings] = useState<MockListing[]>([]);
-  const [loadError, setLoadError] = useState('');
+  const [loadError, setLoadError] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [activeListing, setActiveListing] = useState<MockListing | null>(null);
-  const [initialized, setInitialized] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
-
-  useEffect(() => {
-    setType(normalizeParam(searchParams.get('type')) as FilterType);
-    setSector(normalizeParam(searchParams.get('sector')));
-    setCity(normalizeParam(searchParams.get('city')));
-    setPriceRange(normalizeParam(searchParams.get('price')));
-    setSearchQuery(searchParams.get('q') ?? '');
-    setInitialized(true);
-  }, [searchParams]);
-
+  useEffect(() => { setSearchQuery(urlSearch); }, [urlSearch]);
   useEffect(() => {
     let cancelled = false;
-    async function loadListings() {
-      setLoading(true);
+    async function load() {
+      setLoading(true); setLoadError(false);
       try {
         const response = await fetch(`/api/listings?showcase=true&locale=${locale}&limit=500`);
-        if (!response.ok) throw new Error('load failed');
-        const payload = (await response.json()) as { data?: MockListing[] };
-        if (!cancelled && Array.isArray(payload.data) && payload.data.length > 0) {
-          setListings(payload.data);
-          setLoadError('');
-        }
-      } catch {
-        if (!cancelled) { setListings([]); setLoadError(t('loadingError')); }
-      } finally {
-        if (!cancelled) window.setTimeout(() => setLoading(false), 220);
-      }
+        if (!response.ok) throw new Error('load');
+        const payload: unknown = await response.json();
+        if (!payload || typeof payload !== 'object' || !('data' in payload) || !Array.isArray(payload.data)) throw new Error('shape');
+        if (!cancelled) setListings(payload.data as MockListing[]);
+      } catch { if (!cancelled) { setListings([]); setLoadError(true); } }
+      finally { if (!cancelled) setLoading(false); }
     }
-    void loadListings();
+    void load();
     return () => { cancelled = true; };
-  }, [locale, t]);
-
-  useEffect(() => {
-    if (!initialized) return;
-    const params = new URLSearchParams();
-    if (type !== 'all') params.set('type', type);
-    if (sector !== 'all') params.set('sector', sector);
-    if (city !== 'all') params.set('city', city);
-    if (priceRange !== 'all') params.set('price', priceRange);
-    if (searchQuery) params.set('q', searchQuery);
-    const next = params.toString() ? `${pathname}?${params.toString()}` : pathname;
-    router.replace(next, { scroll: false });
-  }, [city, initialized, pathname, priceRange, router, searchQuery, sector, type]);
-
-  const filteredListings = useMemo(() => {
-    const range = PRICE_RANGE_OPTIONS.find((item) => item.value === priceRange) ?? PRICE_RANGE_OPTIONS[0];
-    const query = searchQuery.toLowerCase().trim();
-
-    return listings.filter((listing) => {
-      const typeMatch = type === 'all' || listing.type === type;
-      const sectorMatch = sector === 'all' || listing.sector === sector;
-      const cityMatch = city === 'all' || normalizeCityForQuery(listing.city) === city;
-      const priceMatch = priceRange === 'all' ? true : listing.price >= range.min && (range.max === null || listing.price <= range.max);
-      const searchMatch = !query || listing.title.toLowerCase().includes(query) || listing.description?.toLowerCase().includes(query);
-      return listing.isShowcase && typeMatch && sectorMatch && cityMatch && priceMatch && searchMatch;
-    });
-  }, [city, listings, priceRange, searchQuery, sector, type]);
-
-  const handleReset = () => { setType('all'); setSector('all'); setCity('all'); setPriceRange('all'); setSearchQuery(''); };
-
-  const ilanVerHref = locale === 'az' ? '/ilan-ver' : `/${locale}/ilan-ver`;
-  const ilanlarimHref = locale === 'az' ? '/b2b-panel/ilanlarim' : `/${locale}/b2b-panel/ilanlarim`;
-  const jobsHref = locale === 'az' ? '/is-elanlari' : `/${locale}/is-elanlari`;
-
-  const activeFilterCount = [type !== 'all', sector !== 'all', city !== 'all', priceRange !== 'all', !!searchQuery].filter(Boolean).length;
-  const fieldClass =
-    'w-full min-w-0 rounded-full border border-[#E4DCCD] bg-white px-4 py-2.5 text-sm font-medium text-[#0F172A] outline-none transition focus:border-[#0F172A] lg:w-auto';
-
-  return (
-    <div className={s.page}>
-      <PageBack />
-
-      {/* ── Hero ──────────────────────────────────────────── */}
-      <section className={home.wrap}>
-        <div className="grid items-center gap-8 pb-8 pt-2 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-          <div className="min-w-0">
-            <span className={home.eyebrow}>
-              <span className={home.dot} />
-              {t('badge')}
-            </span>
-            <h1 className="mt-4 text-[clamp(34px,4.6vw,56px)] font-black leading-none tracking-[-0.05em] text-[#0F172A]">
-              {t('title')}
-            </h1>
-            <p className={`${s.lead} mt-4`}>{t('subtitle')}</p>
-            <div className="mt-7 flex flex-wrap gap-2.5">
-              <Link href={ilanVerHref} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-dk-red-strong px-5 text-[14px] font-bold text-white transition hover:bg-dk-red-deep">
-                {t('ctaPost')} <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href={ilanlarimHref} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E4DCCD] bg-white px-5 text-[14px] font-bold text-[#0F172A] transition hover:border-[#0F172A]">
-                {t('ctaMyListings')}
-              </Link>
+  }, [locale, retry]);
+  const updateFilter = (key: string, value: string, replace = false) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (!value || value === 'all') params.delete(key); else params.set(key, value);
+    const next = `${pathname}${params.size ? `?${params}` : ''}`;
+    if (replace) router.replace(next, { scroll: false }); else router.push(next, { scroll: false });
+  };
+  const handleReset = () => { setSearchQuery(''); router.push(pathname, { scroll: false }); };
+  const filtered = useMemo(() => {
+    const range = PRICE_RANGE_OPTIONS.find(item => item.value === priceRange) ?? PRICE_RANGE_OPTIONS[0];
+    const query = searchQuery.toLocaleLowerCase().trim();
+    return listings.filter(listing => listing.isShowcase && (type === 'all' || listing.type === type) && (sector === 'all' || listing.sector === sector) && (city === 'all' || normalizeCityForQuery(listing.city) === city) && (priceRange === 'all' || listing.price >= range.min && (range.max === null || listing.price <= range.max)) && (!query || `${listing.title} ${listing.description || ''}`.toLocaleLowerCase().includes(query)));
+  }, [listings, type, sector, city, priceRange, searchQuery]);
+  const href = (path: string) => locale === 'az' ? path : `/${locale}${path}`;
+  const count = [type !== 'all', sector !== 'all', city !== 'all', priceRange !== 'all', !!searchQuery].filter(Boolean).length;
+  const field = 'mt-2 min-h-11 w-full min-w-0 rounded-xl border border-[#D5CABB] bg-white px-3 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 focus:ring-2 focus:ring-[#F4B8C3]';
+  return <div className={s.page}>
+    <PageBack />
+    <div className={home.wrap}>
+      <header className="flex flex-col justify-between gap-5 border-b border-[#E4DCCD] pb-6 pt-1 lg:flex-row lg:items-center">
+        <div className="min-w-0 max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.15em] text-[#9D233A]">{tm('eyebrow')}</p><h1 className="mt-3 text-[clamp(29px,3.5vw,42px)] font-black leading-[1.08] tracking-[-0.045em] text-slate-900">{tm('title')}</h1><p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-700">{tm('intro')}</p></div>
+        <div className="flex shrink-0 flex-wrap gap-2"><Link href={href('/ilan-ver')} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-dk-red-strong px-5 py-3 text-sm font-bold text-white">{t('ctaPost')}<ArrowRight size={16} aria-hidden="true" /></Link><Link href={href('/b2b-panel/ilanlarim')} className="inline-flex min-h-11 items-center rounded-full border border-[#D5CABB] bg-white px-4 py-3 text-sm font-bold text-slate-900">{t('ctaMyListings')}</Link></div>
+      </header>
+      <nav aria-label={tm('resources')} className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-700"><Link href={href('/kitablar')} className="inline-flex min-h-11 items-center gap-1.5 text-slate-900 underline">{tm('allBooks')}<ArrowRight size={13} aria-hidden="true" /></Link><Link href={href('/is-elanlari')} className="inline-flex min-h-11 items-center gap-1.5 text-slate-900">{tm('jobs')}<ArrowRight size={13} aria-hidden="true" /></Link></nav>
+      <div className="mt-3 grid min-w-0 gap-6 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[265px_minmax(0,1fr)]">
+        <aside className="min-w-0" aria-label={tm('filters')}>
+          <button type="button" data-testid="marketplace-filter-toggle" aria-controls="marketplace-filters" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(value => !value)} className="flex min-h-12 w-full items-center justify-between rounded-2xl border border-[#D5CABB] bg-white px-4 py-3 text-sm font-bold text-slate-900 lg:hidden"><span className="flex items-center gap-2"><SlidersHorizontal size={17} aria-hidden="true" />{tm('filters')}{count > 0 ? ` (${count})` : ''}</span><ChevronDown size={17} className={filtersOpen ? 'rotate-180' : ''} aria-hidden="true" /></button>
+          <div id="marketplace-filters" data-testid="marketplace-filters" className={`${filtersOpen ? 'block' : 'hidden'} mt-3 rounded-2xl border border-[#E4DCCD] bg-white p-5 lg:sticky lg:top-24 lg:mt-0 lg:block`}>
+            <div className="flex items-center justify-between gap-3"><h2 className="font-extrabold text-slate-900">{tm('filters')}</h2><button type="button" onClick={handleReset} className="min-h-11 text-xs font-semibold text-slate-700 underline">{t('filterReset')}</button></div>
+            <div className="space-y-4">
+              <label className="block text-xs font-bold text-slate-900">{tm('search')}<span className="relative block"><Search size={15} className="pointer-events-none absolute left-3 top-[23px] text-slate-500" aria-hidden="true" /><input aria-label={tm('search')} type="search" value={searchQuery} onChange={event => { setSearchQuery(event.target.value); updateFilter('q', event.target.value, true); }} placeholder={tm('searchPlaceholder')} className={`${field} pl-9`} /></span></label>
+              <label className="block text-xs font-bold text-slate-900">{tm('category')}<select aria-label={tm('category')} value={type} onChange={event => updateFilter('type', event.target.value)} className={field}><option value="all">{t('filterAll')}</option>{LISTING_CATEGORIES.map(category => <option key={category.id} value={category.id}>{tc(`categories.${category.id}.label`)}</option>)}</select></label>
+              <label className="block text-xs font-bold text-slate-900">{tm('sector')}<select aria-label={tm('sector')} value={sector} onChange={event => updateFilter('sector', event.target.value)} className={field}><option value="all">{t('filterAllSectors')}</option>{getAllSectors(locale as 'az' | 'en' | 'ru' | 'tr').map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
+              <label className="block text-xs font-bold text-slate-900">{tm('city')}<select aria-label={tm('city')} value={city} onChange={event => updateFilter('city', event.target.value)} className={field}>{CITY_OPTIONS.map(item => <option key={item.value} value={item.value}>{item.value === 'all' ? tm('allCities') : item.label}</option>)}</select></label>
+              <label className="block text-xs font-bold text-slate-900">{tm('budget')}<select aria-label={tm('budget')} value={priceRange} onChange={event => updateFilter('price', event.target.value)} className={field}>{PRICE_RANGE_OPTIONS.map(item => <option key={item.value} value={item.value}>{item.value === 'all' ? tm('anyBudget') : item.label}</option>)}</select></label>
             </div>
-            <Link
-              href={jobsHref}
-              className="mt-5 inline-flex max-w-full items-center gap-3 rounded-[22px] border border-[#E4DCCD] bg-white px-4 py-3 text-left transition hover:border-[#0F172A]"
-            >
-              <Briefcase className="h-5 w-5 shrink-0 text-[#BE2F47]" aria-hidden="true" />
-              <span className="min-w-0">
-                <span className="block text-sm font-bold text-[#0F172A]">{tJobs('listingsLinkTitle')} →</span>
-                <span className="block text-xs text-slate-600">{tJobs('listingsLinkBody')}</span>
-              </span>
-            </Link>
+            <button type="button" onClick={() => setFiltersOpen(false)} className="mt-5 min-h-11 w-full rounded-full border border-slate-500 px-4 py-3 text-sm font-bold text-slate-900 lg:hidden">{tm('showResults', { count: filtered.length })}</button>
           </div>
-          <div className="hidden overflow-hidden rounded-[22px] border border-[#E4DCCD] bg-[#FBF8F3] p-4 lg:block">
-            <Image
-              src="/images/yatirimci-sunumu.png"
-              alt={t('imageAlt')}
-              width={640}
-              height={480}
-              priority
-              className="max-h-[360px] w-full object-contain"
-            />
-          </div>
-        </div>
+        </aside>
+        <section className="min-w-0" aria-labelledby="marketplace-results-title" data-testid="marketplace-results">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 id="marketplace-results-title" className="text-xl font-extrabold tracking-tight text-slate-900">{tm('results')}</h2><p role="status" className="mt-1 text-xs text-slate-600">{loading ? tm('loading') : t('activeCount', { count: filtered.length })}</p></div><span className="text-xs text-slate-600">{tm('dataNote')}</span></div>
+          {loading ? <div aria-label={tm('loading')} className="space-y-4">{[1, 2, 3].map(item => <div key={item} className="h-52 animate-pulse rounded-[20px] border border-[#E4DCCD] bg-[#EFE9DE]" />)}</div> : loadError ? <div role="alert" className="rounded-2xl border border-[#E4DCCD] bg-white p-8 text-slate-900"><p>{t('loadingError')}</p><button type="button" onClick={() => setRetry(value => value + 1)} className="mt-4 min-h-11 rounded-full border border-slate-400 px-5 py-2 text-sm font-bold text-slate-900">{tm('retry')}</button></div> : filtered.length === 0 ? <div className="rounded-[20px] border border-dashed border-[#D5CABB] bg-white px-5 py-12 text-center"><PackageSearch size={32} className="mx-auto text-slate-600" aria-hidden="true" /><h3 className="mt-4 text-lg font-bold text-slate-900">{t('emptyTitle')}</h3><p className="mt-2 text-sm text-slate-700">{t('emptyBody')}</p><button type="button" onClick={handleReset} className="mt-4 min-h-11 rounded-full border border-slate-400 px-5 py-2 text-sm font-bold text-slate-900">{t('filterReset')}</button></div> : <div className="space-y-4">{filtered.map(listing => <ListingCard key={listing.id} listing={listing} onOpen={setActiveListing} tone="v2" />)}</div>}
+        </section>
+      </div>
+      <section className="mt-10 grid min-w-0 gap-5 border-t border-[#E4DCCD] pt-6 lg:grid-cols-2" aria-label={tm('resources')}>
+        <div className="min-w-0"><DevirAssessment /></div>
+        <div className="min-w-0 rounded-[22px] border border-[#E4DCCD] bg-[#F3EDE3] p-5"><p className="mb-3 text-xs font-bold uppercase tracking-widest text-slate-700">{tm('resources')}</p><BooksPromo bookKey="ozRestoranin" /><div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-slate-900"><Link href={href('/kitablar')} className="inline-flex min-h-11 items-center gap-2 underline">{tm('allBooks')}<ArrowRight size={15} /></Link><Link href={href('/is-elanlari')} className="inline-flex min-h-11 items-center gap-2 underline"><Briefcase size={15} />{tm('jobs')}</Link></div></div>
       </section>
-
-      <section className={`${home.wrap} pb-8`}><DevirAssessment /></section>
-
-      {/* ── Filter Bar (sticky) ──────────────────────────── */}
-      <section className="sticky top-[68px] z-20 border-y border-[#E4DCCD] bg-[#FBF8F3]/95 backdrop-blur-md xl:top-[76px]">
-        {/* Mobile toggle button */}
-        <button
-          type="button"
-          onClick={() => setFiltersOpen((v) => !v)}
-          aria-expanded={filtersOpen}
-          className="flex w-full items-center justify-between px-4 py-3 text-sm font-bold text-[#0F172A] lg:hidden"
-        >
-          <span className="flex items-center gap-2">
-            <SlidersHorizontal size={16} />
-            {t('filterSearch')}
-            {activeFilterCount > 0 && (
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#BE2F47] text-[10px] font-black text-white">
-                {activeFilterCount}
-              </span>
-            )}
-          </span>
-          {filtersOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-        </button>
-
-        {/* Filter controls — always visible on lg+, collapsible on mobile */}
-        <div className={`${filtersOpen ? 'block' : 'hidden'} border-t border-[#EFE9DE] px-4 pb-3 lg:block lg:border-t-0 lg:px-0 lg:pb-0`}>
-          <div className={`${home.wrap} grid grid-cols-1 items-center gap-2.5 py-3 sm:grid-cols-2 lg:flex`}>
-            <div className="relative min-w-[180px] flex-1">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t('filterSearch')}
-                aria-label={t('filterSearch')}
-                className="w-full rounded-full border border-[#E4DCCD] bg-white py-2.5 pl-10 pr-4 text-sm text-[#0F172A] outline-none transition focus:border-[#0F172A]"
-              />
-            </div>
-
-            <select value={type} onChange={(e) => setType(e.target.value as FilterType)} aria-label={t('filterAll')} className={fieldClass}>
-              <option value="all">{t('filterAll')}</option>
-              {LISTING_CATEGORIES.map((cat) => (<option key={cat.id} value={cat.id}>{cat.label}</option>))}
-            </select>
-
-            <select value={sector} onChange={(e) => setSector(e.target.value)} aria-label={t('filterAllSectors')} className={fieldClass}>
-              <option value="all">{t('filterAllSectors')}</option>
-              {getAllSectors(locale as 'az' | 'en' | 'ru' | 'tr').map((sec) => (<option key={sec.value} value={sec.value}>{sec.label}</option>))}
-            </select>
-
-            <select value={city} onChange={(e) => setCity(e.target.value)} className={fieldClass}>
-              {CITY_OPTIONS.map((opt) => (<option key={opt.value} value={opt.value}>{opt.label}</option>))}
-            </select>
-
-            <select value={priceRange} onChange={(e) => setPriceRange(e.target.value)} className={fieldClass}>
-              {PRICE_RANGE_OPTIONS.map((opt) => (<option key={opt.value} value={opt.value}>{opt.label}</option>))}
-            </select>
-
-            <button type="button" onClick={handleReset}
-              className="w-full rounded-full border border-[#E4DCCD] bg-white px-4 py-2.5 text-sm font-bold text-[#0F172A] transition hover:border-[#BE2F47] hover:text-[#BE2F47] sm:col-span-2 lg:w-auto">
-              {t('filterReset')}
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Listing Grid ─────────────────────────────────── */}
-      <section className={`${home.wrap} py-10`}>
-        {loading ? (
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="overflow-hidden rounded-[22px] border border-[#E4DCCD] bg-white">
-                <div className="aspect-[16/9] animate-pulse bg-[#EFE9DE]" />
-                <div className="space-y-3 p-5">
-                  <div className="h-6 w-3/4 animate-pulse rounded-full bg-[#EFE9DE]" />
-                  <div className="h-4 w-1/2 animate-pulse rounded-full bg-[#EFE9DE]" />
-                  <div className="h-5 w-1/3 animate-pulse rounded-full bg-[#EFE9DE]" />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : filteredListings.length === 0 ? (
-          <div className="rounded-[22px] border border-dashed border-[#E4DCCD] bg-white px-6 py-16 text-center">
-            <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#FBF8F3] ring-1 ring-[#E4DCCD]">
-              <PackageSearch className="h-8 w-8 text-[#BE2F47]" />
-            </div>
-            <h2 className="mt-5 text-[22px] font-black tracking-[-0.02em] text-[#0F172A]">{t('emptyTitle')}</h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-600">{loadError || t('emptyBody')}</p>
-            <button type="button" onClick={handleReset}
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-dk-red-strong px-5 text-sm font-bold text-white transition hover:bg-dk-red-deep">
-              {t('emptyReset')}
-            </button>
-          </div>
-        ) : (
-          <>
-            <div className="mb-6 flex items-end justify-between gap-4">
-              <div>
-                <h2 className="text-[clamp(22px,2.6vw,30px)] font-black leading-tight tracking-[-0.03em] text-[#0F172A]">{t('activeTitle')}</h2>
-                <p className="mt-1 text-sm text-slate-600">{t('activeCount', { count: filteredListings.length })}</p>
-              </div>
-              <div className="hidden rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-800 md:inline-flex">
-                {t('verifiedOnly')}
-              </div>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {filteredListings.map((listing) => (
-                <ListingCard key={listing.id} listing={listing} onOpen={setActiveListing} tone="v2" />
-              ))}
-            </div>
-          </>
-        )}
-      </section>
-
-      <ListingModal listing={activeListing} onClose={() => setActiveListing(null)} tone="v2" />
     </div>
-  );
+    <ListingModal listing={activeListing} onClose={() => setActiveListing(null)} tone="v2" />
+  </div>;
 }

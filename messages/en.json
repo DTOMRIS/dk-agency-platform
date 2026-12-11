@@ -1,4 +1,75 @@
 {
+  "devirWizard": {
+    "title": "Before you take over a business",
+    "intro": "Compare 6 key risks and the initial budget, step by step.",
+    "open": "Check the business",
+    "close": "Close",
+    "back": "Back",
+    "next": "Continue to budget",
+    "result": "View result",
+    "done": "Done",
+    "progress": "Step {current} / {total}",
+    "steps": {
+      "checks": "Start with the key risks",
+      "costs": "How much cash is needed?",
+      "result": "Your preliminary result"
+    },
+    "help": {
+      "checks": "Choose the status you know. Leave uncertain facts unverified.",
+      "costs": "Enter amounts in AZN. Enter 0 when there is no cost.",
+      "result": "Your next step and budget comparison, based on your answers."
+    },
+    "evidence": "What should I check?",
+    "priorities": "Checks to prioritize",
+    "honesty": "This preliminary check uses your information; it is not a market valuation or purchase recommendation. The difference compares initial cash needs only. Answers disappear when you leave the page; AI receives only selected statuses and amounts."
+  },
+  "marketplace": {
+    "eyebrow": "HoReCa business marketplace",
+    "title": "Compare business opportunities by the numbers",
+    "intro": "Operating businesses, franchises, premises and equipment. Search by location, budget and sector.",
+    "filters": "Filters",
+    "search": "Keyword",
+    "searchPlaceholder": "Business, location or listing name",
+    "category": "Listing type",
+    "sector": "Sector",
+    "city": "City",
+    "budget": "Price range",
+    "allCities": "All cities",
+    "anyBudget": "Any budget",
+    "showResults": "Show {count} listings",
+    "results": "Listings",
+    "loading": "Loading listings…",
+    "dataNote": "Information is declared by the publisher",
+    "retry": "Try again",
+    "resources": "Read before deciding",
+    "allBooks": "All books",
+    "jobs": "Job listings",
+    "published": "Published",
+    "declared": "Figures are supplied by the publisher; verify them independently.",
+    "askingPrice": "Asking price",
+    "priceOnRequest": "Price on request",
+    "viewListing": "View listing",
+    "viewImage": "View listing image",
+    "facts": {
+      "monthlyRevenue": "Monthly revenue",
+      "monthlyNetProfit": "Monthly net profit",
+      "rentAmount": "Monthly rent",
+      "area": "Area"
+    }
+  },
+  "homeBooks": {
+    "eyebrow": "TQTA books",
+    "title": "Measure with tools, learn with books",
+    "body": "Professional books for opening a restaurant, managing it and serving guests.",
+    "all": "All books",
+    "sample": "Read a sample lesson",
+    "note": "Books are in Azerbaijani. Read the full book online in your tqta.az account.",
+    "roles": {
+      "ozRestoranin": "For business owners",
+      "restoranIdareetmesi": "For restaurant managers",
+      "ofisiant": "For service teams"
+    }
+  },
   "franchiseNews": {
     "filter": "Franchise",
     "title": "Franchise news",

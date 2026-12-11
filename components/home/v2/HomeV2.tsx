@@ -20,6 +20,7 @@ import EcoOrbit from '@/components/home/v2/EcoOrbit';
 import ModuleTabs from '@/components/home/v2/ModuleTabs';
 import StepsTimeline from '@/components/home/v2/StepsTimeline';
 import QuickAccess from '@/components/home/v2/QuickAccess';
+import HomeBooks from '@/components/home/v2/HomeBooks';
 import B2BMarket from '@/components/home/v2/B2BMarket';
 import BlogPicks from '@/components/home/v2/BlogPicks';
 import { ReceiptHero } from '@/components/home/ReceiptHero';
@@ -176,6 +177,7 @@ export default function HomeV2({ adSlot }: { adSlot?: ReactNode }) {
       {adSlot}
       <EcoOrbit />
       <ModuleTabs />
+      <HomeBooks />
       {/* The old inline «how it works» block is replaced by StepsTimeline; its consulting
           illustration now sits beside the steps heading. */}
       <StepsTimeline
