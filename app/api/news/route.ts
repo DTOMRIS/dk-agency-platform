@@ -1,6 +1,7 @@
 // public-ok: approved news list (same data as /haberler)
+import { normalizeNewsTopic } from '@/lib/news/topics';
 import { NextRequest, NextResponse } from 'next/server';
-import { getApprovedNewsArticles } from '@/lib/repositories/newsRepository';
+import { getApprovedNewsArticles, type NewsCategoryKey } from '@/lib/repositories/newsRepository';
 import { PUBLIC_API_CACHE_CONTROL } from '@/lib/cache/public-cache';
 
 const corsHeaders = {
@@ -17,13 +18,15 @@ export async function OPTIONS() {
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const category = searchParams.get('category') || undefined;
+    const rawCategory = searchParams.get('category');
+    const category: NewsCategoryKey = ['finance', 'operations', 'growth', 'market', 'technology'].includes(rawCategory ?? '') ? rawCategory as NewsCategoryKey : 'all';
     const locale = searchParams.get('locale') || 'az';
+    const topic = normalizeNewsTopic(searchParams.get('topic'));
     const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '12'), 1), 50);
     const offset = Math.max(parseInt(searchParams.get('offset') || '0'), 0);
 
     const { items, total, source } = await getApprovedNewsArticles(
-      { category: category === 'all' ? undefined : category, limit, offset },
+      { category: category === 'all' ? undefined : category, topic, limit, offset },
       locale,
     );
 

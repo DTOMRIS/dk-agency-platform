@@ -1801,3 +1801,7 @@ Sahibin əlavə istəyi: WhatsApp məntiqində şəkil + mətnlə AI qaralaması
 Əvvəl yalnız DK admininə gedən elan müraciəti bildirişi indi qeydiyyatlı satıcı hesabına da göndərilir. Mesaj əvvəl bazaya yazılır; e-poçt uğursuzluğu bazadakı müraciəti itirmir. Məxfi/satılmış elanlara sorğu, spam və yanlış kontaktlar rədd edilir. Mesajlar mock-u real müraciət qutusuna keçir; mobil klavye/alt menyu və masaüstü sınaqları icra olunur. Tək, toplu və Telegram qərarları eyni bildiriş köməkçisindən istifadə edir.
 
 Yekun: 14/14 Chromium, 16/16 sərhəd testi, dk-validator8/8 PASS (43 smoke keçdi, 31 offline skript keçdi). Gecikən çərəz zolağı mobil əlaqəni örtürdü — mövcud CSS hündürlük dəyişəni ilə düzəldi; fotoşəkilsiz modalın null xətası aradan qalxdı. Ətraflı sübut TASK-0580 kartındadır.
+
+
+## 2026-12-11 — TASK-0581
+Canlı qar ağ/buz-mavisi kristallarla işləyir, mobil daşma və klik maneəsi yoxdur, reduced-motion-da bağlanır. Xəbərlər üçün françayz mövzu filtri və hub-da son təsdiqli xəbərlər əlavə edilir; kateqoriya enum-u/schema dəyişmir. Mövcud kitablar səhifəsi canlı TQTA kataloquna əsasən yenilənir; beş real üzlük, nümunə fəsillər və uyğun mövzu keçidləri. Haber toplama/yazma/yayın diaqnozu ayrıca hesabatda.

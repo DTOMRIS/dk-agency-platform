@@ -6,14 +6,14 @@
  */
 
 import { useLocale, useTranslations } from 'next-intl';
-import { BookOpen } from 'lucide-react';
+import Image from 'next/image';
 import { normalizeLocale, withLocale } from '@/i18n/config';
 import home from '@/components/home/v2/homeV2.module.css';
 import { inter } from '@/components/home/v2/font';
 import { Crumbs } from '@/components/inner/InnerParts';
 import s from '@/components/inner/inner.module.css';
 import { whatsappHref } from '@/lib/contact-channels';
-import { TQTA_BOOKS, TQTA_BOOK_PRICE_AZN, tqtaBookUrl } from '@/lib/books/tqta-books';
+import { TQTA_BOOKS, tqtaBookUrl, tqtaBookSampleUrl } from '@/lib/books/tqta-books';
 
 export default function BooksPage() {
   const t = useTranslations('booksPage');
@@ -39,11 +39,9 @@ export default function BooksPage() {
 
         <ul className="grid gap-5 md:grid-cols-2" data-testid="books-list">
           {TQTA_BOOKS.map((book) => (
-            <li key={book.key} className="flex flex-col rounded-[22px] border border-[#E4DCCD] bg-white p-6">
+            <li id={book.slug} key={book.key} className="flex flex-col rounded-[22px] border border-[#E4DCCD] bg-white p-6">
               <div className="flex items-start gap-4">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FDECEF] text-[#BE2F47]">
-                  <BookOpen size={22} aria-hidden="true" />
-                </span>
+                <Image src={book.cover} alt={book.title} width={140} height={190} className="h-40 w-28 shrink-0 rounded-lg object-contain sm:h-48 sm:w-36" />
                 <div className="min-w-0">
                   <p className="text-[11.5px] font-black uppercase tracking-[0.14em] text-[#BE2F47]">
                     {book.forOwners ? t('seriesManagement') : t('seriesStaff')}
@@ -56,18 +54,18 @@ export default function BooksPage() {
                 <b className="text-slate-900">{t('forLabel')}</b> {t(`items.${book.key}.for`)}
               </p>
               <p className="mt-4 flex items-baseline gap-3 text-slate-900">
-                <span className="text-[26px] font-black">{TQTA_BOOK_PRICE_AZN} AZN</span>
-                <span className="text-[14px] text-slate-700">{t('lessons', { count: book.lessons })}</span>
+                {book.price !== null ? <span className="text-[26px] font-black">{book.price} AZN</span> : <a href={`${tqtaBookUrl(book)}#sifaris`} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-slate-900 underline">{t('currentPrice')}</a>}
+                <span className="text-[14px] text-slate-700">{t(book.key === 'ozRestoranin' ? 'chapters' : 'lessons', { count: book.lessons })}</span>
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href={whatsappHref(t('orderMessage', { title: book.title }))}
                   data-testid={`book-order-${book.slug}`}
-                  className={`${home.btn} ${home.btnRed}`}
+                  className="inline-flex min-h-11 items-center rounded-full border border-[#BE2F47] bg-[#FFF1F3] px-5 py-3 text-sm font-bold text-slate-900"
                 >
                   {t('orderCta')}
                 </a>
-                <a href={tqtaBookUrl(book)} target="_blank" rel="noopener noreferrer" className={`${home.btn} ${home.btnGhost}`}>
+                <a href={tqtaBookSampleUrl(book)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-900">
                   {t('sampleCta')}
                 </a>
               </div>
@@ -75,6 +73,12 @@ export default function BooksPage() {
           ))}
         </ul>
 
+        <section className="mt-8 rounded-[22px] border border-[#E4DCCD] bg-white p-6 text-slate-900">
+          <h2 className={s.h2}>{t('courseTitle')}</h2><p className="mt-3 text-sm leading-6 text-slate-700">{t('courseBody')}</p>
+          <a href="https://tqta.az/kurslar" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center font-bold text-slate-900 underline">{t('courseCta')}</a>
+          <h3 className="mt-6 font-bold text-slate-900">{t('teamTitle')}</h3><p className="mt-2 text-sm leading-6 text-slate-700">{t('teamBody')}</p>
+          <a href="https://tqta.az/kitablar" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center font-bold text-slate-900 underline">{t('teamCta')}</a>
+        </section>
         <section className="mt-10 rounded-[22px] border border-[#E4DCCD] bg-[#FBF8F3] p-6 sm:p-7" aria-labelledby="books-how-title">
           <h2 id="books-how-title" className={s.h2}>{t('howTitle')}</h2>
           <ol className="mt-4 grid gap-4 md:grid-cols-3">

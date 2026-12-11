@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `TASK-0581` feat(content): xəbər arxivində françayz filtri və françayz səhifəsində təsdiqlənmiş son xəbərlər; TQTA kitab kataloqu beş kitaba, real üzlüklərə və nümunə fəsillərə yeniləndi. Bloq və uyğun alətlərdən mövzuya görə kitab keçidləri. Qar canlıda mobil/masaüstü yoxlanıldı.
+
 - `TASK-0580` feat(contact): elan sahibi üçün qeydiyyatlı hesab e-poçtuna müraciət və qərar bildirişləri, axtarış/filtrli real müraciət qutusu, tək əlaqə kartı və mobil mesaj/zəng/WhatsApp çubuğu. Boş mesaj ekranı real qutuya keçir; göndərmə və bildiriş nəticələri qarışdırılmır.
 
 - `TASK-0580` feat(devir): iki elan yolu — şəkil + sərbəst mətnlə AI qaralaması və addım-addım forma; şəkil yüklənməsə saxlama dayanır. elanlar səhifəsində altı risk üzrə ilkin yoxlama, devir/sıfırdan açılış büdcəsi müqayisəsi və könüllü AI şərhi (AZ/RU/EN/TR). Köhnə redaktə formasında uydurma qiymət/skor və köhnəlmiş AI nəticəsi aradan qaldırıldı; baza yoxdursa elan saxta uğur qaytarmır.
@@ -955,6 +957,8 @@ Yeni ID-ler TASK-0114-den baslayir:
 - Stale PRs closed: #45 (Resend email — superseded by Hostinger SMTP), #51 (Hostinger migration — completed separately)
 
 ## [Unreleased]
+
+- `TASK-0581` feat(content): xəbər arxivində françayz filtri və françayz səhifəsində təsdiqlənmiş son xəbərlər; TQTA kitab kataloqu beş kitaba, real üzlüklərə və nümunə fəsillərə yeniləndi. Bloq və uyğun alətlərdən mövzuya görə kitab keçidləri. Qar canlıda mobil/masaüstü yoxlanıldı.
 
 - `TASK-0580` feat(contact): elan sahibi üçün qeydiyyatlı hesab e-poçtuna müraciət və qərar bildirişləri, axtarış/filtrli real müraciət qutusu, tək əlaqə kartı və mobil mesaj/zəng/WhatsApp çubuğu. Boş mesaj ekranı real qutuya keçir; göndərmə və bildiriş nəticələri qarışdırılmır.
 

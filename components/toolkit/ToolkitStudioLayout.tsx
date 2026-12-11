@@ -20,6 +20,8 @@ import s from '@/components/inner/inner.module.css';
 import { getToolMeta } from '@/lib/toolkit/tool-directory';
 import ToolIntro from '@/components/toolkit/ToolIntro';
 import ToolTour from '@/components/toolkit/ToolTour';
+import BooksPromo from '@/components/books/BooksPromo';
+import { recommendedBook } from '@/lib/books/tqta-books';
 import ToolPitch from '@/components/toolkit/ToolPitch';
 
 // ── Types ───────────────────────────────────────────────────────────
@@ -253,6 +255,8 @@ export default function ToolkitStudioLayout({
           </aside>
         </div>
       </div>
+
+      {recommendedBook(toolId) ? <div className={`${home.wrap} my-6`}><BooksPromo context={toolId} /></div> : null}
 
       {bottomSection ? (
         <div className={`${home.wrap} ${s.bottom}`}>{bottomSection}</div>

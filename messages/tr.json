@@ -1,4 +1,10 @@
 {
+  "franchiseNews": {
+    "filter": "Franchise",
+    "title": "Franchise haberleri",
+    "all": "Tüm franchise haberleri",
+    "empty": "Bu konuda henüz yayımlanmış haber yok. Yeni onaylanan haberler burada görünecek."
+  },
   "listingModeration": {
     "save": "Değişikliği kaydet",
     "saving": "Kaydediliyor…",
@@ -8645,7 +8651,7 @@
     "step1Title": "Sipariş verin",
     "step1Body": "WhatsApp’tan hangi kitabı istediğinizi yazın.",
     "step2Title": "Ödeyin",
-    "step2Body": "Nakit veya karttan karta. Kart bilgisini size WhatsApp’tan göndeririz.",
+    "step2Body": "Nakit veya banka havalesi ile. Ödeme bilgilerini sipariş sırasında doğrulayın.",
     "step3Title": "Okuyun",
     "step3Body": "Ödeme onaylanınca e-postanıza giriş linki gelir; kitap tqta.az’da telefonda ve bilgisayarda açılır.",
     "note": "Ekibiniz için birden fazla kopya gerekiyorsa WhatsApp’tan yazın — restoran ve oteller için toplu sipariş alıyoruz.",
@@ -8665,10 +8671,22 @@
       "ofisiant": {
         "sub": "Salon, servis, misafir ve satış kültürü",
         "for": "garson, komi ve salonda işe başlayanlar."
+      },
+      "ozRestoranin": {
+        "sub": "İşletme sahipleri için · 49 bölüm",
+        "for": "kafe veya restoran açmak isteyenler, yeni işletme sahipleri ve yatırımcılar."
       }
     },
     "promoTitle": "TQTA kitapları",
-    "promoBody": "Vardiya liderliği ve Restoran yönetimi — ekibiniz için, 59 AZN.",
-    "promoCta": "Kitaplara bakın"
+    "promoBody": "İşletme açılışından günlük yönetime, salon servisine ve kahveye kadar — konunuza uygun TQTA kitabını seçin.",
+    "promoCta": "Kitaplara bakın",
+    "currentPrice": "TQTA güncel fiyatına bakın",
+    "chapters": "{count} bölüm",
+    "courseTitle": "Kurs kitapları",
+    "courseBody": "Aşpazlıq ve Pastacılıq TQTA kurslarına dahildir, ayrıca satılmaz. Kursiyerler kitaplarını kendi portallarında okur.",
+    "courseCta": "TQTA kurslarına bakın",
+    "teamTitle": "Bütün ekip için",
+    "teamBody": "TQTA restoran ve oteller için 10 ve 25 kişilik ekip paketleri sunar. Dahil olan kitapları ve güncel fiyatı TQTA ile doğrulayın.",
+    "teamCta": "Ekip paketlerine bakın"
   }
 }

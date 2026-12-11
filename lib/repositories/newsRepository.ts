@@ -1,3 +1,4 @@
+import { FRANCHISE_NEWS_PATTERN, normalizeNewsTopic, type NewsTopicKey } from '@/lib/news/topics';
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 import { and, desc, eq, inArray, isNotNull, ne, or, sql } from 'drizzle-orm';
@@ -45,6 +46,7 @@ export const ADMIN_NEWS_PAGE_SIZE = 50;
 export type NewsCategoryKey = 'all' | 'finance' | 'operations' | 'growth' | 'market' | 'technology';
 
 export interface PublicNewsFilters {
+  topic?: NewsTopicKey;
   category?: NewsCategoryKey;
   limit?: number;
   offset?: number;
@@ -78,7 +80,7 @@ function getTranslatedNewsConditions() {
   ];
 }
 
-function getPublicNewsConditions(category?: NewsCategoryKey) {
+function getPublicNewsConditions(category?: NewsCategoryKey, topic?: NewsTopicKey) {
   const conditions = [
     eq(newsArticles.status, 'approved'),
     isNotNull(newsArticles.slug),
@@ -89,6 +91,9 @@ function getPublicNewsConditions(category?: NewsCategoryKey) {
     conditions.push(eq(newsArticles.category, category));
   }
 
+  if (topic === 'franchise') {
+    conditions.push(sql`concat_ws(' ', ${newsArticles.title}, ${newsArticles.summary}, ${newsArticles.titleAz}, ${newsArticles.summaryAz}, ${newsArticles.titleEn}, ${newsArticles.summaryEn}, ${newsArticles.titleRu}, ${newsArticles.summaryRu}, ${newsArticles.titleTr}, ${newsArticles.summaryTr}) ~* ${FRANCHISE_NEWS_PATTERN}`);
+  }
   return conditions;
 }
 
@@ -590,7 +595,7 @@ async function queryApprovedNewsArticles(filters: PublicNewsFilters = {}, locale
 
   const limit = filters.limit ?? 12;
   const offset = filters.offset ?? 0;
-  const where = and(...getPublicNewsConditions(filters.category));
+  const where = and(...getPublicNewsConditions(filters.category, filters.topic));
 
   const [rows, totalRows] = await Promise.all([
     db
@@ -1119,9 +1124,9 @@ const PUBLIC_CATEGORY_KEYS: readonly string[] = ['all', 'finance', 'operations',
 const MAX_CACHED_LIST = 50;
 
 const cachedApprovedNewsArticles = unstable_cache(
-  (category: NewsCategoryKey, limit: number, offset: number, locale: ContentLocale) =>
-    queryApprovedNewsArticles({ category, limit, offset }, locale),
-  ['public-news:list'],
+  (category: NewsCategoryKey, limit: number, offset: number, locale: ContentLocale, topic: NewsTopicKey) =>
+    queryApprovedNewsArticles({ category, limit, offset, topic }, locale),
+  ['public-news:list:topic-v1'],
   NEWS_CACHE
 );
 
@@ -1133,7 +1138,7 @@ export async function getApprovedNewsArticles(filters: PublicNewsFilters = {}, l
   if (limit > MAX_CACHED_LIST || !PUBLIC_CATEGORY_KEYS.includes(category)) {
     return queryApprovedNewsArticles(filters, locale);
   }
-  return cachedApprovedNewsArticles(category, limit, offset, sanitizeLocale(locale));
+  return cachedApprovedNewsArticles(category, limit, offset, sanitizeLocale(locale), normalizeNewsTopic(filters.topic));
 }
 
 export const getPublicNewsStats = unstable_cache(

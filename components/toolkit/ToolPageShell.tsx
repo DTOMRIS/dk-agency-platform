@@ -18,6 +18,8 @@ import s from '@/components/inner/inner.module.css';
 import { getToolMeta } from '@/lib/toolkit/tool-directory';
 import ToolIntro from '@/components/toolkit/ToolIntro';
 import ToolTour from '@/components/toolkit/ToolTour';
+import BooksPromo from '@/components/books/BooksPromo';
+import { recommendedBook } from '@/lib/books/tqta-books';
 import ToolPitch from '@/components/toolkit/ToolPitch';
 
 export default function ToolPageShell({
@@ -66,6 +68,7 @@ export default function ToolPageShell({
           {children}
           {/* TASK-0533: the product that solves this problem (checklists, quizzes). */}
           <ToolPitch toolId={slug} className="mt-8" />
+          {recommendedBook(slug) ? <div className="mt-6"><BooksPromo context={slug} /></div> : null}
         </div>
       </div>
     </div>

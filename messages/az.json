@@ -1,4 +1,10 @@
 {
+  "franchiseNews": {
+    "filter": "Françayz",
+    "title": "Françayz xəbərləri",
+    "all": "Bütün françayz xəbərləri",
+    "empty": "Bu mövzuda yayımlanmış xəbər hələ yoxdur. Yeni təsdiqlənmiş xəbərlər burada görünəcək."
+  },
   "listingModeration": {
     "save": "Dəyişikliyi saxla",
     "saving": "Saxlanılır…",
@@ -8645,7 +8651,7 @@
     "step1Title": "Sifariş verin",
     "step1Body": "WhatsApp-da hansı kitabı istədiyinizi yazın.",
     "step2Title": "Ödəyin",
-    "step2Body": "Nağd və ya kartdan karta. Kart məlumatını sizə WhatsApp-da göndəririk.",
+    "step2Body": "Nağd və ya bank köçürməsi ilə. Ödəniş məlumatlarını sifariş zamanı dəqiqləşdirin.",
     "step3Title": "Oxuyun",
     "step3Body": "Ödəniş təsdiqlənəndə e-poçtunuza giriş linki gəlir; kitab tqta.az-da telefon və kompüterdə açılır.",
     "note": "Komanda üçün bir neçə nüsxə lazımdırsa, WhatsApp-da yazın — restoran və otellər üçün toplu sifariş qəbul edirik.",
@@ -8665,10 +8671,22 @@
       "ofisiant": {
         "sub": "Zal, servis, qonaq və satış mədəniyyəti",
         "for": "ofisiant, komi və zalda işə başlayanlar."
+      },
+      "ozRestoranin": {
+        "sub": "Sahibkar üçün · 49 fəsil",
+        "for": "kafe və ya restoran açmaq istəyənlər, yeni müəssisə sahibləri və investorlar."
       }
     },
     "promoTitle": "TQTA kitabları",
-    "promoBody": "Növbə liderliyi və Restoran idarəetməsi — komandanız üçün, 59 AZN.",
-    "promoCta": "Kitablara baxın"
+    "promoBody": "Açılışdan gündəlik idarəetməyə, zal və bar xidmətinə qədər — mövzunuza uyğun TQTA kitabını seçin.",
+    "promoCta": "Kitablara baxın",
+    "currentPrice": "TQTA-da cari qiymətə baxın",
+    "chapters": "{count} fəsil",
+    "courseTitle": "Kurs kitabları",
+    "courseBody": "Aşpazlıq və Pastacılıq TQTA kursuna daxildir; ayrıca satılmır. Kursiyerlər kitabları öz portalında oxuyur.",
+    "courseCta": "TQTA kurslarına baxın",
+    "teamTitle": "Bütün komanda üçün",
+    "teamBody": "TQTA restoran və otellər üçün 10 və 25 nəfərlik komanda paketləri təqdim edir. Paketə daxil olan kitabları və cari qiyməti TQTA ilə dəqiqləşdirin.",
+    "teamCta": "Komanda paketlərinə baxın"
   }
 }
