@@ -33,6 +33,7 @@ import {
 import { getConceptsForSector, getConceptLabel, type ConceptKey } from '@/lib/data/listingConcepts';
 import { getAllSectors } from '@/lib/data/listingSectors';
 import { compressImage, generateThumbnail, validateImage } from '@/lib/utils/imageUtils';
+import { draftQuickListing } from '@/app/actions/quick-listing';
 import { AZ_NUMBER_LOCALE } from '@/lib/i18n/format';
 import { CREATE_LISTING_TONES, type CreateListingTone } from '@/components/listings/create-listing-tones';
 
@@ -142,9 +143,16 @@ export default function CreateListingForm({
   tone?: CreateListingTone;
 }) {
   const t = useTranslations('createListing');
+  const tq = useTranslations('listingQuick');
   const c = CREATE_LISTING_TONES[tone];
   const locale = useLocale() as 'az' | 'en' | 'ru' | 'tr';
 
+  const [mode, setMode] = useState<'choose' | 'quick' | 'manual'>('choose');
+  const [quickText, setQuickText] = useState('');
+  const [quickBusy, setQuickBusy] = useState(false);
+  const [quickError, setQuickError] = useState('');
+  const [imageProcessing, setImageProcessing] = useState(false);
+  const [quickDrafted, setQuickDrafted] = useState(false);
   const [step, setStep] = useState<FormStep>(1);
   const [formData, setFormData] = useState<FormState>(() => INITIAL_FORM(session));
   const [images, setImages] = useState<UploadedImageItem[]>([]);
@@ -339,6 +347,8 @@ export default function CreateListingForm({
       return;
     }
 
+    setImageProcessing(true);
+    try {
     for (const file of files) {
       const validation = validateImage(file);
       if (!validation.valid) {
@@ -364,6 +374,11 @@ export default function CreateListingForm({
     }
 
     event.target.value = '';
+    } catch {
+      pushToast(t('toast.uploadFailed'));
+    } finally {
+      setImageProcessing(false);
+    }
   };
 
   const removeImage = (index: number) => {
@@ -388,12 +403,7 @@ export default function CreateListingForm({
   };
 
   const uploadImagesIfPossible = async (trackingCode: string) => {
-    const hasPublicCloud = Boolean(process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME);
-    if (!hasPublicCloud) {
-      return [];
-    }
-
-    const uploaded = [];
+    const uploaded: { url: string }[] = [];
     for (const image of images) {
       const body = new FormData();
       body.append('file', image.file);
@@ -401,12 +411,14 @@ export default function CreateListingForm({
 
       const response = await fetch('/api/upload', { method: 'POST', body });
       if (!response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        pushToast(payload.error || t('toast.uploadFailed'));
-        return [];
+        throw new Error(t('toast.uploadFailed'));
       }
 
-      uploaded.push(await response.json());
+      const payload: unknown = await response.json();
+      if (!payload || typeof payload !== 'object' || !('url' in payload) || typeof payload.url !== 'string' || !payload.url.startsWith('https://')) {
+        throw new Error(t('toast.uploadFailed'));
+      }
+      uploaded.push({ url: payload.url });
     }
 
     return uploaded;
@@ -456,10 +468,7 @@ export default function CreateListingForm({
           ...(locationPayload ? { locationDetails: locationPayload } : {}),
           ...(videoEmbed ? { videoUrl: adminOpts.videoUrl, videoEmbed: videoEmbed.embedUrl, videoType: videoEmbed.type } : {}),
         },
-        images:
-          uploadedImages.length > 0
-            ? uploadedImages.map((image: { url: string }) => ({ url: image.url }))
-            : images.map((image) => ({ url: image.preview })),
+        images: uploadedImages.map(image => ({ url: image.url })),
       };
       if (isAdmin) {
         payload.initialStatus = adminOpts.initialStatus;
@@ -480,6 +489,8 @@ export default function CreateListingForm({
       }
       setSubmittedCode(trackingCode);
       pushToast(t('toast.submitSuccess'));
+    } catch {
+      pushToast(t('toast.submitError'));
     } finally {
       setSubmitting(false);
     }
@@ -497,6 +508,37 @@ export default function CreateListingForm({
     setLocationData({});
     setStep(1);
     setSubmittedCode('');
+    setMode('choose');
+    setQuickText('');
+    setQuickError('');
+    setQuickDrafted(false);
+  };
+
+  const createQuickDraft = async () => {
+    if (quickBusy || imageProcessing) return;
+    if (quickText.trim().length < 10 || quickText.length > 3500) { setQuickError(tq('textError')); return; }
+    if (images.length === 0) { setQuickError(tq('photoError')); return; }
+    setQuickBusy(true); setQuickError('');
+    try {
+      const response = await draftQuickListing({ text: quickText.trim(), locale });
+      if (!response.ok) { setQuickError(tq('aiError')); return; }
+      const item = response.item;
+      setFormData(previous => ({
+        ...previous,
+        type: item.type,
+        title: item.title,
+        description: item.description,
+        price: item.price === null ? '' : String(item.price),
+        currency: 'AZN',
+        city: item.city ?? '',
+        district: item.district ?? '',
+        typeSpecificData: item.typeSpecificData,
+      }));
+      setEquipment(item.equipment);
+      setSelectedConcepts([]); setLocationData({}); setErrors({});
+      setQuickDrafted(true); setStep(2); setMode('manual');
+    } catch { setQuickError(tq('aiError')); }
+    finally { setQuickBusy(false); }
   };
 
   if (submittedCode) {
@@ -525,7 +567,7 @@ export default function CreateListingForm({
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
-              href={isAdmin ? '/dashboard/ilanlar' : '/b2b-panel/ilanlarim'}
+              href={`${locale === 'az' ? '' : `/${locale}`}${isAdmin ? '/dashboard/ilanlar' : '/b2b-panel/ilanlarim'}`}
               className={c.primaryPill}
             >
               {isAdmin ? t('admin.manageLink') : t('viewListings')}
@@ -543,8 +585,54 @@ export default function CreateListingForm({
     );
   }
 
+  if (mode === 'choose') {
+    return <div className={c.card} data-testid="listing-mode-choice">
+      <h2 className={c.h2}>{tq('choiceTitle')}</h2>
+      <p className={c.lead}>{tq('choiceIntro')}</p>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        {(['quick', 'manual'] as const).map(option => <button key={option} type="button" data-testid={`listing-mode-${option}`} onClick={() => setMode(option)} className="min-w-0 rounded-2xl border border-[#E4DCCD] bg-white p-5 text-left text-slate-900 transition hover:border-slate-700">
+          <span className="block text-lg font-bold">{tq(`${option}Title`)}</span>
+          <span className="mt-2 block text-sm leading-relaxed text-slate-700">{tq(`${option}Body`)}</span>
+        </button>)}
+      </div>
+      <p className="mt-4 text-sm text-slate-700">{tq('preserve')}</p>
+    </div>;
+  }
+
+  if (mode === 'quick') {
+    return <div className={c.card} data-testid="listing-quick-form">
+      <button type="button" disabled={quickBusy || imageProcessing} onClick={() => setMode('choose')} className="mb-4 min-h-11 text-sm font-semibold text-slate-900 disabled:opacity-60">← {tq('changeMode')}</button>
+      <h2 className={c.h2}>{tq('quickTitle')}</h2>
+      <p className={c.lead}>{tq('quickHelp')}</p>
+      <label htmlFor="quick-listing-text" className="mt-5 block text-sm font-bold text-slate-900">{tq('textLabel')}</label>
+      <textarea id="quick-listing-text" minLength={10} maxLength={3500} rows={7} disabled={quickBusy || imageProcessing} value={quickText} onChange={event => { setQuickText(event.target.value); setQuickError(''); }} placeholder={tq('textPlaceholder')} className="mt-2 w-full min-w-0 rounded-xl border border-slate-300 bg-white p-3 text-slate-900 disabled:opacity-60" />
+      <p className="mt-1 text-xs text-slate-700">{quickText.length}/3500</p>
+      <label className="mt-4 block text-sm font-bold text-slate-900">{tq('photoLabel')}
+        <input data-testid="listing-quick-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={quickBusy || imageProcessing} onChange={handleImages} className="mt-2 block w-full min-w-0 text-sm text-slate-900" />
+      </label>
+      <p className="mt-2 text-sm text-slate-700">{tq('photoNote')}</p>
+      <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
+        {images.map((image, index) => <div key={image.id} className="min-w-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image.preview} alt={tq('photoAlt', { number: index + 1 })} className="aspect-square w-full rounded-xl object-cover" />
+          <button type="button" disabled={quickBusy || imageProcessing} onClick={() => removeImage(index)} className="mt-1 min-h-11 w-full text-sm font-semibold text-slate-900 disabled:opacity-60">{t('delete')}</button>
+        </div>)}
+      </div>
+      {toast && <p role="status" className="mt-3 text-sm text-slate-800">{toast}</p>}
+      {quickError && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-slate-900">{quickError}</p>}
+      <div className="mt-5 flex flex-wrap gap-3">
+        <button data-testid="listing-quick-draft" type="button" disabled={quickBusy || imageProcessing} onClick={() => void createQuickDraft()} className="min-h-11 rounded-full border border-slate-500 bg-white px-5 py-3 text-sm font-bold text-slate-900 disabled:opacity-60">{tq(quickBusy ? 'busy' : imageProcessing ? 'photosBusy' : 'draftButton')}</button>
+        <button type="button" disabled={quickBusy || imageProcessing} onClick={() => setMode('manual')} className="min-h-11 px-2 text-sm font-semibold text-slate-900 underline disabled:opacity-60">{tq('manualFallback')}</button>
+      </div>
+    </div>;
+  }
+
   return (
     <div className={c.stack}>
+      <div className="flex flex-wrap items-center justify-between gap-3 text-slate-900">
+        <button type="button" onClick={() => setMode('choose')} className="min-h-11 text-sm font-semibold text-slate-900">← {tq('changeMode')}</button>
+        {quickDrafted && <p role="status" className="max-w-2xl text-sm text-slate-700">{tq('reviewNotice')}</p>}
+      </div>
       <div className={c.stepCard}>
         <div className={c.stepList}>
           {STEP_KEYS.map((key, index) => {

@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { assessDevir, DEViR_CHECKS, type DevirCheck, type EvidenceStatus } from '../lib/devir/assessment';
+const verified = Object.fromEntries(DEViR_CHECKS.map(key => [key, 'verified'])) as Record<DevirCheck, EvidenceStatus>;
+const costs = { price: '50000', repair: '10000', deposit: '3000', capital: '7000', newOpening: '90000' };
+assert.equal(assessDevir(verified, costs).total, 70000);
+assert.equal(assessDevir(verified, costs).difference, 20000);
+assert.equal(assessDevir(verified, costs).verdict, 'review');
+assert.equal(assessDevir({ ...verified, exhaust: 'problem' }, costs).verdict, 'stop');
+assert.equal(assessDevir({ ...verified, lease: 'unknown' }, costs).verdict, 'investigate');
+for (const invalid of ['', ' ', '-1', 'Infinity', 'NaN', '1000000000001']) assert.equal(assessDevir(verified, { ...costs, repair: invalid }).total, null);
+assert.equal(assessDevir(verified, { ...costs, repair: '0' }).total, 60000);
+assert.equal(assessDevir(verified, { ...costs, newOpening: '0' }).difference, -70000);
+process.stdout.write('devir assessment: PASS\n');

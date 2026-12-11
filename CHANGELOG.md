@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `TASK-0580` feat(devir): iki elan yolu — şəkil + sərbəst mətnlə AI qaralaması və addım-addım forma; şəkil yüklənməsə saxlama dayanır. elanlar səhifəsində altı risk üzrə ilkin yoxlama, devir/sıfırdan açılış büdcəsi müqayisəsi və könüllü AI şərhi (AZ/RU/EN/TR). Köhnə redaktə formasında uydurma qiymət/skor və köhnəlmiş AI nəticəsi aradan qaldırıldı; baza yoxdursa elan saxta uğur qaytarmır.
+
 - `TASK-0579` fix(brand): **qar artıq boz deyil** — sahib: «kar gri». Mavi-boz kontur ağ nüvə ilə birlikdə boz görünürdü; indi ağ nüvə + nazik buz-mavisi kənar və yumşaq mavi parıltı. Dənələr bir az şəffaflaşdı (0,8–1,0 → 0,55–0,79), mətnin üstündən keçəndə oxunuş pozulmur.
 
 - `TASK-0578` feat(brand): **saytda qış qarı** — 28 noyabr – 7 yanvar (Bakı vaxtı) ictimai səhifələrdə altıqollu kristal qar dənələri (dairəvi nöqtə yox). Tək `canvas`, telefonda 22, kompüterdə 45 dənə; kod səhifə boş qalanda yüklənir (1,3 KB gzip), gizli tabda dayanır, «hərəkəti azalt» seçimində qar yoxdur. Panel (`/dashboard`) qarsızdır. Eyni tarixlərdə başlıqda **Yeni il loqosu** (sahibin «2027 dk logo»-sundan Codex ilə sadələşdirilib: qarlı DK, Şaxta baba papağı, şam budağı; kiçik ölçüdə oxunmayan «2027 / MUTLU YILLAR» yazısı çıxarıldı).
@@ -951,6 +953,8 @@ Yeni ID-ler TASK-0114-den baslayir:
 - Stale PRs closed: #45 (Resend email — superseded by Hostinger SMTP), #51 (Hostinger migration — completed separately)
 
 ## [Unreleased]
+
+- `TASK-0580` feat(devir): iki elan yolu — şəkil + sərbəst mətnlə AI qaralaması və addım-addım forma; şəkil yüklənməsə saxlama dayanır. elanlar səhifəsində altı risk üzrə ilkin yoxlama, devir/sıfırdan açılış büdcəsi müqayisəsi və könüllü AI şərhi (AZ/RU/EN/TR). Köhnə redaktə formasında uydurma qiymət/skor və köhnəlmiş AI nəticəsi aradan qaldırıldı; baza yoxdursa elan saxta uğur qaytarmır.
 
 ### Debug
 ### Added

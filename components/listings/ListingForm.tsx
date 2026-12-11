@@ -4,20 +4,21 @@
 
 'use client';
 
-import React, { useState } from 'react';
-import { 
-  CategoryConfig, 
-  FormField, 
+import React, { useRef, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { getToolkitInsight } from '@/app/actions/toolkit-insight';
+import {
+  FormField,
   ListingCategory,
-  getCategoryById 
+  getCategoryById
 } from '@/lib/data/listingCategories';
 import {
   ArrowLeftRight, Crown, ShoppingBag, Users, TrendingUp,
   Building, Package, Send, Loader2, CheckCircle, X, Upload, Info,
-  Sparkles, Brain, FileText, AlertCircle, TrendingDown, DollarSign
+  Sparkles, Brain, AlertCircle
 } from 'lucide-react';
 import { getConceptsForSector, getConceptLabel, type ConceptKey } from '@/lib/data/listingConcepts';
-import { getLocationFieldsForSector, getWarningsForConcepts, type FieldConfig as LocationFieldConfig } from '@/lib/data/listingFieldConfig';
+import { getLocationFieldsForSector, getWarningsForConcepts } from '@/lib/data/listingFieldConfig';
 
 const ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   ArrowLeftRight,
@@ -30,12 +31,7 @@ const ICONS: Record<string, React.ComponentType<{ size?: number; className?: str
 };
 
 interface AIAnalysisResult {
-  score: number;
   summary: string;
-  strengths: string[];
-  risks: string[];
-  recommendation: string;
-  estimatedValue?: string;
 }
 
 interface ListingFormProps {
@@ -49,21 +45,25 @@ interface ListingFormProps {
 }
 
 export default function ListingForm({ categoryId, onSubmit, onCancel, initialData, submitLabel }: ListingFormProps) {
+  const tAi = useTranslations('listingAi');
+  const locale = useLocale() as 'az' | 'ru' | 'en' | 'tr';
+  const revision = useRef(0);
   const category = getCategoryById(categoryId);
   const [formData, setFormData] = useState<Record<string, unknown>>(initialData ?? {});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  
+
   // Concept + Location states
-  const [selectedConcepts, setSelectedConcepts] = useState<ConceptKey[]>([]);
-  const [locationData, setLocationData] = useState<Record<string, unknown>>({});
+  const [selectedConcepts, setSelectedConcepts] = useState<ConceptKey[]>(() => Array.isArray(initialData?.concepts) ? initialData.concepts.filter((value): value is ConceptKey => typeof value === 'string') : []);
+  const [locationData, setLocationData] = useState<Record<string, unknown>>(() => initialData?.locationDetails && typeof initialData.locationDetails === 'object' && !Array.isArray(initialData.locationDetails) ? initialData.locationDetails as Record<string, unknown> : {});
   const sector = (formData.sector || formData.sektor || '') as string;
   const availableConcepts = getConceptsForSector(sector);
   const locationFields = getLocationFieldsForSector(sector);
   const conceptWarnings = getWarningsForConcepts(selectedConcepts, locationData);
 
   const toggleConcept = (key: ConceptKey) => {
+    invalidateAnalysis();
     setSelectedConcepts((prev) => {
       if (prev.includes(key)) return prev.filter((k) => k !== key);
       if (prev.length >= 3) return prev;
@@ -72,6 +72,7 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
   };
 
   const handleLocationChange = (key: string, value: unknown) => {
+    invalidateAnalysis();
     setLocationData((prev) => ({ ...prev, [key]: value }));
   };
 
@@ -80,6 +81,12 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
   const [aiAnalyzing, setAiAnalyzing] = useState(false);
   const [aiResult, setAiResult] = useState<AIAnalysisResult | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
+
+  const invalidateAnalysis = () => {
+    revision.current += 1;
+    setAiResult(null);
+    setAiError(null);
+  };
 
   if (!category) {
     return (
@@ -92,6 +99,7 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
   const Icon = ICONS[category.icon] || Package;
 
   const handleChange = (name: string, value: unknown) => {
+    invalidateAnalysis();
     setFormData(prev => ({ ...prev, [name]: value }));
     if (errors[name]) {
       setErrors(prev => {
@@ -118,48 +126,31 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
     return Object.keys(newErrors).length === 0;
   };
 
-  // AI Analizi İste
-  const requestAlmilaAnalysis = async () => {
+  const requestAlmilaAnalysis = async (): Promise<AIAnalysisResult | null> => {
+    const requestedRevision = revision.current;
     setAiAnalyzing(true);
     setAiError(null);
-    
     try {
-      const response = await fetch('/api/orchestrator', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          taskType: 'AlmilaCloser',
-          userPrompt: `Bu ${category?.title || categoryId} ilanını analiz et ve yatırım değerlendirmesi yap:\n\n${JSON.stringify(formData, null, 2)}`,
-        })
-      });
-
-      if (!response.ok) {
-        const errData = await response.json().catch(() => ({}));
-        const status = response.status;
-        if (status === 401 || status === 403) {
-          throw new Error('AI xidməti konfiqurasiya olunmayıb. Admin ilə əlaqə saxlayın.');
-        } else if (status === 429) {
-          throw new Error('Çox sayda sorğu. Bir neçə dəqiqə gözləyin.');
-        } else {
-          throw new Error(errData.error || 'AI analizi başarısız oldu');
-        }
+      const result: Record<string, number | string> = { category: categoryId };
+      // The shared insight action accepts bounded scalar facts, not contact details.
+      for (const [key, value] of Object.entries({ ...formData, ...locationData })) {
+        if (/phone|email|contact|owner|image/i.test(key)) continue;
+        if (typeof value === 'number' || typeof value === 'string') result[key] = value;
+        else if (typeof value === 'boolean') result[key] = String(value);
       }
-
-      const data = await response.json();
-
-      const aiAnalysis: AIAnalysisResult = {
-        score: 0,
-        summary: data.response || 'İlan analizi tamamlandı.',
-        strengths: [],
-        risks: [],
-        recommendation: data.response || 'Analiz nəticəsi yuxarıda.',
-        estimatedValue: formData.fiyat ? `${(Number(formData.fiyat) * 0.9).toLocaleString('tr-TR')} - ${(Number(formData.fiyat) * 1.1).toLocaleString('tr-TR')} ₼` : undefined
-      };
-
-      setAiResult(aiAnalysis);
-    } catch (err) {
-      console.error('AI Analysis error:', err);
-      setAiError(err instanceof Error ? err.message : 'AI analizi sırasında bir hata oluştu.');
+      result.concepts = selectedConcepts.join(', ');
+      const response = await getToolkitInsight({ toolId: 'listing-review', locale, result });
+      if (requestedRevision !== revision.current) return null;
+      if (!response.ok || !response.insight) {
+        setAiError(tAi('error'));
+        return null;
+      }
+      const analysis = { summary: response.insight };
+      setAiResult(analysis);
+      return analysis;
+    } catch {
+      if (requestedRevision === revision.current) setAiError(tAi('error'));
+      return null;
     } finally {
       setAiAnalyzing(false);
     }
@@ -167,23 +158,22 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!validate()) return;
 
     setSubmitting(true);
 
     try {
-      // AI Analizi istendiyse önce analiz yap
-      if (requestAIAnalysis && !aiResult) {
-        await requestAlmilaAnalysis();
-      }
+      const submittedRevision = revision.current;
+      const analysis = requestAIAnalysis ? (aiResult ?? await requestAlmilaAnalysis()) : null;
+      if (submittedRevision !== revision.current || (requestAIAnalysis && !analysis)) return;
 
       if (onSubmit) {
         await onSubmit({
           ...formData,
           concepts: selectedConcepts.length > 0 ? selectedConcepts : undefined,
           locationDetails: Object.keys(locationData).length > 0 ? locationData : undefined,
-          aiAnalysis: aiResult,
+          aiAnalysis: analysis,
         });
       } else {
         // TASK-0528: no simulation — without a real submit handler nothing can be saved, so never show success.
@@ -192,6 +182,7 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
       setSubmitted(true);
     } catch (err) {
       console.error('Submit error:', err);
+      setAiError(tAi('saveError'));
     } finally {
       setSubmitting(false);
     }
@@ -385,7 +376,7 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 flex items-start gap-3">
         <Info size={20} className="text-blue-600 mt-0.5" />
         <p className="text-sm text-blue-700">
-          <strong>Önemli:</strong> İlanınız DK Agency ekibi tarafından incelendikten sonra yayınlanacaktır. 
+          <strong>Önemli:</strong> İlanınız DK Agency ekibi tarafından incelendikten sonra yayınlanacaktır.
           Doğru ve eksiksiz bilgi girmeniz onay sürecini hızlandırır.
         </p>
       </div>
@@ -502,12 +493,12 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
       <div className="mt-8 pt-6 border-t border-[#E4DCCD] space-y-6">
         {/* AI Analysis Checkbox */}
         <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5">
-          <label className="flex items-start gap-4 cursor-pointer">
+          <label className="flex items-start gap-4 cursor-pointer text-slate-900">
             <div className="relative mt-1">
               <input
                 type="checkbox"
                 checked={requestAIAnalysis}
-                onChange={(e) => setRequestAIAnalysis(e.target.checked)}
+                onChange={(e) => { invalidateAnalysis(); setRequestAIAnalysis(e.target.checked); }}
                 className="sr-only peer"
               />
               <div className="w-6 h-6 border-2 border-amber-400 rounded-lg peer-checked:bg-amber-500 peer-checked:border-amber-500 transition-all flex items-center justify-center">
@@ -519,102 +510,28 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
             <div className="flex-1">
               <div className="flex items-center gap-2">
                 <Sparkles size={20} className="text-amber-600" />
-                <span className="text-base font-bold text-amber-800">Almila AI Analizi İste</span>
-                <span className="px-2 py-0.5 bg-amber-200 text-amber-800 text-xs font-semibold rounded-full">PRO</span>
+                <span className="text-base font-bold text-amber-800">{tAi('request')}</span>
+
               </div>
               <p className="text-sm text-amber-700 mt-1">
-                Yapay zeka destekli ön değerleme raporu alın. İlanınızın güçlü yönleri, 
-                riskleri ve tahmini değer aralığı hakkında anında içgörü edinin.
+                {tAi('description')}
               </p>
             </div>
           </label>
         </div>
 
-        {/* AI Analysis Result */}
+        {/* AI commentary is decision support, never a score or market valuation. */}
         {aiResult && (
-          <div className="bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-200 rounded-2xl p-6 space-y-5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-                  <Brain size={20} className="text-white" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-purple-900">Almila AI Ön Değerleme Raporu</h4>
-                  <p className="text-xs text-purple-600">Yapay zeka analizi tamamlandı</p>
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="text-3xl font-black text-purple-700">{aiResult.score}</div>
-                <div className="text-xs text-purple-600">Yatırım Skoru</div>
-              </div>
-            </div>
-
-            {/* Summary */}
-            <div className="bg-white/60 rounded-xl p-4">
-              <div className="flex items-center gap-2 mb-2">
-                <FileText size={16} className="text-purple-600" />
-                <span className="text-sm font-semibold text-purple-800">Özet</span>
-              </div>
-              <p className="text-sm text-[#334155]">{aiResult.summary}</p>
-            </div>
-
-            {/* Strengths & Risks */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-green-50 rounded-xl p-4">
-                <div className="flex items-center gap-2 mb-3">
-                  <TrendingUp size={16} className="text-green-600" />
-                  <span className="text-sm font-semibold text-green-800">Güçlü Yönler</span>
-                </div>
-                <ul className="space-y-2">
-                  {aiResult.strengths.map((s, i) => (
-                    <li key={i} className="text-xs text-green-700 flex items-start gap-2">
-                      <CheckCircle size={12} className="text-green-500 mt-0.5 shrink-0" />
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="bg-red-50 rounded-xl p-4">
-                <div className="flex items-center gap-2 mb-3">
-                  <AlertCircle size={16} className="text-red-600" />
-                  <span className="text-sm font-semibold text-red-800">Riskler</span>
-                </div>
-                <ul className="space-y-2">
-                  {aiResult.risks.map((r, i) => (
-                    <li key={i} className="text-xs text-red-700 flex items-start gap-2">
-                      <TrendingDown size={12} className="text-red-500 mt-0.5 shrink-0" />
-                      {r}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Estimated Value & Recommendation */}
-            <div className="flex gap-4">
-              {aiResult.estimatedValue && (
-                <div className="flex-1 bg-blue-50 rounded-xl p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <DollarSign size={16} className="text-blue-600" />
-                    <span className="text-sm font-semibold text-blue-800">Tahmini Değer Aralığı</span>
-                  </div>
-                  <p className="text-lg font-bold text-blue-700">{aiResult.estimatedValue}</p>
-                </div>
-              )}
-              <div className="flex-1 bg-purple-100 rounded-xl p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <Sparkles size={16} className="text-purple-600" />
-                  <span className="text-sm font-semibold text-purple-800">Öneri</span>
-                </div>
-                <p className="text-sm text-purple-700">{aiResult.recommendation}</p>
-              </div>
-            </div>
-          </div>
+          <section className="rounded-2xl border border-purple-200 bg-purple-50 p-5" aria-live="polite">
+            <h4 className="font-bold text-slate-900">{tAi('title')}</h4>
+            <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-800">{aiResult.summary}</p>
+            <p className="mt-3 text-xs text-slate-700">{tAi('description')}</p>
+          </section>
         )}
 
         {/* AI Error */}
         {aiError && (
-          <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-3">
+          <div role="alert" className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-3">
             <AlertCircle size={20} className="text-red-600" />
             <p className="text-sm text-red-700">{aiError}</p>
           </div>
@@ -627,8 +544,8 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
               <Brain size={20} className="text-white" />
             </div>
             <div>
-              <p className="font-semibold text-purple-800">Almila AI analiz ediyor...</p>
-              <p className="text-sm text-purple-600">Bu işlem birkaç saniye sürebilir</p>
+              <p className="font-semibold text-purple-800">{tAi('loading')}</p>
+              <p className="text-sm text-purple-600">{tAi('waiting')}</p>
             </div>
           </div>
         )}
@@ -649,11 +566,11 @@ export default function ListingForm({ categoryId, onSubmit, onCancel, initialDat
           {requestAIAnalysis && !aiResult && !aiAnalyzing && (
             <button
               type="button"
-              onClick={requestAlmilaAnalysis}
+              onClick={() => { void requestAlmilaAnalysis(); }}
               className="flex-1 flex items-center justify-center gap-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white px-6 py-4 rounded-xl font-bold transition-all shadow-lg hover:shadow-xl"
             >
               <Sparkles size={20} />
-              Önce AI Analizi Al
+              {tAi('analyze')}
             </button>
           )}
 

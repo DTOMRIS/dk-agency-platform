@@ -1,4 +1,102 @@
 {
+  "listingQuick": {
+    "choiceTitle": "İlanı nasıl hazırlamak istersiniz?",
+    "choiceIntro": "İki yöntem de aynı kontrol ve gönderim sürecine gider.",
+    "quickTitle": "Fotoğraf ve metinle hızlı başla",
+    "quickBody": "WhatsApp mesajı gibi yazın, fotoğrafları ekleyin. AI metinden ilan taslağı hazırlasın.",
+    "manualTitle": "5 adımlı formu doldur",
+    "manualBody": "Kategori, bilgi, detay, fotoğraf ve önizlemeyi kendiniz doldurun.",
+    "preserve": "Yöntemi değiştirince yazdıklarınız ve seçilen fotoğraflar korunur.",
+    "changeMode": "Yöntemi değiştir",
+    "quickHelp": "Neyin satıldığını, konumu, fiyatı ve bilinen detayları yazın. Göndermeden önce taslağı kontrol edip tamamlayacaksınız.",
+    "textLabel": "İlan metni",
+    "textPlaceholder": "Örneğin: Nerimanov’da çalışan kafe devrediliyor. Fiyat 45000 AZN, aylık kira 1800 AZN…",
+    "photoLabel": "Fotoğraflar (1–10 adet)",
+    "photoNote": "Fotoğraflar ilana eklenir. AI yalnızca metni okur; fotoğrafları ve belgeleri doğrulamaz.",
+    "photoAlt": "İlan fotoğrafı {number}",
+    "textError": "10–3500 karakter arasında ilan metni yazın.",
+    "photoError": "En az bir fotoğraf ekleyin.",
+    "aiError": "AI taslağı alınamadı. Girişinizi kontrol edin, AZN fiyatıyla tek bir ilan yazıp tekrar deneyin veya 5 adımlı formdan devam edin.",
+    "draftButton": "İlan taslağını hazırla",
+    "busy": "Taslak hazırlanıyor…",
+    "photosBusy": "Fotoğraflar hazırlanıyor…",
+    "manualFallback": "5 adımlı formdan devam et",
+    "reviewNotice": "AI taslağı hazır. Kategoriyi, metni, fiyatı ve tüm detayları kontrol edip eksikleri tamamlayın. Henüz gönderilmedi."
+  },
+  "devirAssessment": {
+    "title": "Devir almak mı, sıfırdan açmak mı?",
+    "intro": "Önce mekânın risklerini, sonra nakit ihtiyacını kontrol edin. Düşük ilan fiyatı iyi bir işletmeyi kanıtlamaz.",
+    "declaration": "Yanıtlar sizin beyanınızdır. DK belgeleri doğrulamaz; sonuç değerleme, hukuki görüş veya satın alma tavsiyesi değildir.",
+    "statuses": {
+      "unknown": "Henüz kontrol edilmedi",
+      "verified": "Belgeleri kendim kontrol ettim",
+      "problem": "Sorun var"
+    },
+    "checks": {
+      "lease": {
+        "title": "Kira ve devir hakkı",
+        "help": "Mal sahibinin yazılı onayını, devir şartlarını, kalan kira süresini ve artış koşullarını kontrol edin."
+      },
+      "exhaust": {
+        "title": "Baca ve havalandırma",
+        "help": "Baca çıkışını, koku ve gürültüyü, havalandırma projesini mühendisle yerinde inceleyin."
+      },
+      "neighbors": {
+        "title": "Komşu şikâyetleri",
+        "help": "Geçmiş şikâyetleri, tadilat saatlerini ve çözülmemiş anlaşmazlıkları mal sahibine sorun."
+      },
+      "power": {
+        "title": "Elektrik gücü",
+        "help": "Resmen tahsis edilen gücü cihazların eş zamanlı yüküyle elektrik uzmanına karşılaştırın."
+      },
+      "aqta": {
+        "title": "AQTA kaydı",
+        "help": "Mekân ve yeni işletmeci için kayıt gerekliliklerini kontrol edin. AQTA kaydı başvurusu ASAN/KOBIA üzerinden yapılır. Devlet harcı yoktur, başvuru ücretsizdir."
+      },
+      "records": {
+        "title": "Mali kayıtlar",
+        "help": "Satış, banka/POS, vergi, borç ve ekipman mülkiyet kayıtlarını karşılaştırın. Ciro kâr değildir."
+      }
+    },
+    "costTitle": "Nakit ihtiyacını karşılaştırın",
+    "costHelp": "Tüm tutarları AZN olarak girin. Masraf yoksa 0 yazın. Sıfırdan açılış bütçesine de depozito ve işletme sermayesini ekleyin.",
+    "costs": {
+      "price": "İstenen devir bedeli (AZN)",
+      "repair": "Tadilat ve teknik işler (AZN)",
+      "deposit": "Kira depozitosu (AZN)",
+      "capital": "İşletme sermayesi (AZN)",
+      "newOpening": "Sıfırdan açılışın tam bütçesi (AZN)"
+    },
+    "verdicts": {
+      "stop": "Ödeme yapmadan sorunları çözün",
+      "investigate": "Karardan önce eksik bilgileri kontrol edin",
+      "review": "Sonraki adım: bağımsız belge ve yerinde inceleme"
+    },
+    "counts": "Sorun: {problems} · Kontrol edilmemiş: {unknown}",
+    "incomplete": "Karşılaştırmak için tüm tutarları doğru girin.",
+    "total": "Devir için başlangıç nakit ihtiyacı: {value} AZN",
+    "difference": "Sıfırdan açılış bütçesi − devir ihtiyacı: {value} AZN",
+    "comparisonNote": "Pozitif fark devirin daha az başlangıç nakdi gerektirdiğini gösterir. Bu, kârlılık veya piyasa değeri değildir; bilinmeyen borçlar ve riskler ayrıca incelenmelidir.",
+    "aiButton": "AI ile sonraki adımı yorumla",
+    "aiBusy": "Yorum hazırlanıyor…",
+    "aiError": "AI yorumu alınamadı. Yukarıdaki hesap ve kontrol listesi çalışıyor; tekrar deneyebilirsiniz.",
+    "privacy": "Yanıtlar bu sayfada kalır; ayrılınca kaybolur. AI düğmesi yorum için yalnızca seçilen durumları ve tutarları gönderir.",
+    "nextSteps": "Sonraki adımlar",
+    "budgetLink": "Başabaş ve açılış bütçesi",
+    "aqtaLink": "AQTA kontrol listesi",
+    "blogLink": "Devir ve açılış yazıları",
+    "expertLink": "Uzmanla görüş"
+  },
+  "listingAi": {
+    "request": "İlanı yapay zekâyla incele",
+    "description": "Yorum yalnızca girdiğiniz bilgilere dayanır. Piyasa değerlemesi veya belge doğrulaması değildir.",
+    "title": "Yapay zekâ yorumu",
+    "loading": "Yapay zekâ bilgileri inceliyor…",
+    "waiting": "Bu işlem birkaç saniye sürebilir.",
+    "analyze": "Yapay zekâ yorumu al",
+    "error": "Yapay zekâ yorumu alınamadı. Tekrar deneyin veya yapay zekâ seçimini kapatıp ilanı kaydedin.",
+    "saveError": "İlan kaydedilemedi. Bilgileri kontrol edip tekrar deneyin."
+  },
   "holiday2026": {
     "month": "KASIM",
     "label": "Bayram kutlaması",

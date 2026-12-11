@@ -1,4 +1,102 @@
 {
+  "listingQuick": {
+    "choiceTitle": "How would you like to prepare your listing?",
+    "choiceIntro": "Both methods lead to the same review and submission process.",
+    "quickTitle": "Start with photos and text",
+    "quickBody": "Write it like a WhatsApp message and attach photos. AI drafts the listing from your text.",
+    "manualTitle": "Complete the 5-step form",
+    "manualBody": "Fill in category, information, details, photos and preview yourself.",
+    "preserve": "Your entries and selected photos remain when you switch methods.",
+    "changeMode": "Change method",
+    "quickHelp": "Describe what is for sale, location, price and known details. You will review and complete the draft before submitting.",
+    "textLabel": "Listing text",
+    "textPlaceholder": "For example: Operating cafe in Narimanov for transfer. Price 45000 AZN, monthly rent 1800 AZN…",
+    "photoLabel": "Photos (1–10)",
+    "photoNote": "Photos are attached to the listing. AI reads only the text; it does not verify photos or documents.",
+    "photoAlt": "Listing photo {number}",
+    "textError": "Write listing text between 10 and 3500 characters.",
+    "photoError": "Add at least one photo.",
+    "aiError": "The AI draft is unavailable. Check your login, describe one listing priced in AZN and retry, or continue with the 5-step form.",
+    "draftButton": "Prepare listing draft",
+    "busy": "Preparing draft…",
+    "photosBusy": "Preparing photos…",
+    "manualFallback": "Continue with the 5-step form",
+    "reviewNotice": "Your AI draft is ready. Check category, text, price and every detail; complete missing information. It has not been submitted."
+  },
+  "devirAssessment": {
+    "title": "Take over or start from scratch?",
+    "intro": "Check the premises risks first, then the cash required. A low asking price does not prove a good business.",
+    "declaration": "Answers are your declarations. DK does not verify documents; this result is not a valuation, legal opinion or recommendation to buy.",
+    "statuses": {
+      "unknown": "Not checked yet",
+      "verified": "I checked supporting documents",
+      "problem": "Problem identified"
+    },
+    "checks": {
+      "lease": {
+        "title": "Lease and transfer rights",
+        "help": "Check written landlord consent, transfer terms, remaining lease and rent increases."
+      },
+      "exhaust": {
+        "title": "Exhaust and ventilation",
+        "help": "Have an engineer inspect the exhaust outlet, odor, noise and ventilation design on site."
+      },
+      "neighbors": {
+        "title": "Neighbor complaints",
+        "help": "Ask the landlord about past complaints, renovation hours and unresolved disputes."
+      },
+      "power": {
+        "title": "Electrical capacity",
+        "help": "Have an electrician compare officially allocated power with simultaneous equipment demand."
+      },
+      "aqta": {
+        "title": "AQTA registration",
+        "help": "Check registration requirements for the premises and the new operator. AQTA registration applications are submitted through ASAN/KOBIA. There is no state fee; applications are free."
+      },
+      "records": {
+        "title": "Financial records",
+        "help": "Reconcile sales, bank/POS, tax, debt and equipment ownership records. Revenue is not profit."
+      }
+    },
+    "costTitle": "Compare the cash required",
+    "costHelp": "Enter every amount in AZN. Enter 0 where no cost applies. Include deposit and working capital in the new opening budget too.",
+    "costs": {
+      "price": "Asking transfer price (AZN)",
+      "repair": "Repairs and technical work (AZN)",
+      "deposit": "Lease deposit (AZN)",
+      "capital": "Working capital (AZN)",
+      "newOpening": "Full new opening budget (AZN)"
+    },
+    "verdicts": {
+      "stop": "Resolve problems before paying",
+      "investigate": "Check missing information before deciding",
+      "review": "Next: independent document and site inspection"
+    },
+    "counts": "Problems: {problems} · Not checked: {unknown}",
+    "incomplete": "Enter all amounts correctly to compare.",
+    "total": "Initial takeover cash required: {value} AZN",
+    "difference": "New opening budget − takeover cash: {value} AZN",
+    "comparisonNote": "A positive difference means the takeover requires less initial cash. This does not establish profitability or market value; unknown debts and risks need separate checks.",
+    "aiButton": "Ask AI about the next step",
+    "aiBusy": "Preparing commentary…",
+    "aiError": "AI commentary is unavailable. The calculation and checklist above still work; you can retry.",
+    "privacy": "Answers stay on this page and are lost when you leave. The AI button sends only selected statuses and amounts for commentary.",
+    "nextSteps": "Next steps",
+    "budgetLink": "Break-even and opening budget",
+    "aqtaLink": "AQTA checklist",
+    "blogLink": "Takeover and opening articles",
+    "expertLink": "Discuss with an expert"
+  },
+  "listingAi": {
+    "request": "Review the listing with AI",
+    "description": "Commentary uses only the information you enter. It is not a market valuation or document verification.",
+    "title": "AI commentary",
+    "loading": "AI is reviewing the information…",
+    "waiting": "This may take a few seconds.",
+    "analyze": "Get AI commentary",
+    "error": "AI commentary is unavailable. Try again or turn off AI to save the listing.",
+    "saveError": "The listing was not saved. Check the information and try again."
+  },
   "holiday2026": {
     "month": "NOVEMBER",
     "label": "Holiday greeting",

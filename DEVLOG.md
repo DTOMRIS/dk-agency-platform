@@ -1789,3 +1789,9 @@ Owner reference AHTTSA adapted: responsive satin ribbon background assets reused
 
 ## TASK-0568 — 2026-11-29
 Owner-approved news layout: compact masthead, four-story latest rail without nested scrolling, deduplicated thumbnail archive with existing API load-more, bounded archive navigation, no unsolicited KAZAN question on news routes. Protected files and publication order unchanged. Validation recorded in task card.
+
+
+## 2026-12-11 — TASK-0580
+Mövcud elan vitrininə devir qərar dəstəyi əlavə edilir; satıcı qiymətindən dəyər uydurulmur. İcarə/devir hüququ, baca, qonşu, güc, AQTA və maliyyə sübutları ayrı yoxlanır. Üzv redaktəsi mövcud AI action-a keçir; baza çatışmazlığı 503 verir. Araşdırma və gəlir modeli docs/reports/2026-12-11-devir-business-model.md. Yoxlama nəticələri task kartında.
+
+Sahibin əlavə istəyi: WhatsApp məntiqində şəkil + mətnlə AI qaralaması və adi forma. Həqiqi AI brauzer sınağı keçdi: 45000 AZN qiyməti dolduruldu, şəkil saxlandı, avtomatik POST/yayın olmadı. dk-validator 8/8 PASS; 4 hədəf brauzer testi PASS.
