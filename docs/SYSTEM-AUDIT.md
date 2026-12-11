@@ -1,7 +1,7 @@
 # DK Agency — System Audit (CANLI)
 
 > Avtomatik: `node scripts/generate-audit.mjs` | Hər PR-ın DoD-una daxil.
-> Son güncəlləmə: 2026-12-11 05:44:26 | Branch: feat/TASK-0580-devir-assessment | 03cc5790
+> Son güncəlləmə: 2026-12-11 06:04:35 | Branch: feat/TASK-0580-devir-assessment | c41b42e9
 
 ## Route İnventarı
 | Kateqoriya | Say |
