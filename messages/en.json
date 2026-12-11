@@ -1,4 +1,10 @@
 {
+  "franchiseNews": {
+    "filter": "Franchise",
+    "title": "Franchise news",
+    "all": "All franchise news",
+    "empty": "No published news is available for this topic yet. Newly approved stories will appear here."
+  },
   "listingModeration": {
     "save": "Save change",
     "saving": "Saving…",
@@ -8645,7 +8651,7 @@
     "step1Title": "Order",
     "step1Body": "Tell us on WhatsApp which book you want.",
     "step2Title": "Pay",
-    "step2Body": "Cash or card-to-card transfer. We send the card details on WhatsApp.",
+    "step2Body": "Pay in cash or by bank transfer. Confirm payment details when ordering.",
     "step3Title": "Read",
     "step3Body": "Once payment is confirmed you get an access link by email; the book opens on tqta.az on phone and computer.",
     "note": "Need several copies for your team? Write to us on WhatsApp — we take bulk orders from restaurants and hotels.",
@@ -8665,10 +8671,22 @@
       "ofisiant": {
         "sub": "Floor, service, guests and selling",
         "for": "waiters, commis and people starting on the floor."
+      },
+      "ozRestoranin": {
+        "sub": "For business owners · 49 chapters",
+        "for": "people planning to open a café or restaurant, new business owners and investors."
       }
     },
     "promoTitle": "TQTA books",
-    "promoBody": "Shift leadership and Restaurant management — for your team, 59 AZN.",
-    "promoCta": "See the books"
+    "promoBody": "From opening a business to daily management, table service and coffee — choose a TQTA book for your topic.",
+    "promoCta": "See the books",
+    "currentPrice": "Check the current price on TQTA",
+    "chapters": "{count} chapters",
+    "courseTitle": "Course books",
+    "courseBody": "Aşpazlıq and Pastacılıq are included in TQTA courses and are not sold separately. Students read them in their portal.",
+    "courseCta": "View TQTA courses",
+    "teamTitle": "For the whole team",
+    "teamBody": "TQTA offers team packages for 10 and 25 people for restaurants and hotels. Confirm the included books and current prices with TQTA.",
+    "teamCta": "View team packages"
   }
 }

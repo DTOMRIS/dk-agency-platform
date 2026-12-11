@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import BooksPromo from '@/components/books/BooksPromo';
+import { getApprovedNewsArticles } from '@/lib/repositories/newsRepository';
 import {
   ArrowRight,
   BookOpen,
@@ -25,7 +27,7 @@ import {
 } from '@/lib/seo/structured-data';
 import home from '@/components/home/v2/homeV2.module.css';
 import { inter } from '@/components/home/v2/font';
-import { Crumbs } from '@/components/inner/InnerParts';
+import { Crumbs, formatInnerDate, stripMarkdown } from '@/components/inner/InnerParts';
 import s from '@/components/inner/inner.module.css';
 
 export async function generateMetadata({
@@ -34,7 +36,7 @@ export async function generateMetadata({
   params: Promise<{ locale?: string }>;
 }): Promise<Metadata> {
   const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
+  const locale = normalizeLocale(raw ?? await getLocale());
   const t = await getTranslations({ locale, namespace: 'franchisePillar' });
   return {
     title: t('meta.title'),
@@ -67,10 +69,14 @@ export default async function FranchisePillarPage({
   params: Promise<{ locale?: string }>;
 }) {
   const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
+  const locale = normalizeLocale(raw ?? await getLocale());
   const t = await getTranslations({ locale, namespace: 'franchisePillar' });
   const tb = await getTranslations({ locale, namespace: 'pageBack' });
-  const posts = await getFranchisePosts(locale);
+  const tf = await getTranslations({ locale, namespace: 'franchiseNews' });
+  const [posts, franchiseNews] = await Promise.all([
+    getFranchisePosts(locale),
+    getApprovedNewsArticles({ topic: 'franchise', limit: 3 }, locale).catch(() => ({ items: [] })),
+  ]);
 
   const giverTools = [
     {
@@ -253,6 +259,23 @@ export default async function FranchisePillarPage({
             </div>
           </section>
         )}
+
+        <section className="mt-14" aria-labelledby="franchise-news-title" data-testid="franchise-latest-news">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="franchise-news-title" className={sectionTitle}>{tf('title')}</h2>
+            <Link href={withLocale(locale, '/haberler?topic=franchise')} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-slate-900">{tf('all')} <ArrowRight size={14} aria-hidden="true" /></Link>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {franchiseNews.items.map(article => <Link key={article.id} href={withLocale(locale, `/haberler/${article.slug}`)} className="min-w-0 rounded-[22px] border border-[#E4DCCD] bg-white p-5 text-slate-900 transition hover:border-slate-700">
+              <p className="text-xs text-slate-600">{formatInnerDate(article.publishedAt, locale, false)}{article.sourceName ? ` · ${article.sourceName}` : ''}</p>
+              <h3 className="mt-3 text-base font-black leading-snug">{article.title}</h3>
+              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-700">{stripMarkdown(article.summary)}</p>
+            </Link>)}
+          </div>
+          {franchiseNews.items.length === 0 && <p className="rounded-2xl border border-[#E4DCCD] bg-white p-5 text-sm text-slate-700">{tf('empty')}</p>}
+        </section>
+
+        <div className="mt-8"><BooksPromo bookKey="ozRestoranin" /></div>
 
         {/* ── CTA ──────────────────────────────────────────────── */}
         <section className="mt-14 flex flex-col gap-5 rounded-[22px] border border-[#E4DCCD] bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">

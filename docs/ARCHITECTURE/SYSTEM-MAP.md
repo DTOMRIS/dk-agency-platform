@@ -1,6 +1,6 @@
 # DK Agency — Sistem xəritəsi (avtomatik)
 
-> `node scripts/generate-system-map.mjs` · 2026-12-11 · feat/TASK-0580-devir-assessment · c41b42e9
+> `node scripts/generate-system-map.mjs` · 2026-12-11 · feat/TASK-0581-news-books-review · 3d561380
 > **Qayda (Doğan 10.10.2026):** səhifəyə toxunmazdan əvvəl bu faylı oxu. Eyni işi görən başqa səhifə / komponent varsa, düzəlişi ORADA və ya ortaq komponentdə et — yeni yamaq yazma. İş bitəndə xəritəni yenidən yarat.
 
 ## Xülasə
@@ -8,7 +8,7 @@
 - Dizayn (həqiqi səhifələr): v2 **102** · köhnə **0** · qarışıq **0** · işarəsiz 21
 - Geri düyməsi yoxdur: **0** səhifə
 - API: **118** route · yoxlanmamış qorumasız: **0** · qəsdən ictimai (səbəbli): 34
-- Sənəd: 68 (+ 415 tapşırıq kartı)
+- Sənəd: 69 (+ 416 tapşırıq kartı)
 
 ## Eyni işi görən yerlər (dublikat riski)
 | İş | Səhifələr | Komponentlər | API |
@@ -190,7 +190,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 ### Franchise — 6 ünvan (v2 6 · köhnə 0 · qarışıq 0)
 | Ünvan | Növ | Dizayn | Giriş | Geri | AZ | Əsas komponent |
 |---|---|---|---|---|---|---|
-| `/franchise` | səhifə | v2 | — | ✓ |  | home/v2/homeV2.module.css, home/v2/font.ts, inner/InnerParts.tsx |
+| `/franchise` | səhifə | v2 | — | ✓ |  | books/BooksPromo.tsx, home/v2/homeV2.module.css, home/v2/font.ts |
 | `/franchise/alici-cheklisti` | səhifə | v2 | — | ✓ |  | franchise/BuyerChecklist.tsx, home/v2/homeV2.module.css, home/v2/font.ts |
 | `/franchise/francbuk-generatoru` | səhifə | v2 | — | ✓ |  | franchise/FranchbookGenerator.tsx, home/v2/homeV2.module.css, home/v2/font.ts |
 | `/franchise/hazirliq-testi` | səhifə | v2 | — | ✓ |  | franchise/ReadinessQuiz.tsx, home/v2/homeV2.module.css, home/v2/font.ts |
@@ -331,9 +331,8 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/REPO-GOVERNANCE.md` | REPO GOVERNANCE | 2026-10-04 | 29 |
 | `docs/RSS-SOURCES.md` | RSS Mənbələri — Xəbər Aqreqasiyası | 2026-11-05 | 46 |
 | `docs/RUNBOOK.md` | RUNBOOK | 2026-09-13 | 67 |
-| `docs/SESSION-JOURNAL.md` | Session Journal | 2026-06-09 | 7 |
 | `docs/SKILL-MATRIX.md` | DK Agency Skill Matrix (v1) | 2026-06-07 | 80 |
-| `docs/STATE.md` | STATE | 2026-11-30 | 384 |
+| `docs/STATE.md` | STATE | 2026-12-07 | 387 |
 | `docs/SYSTEM-AUDIT.md` | DK Agency — System Audit (CANLI) | 2026-12-11 | 76 |
 | `docs/TASK-CARD-TEMPLATE.md` | Task Card Template | 2026-03-26 | 15 |
 | `docs/TECH_DEBT.md` | Tech Debt Registry — DK Agency Platform | 2026-09-29 | 281 |
@@ -354,3 +353,5 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/reports/2026-10-11-whatsapp-automation.md` | WhatsApp avtomatlaşdırması — araşdırma (2026-10-11, TASK-0540) | 2026-10-11 | 31 |
 | `docs/reports/2026-12-11-devir-business-model.md` | Devir qərar dəstəyi — araşdırma və mərhələli biznes modeli | 2026-12-11 | 72 |
 | `docs/reports/2026-12-11-listing-contact-design.md` | Elan əlaqə axını — dizayn baxışı | 2026-12-11 | 53 |
+| `docs/reports/2026-12-11-live-snow-check.md` | Live snowfall check — 11 December 2026 |  | 6 |
+| `docs/reports/2026-12-11-news-pipeline-health.md` | Xəbər axınının vəziyyəti — 11 dekabr 2026 |  | 70 |

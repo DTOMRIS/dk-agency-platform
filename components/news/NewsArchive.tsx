@@ -1,5 +1,6 @@
 'use client';
 
+import type { NewsTopicKey } from '@/lib/news/topics';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -14,10 +15,11 @@ interface Props {
   initialOffset: number;
   total: number;
   category: NewsCategoryKey;
+  topic?: NewsTopicKey;
   locale: string;
 }
 
-export default function NewsArchive({ initialItems, excludedIds, initialOffset, total, category, locale }: Props) {
+export default function NewsArchive({ initialItems, excludedIds, initialOffset, total, category, topic = 'all', locale }: Props) {
   const t = useTranslations('innerV2.news');
   const [items, setItems] = useState(initialItems);
   const [offset, setOffset] = useState(initialOffset);
@@ -30,7 +32,7 @@ export default function NewsArchive({ initialItems, excludedIds, initialOffset, 
     setBusy(true);
     setError(false);
     try {
-      const query = new URLSearchParams({ locale, category, limit: '12', offset: String(offset) });
+      const query = new URLSearchParams({ locale, category, topic, limit: '12', offset: String(offset) });
       const response = await fetch(`/api/news?${query}`);
       if (!response.ok) throw new Error('News request failed');
       const payload: unknown = await response.json();

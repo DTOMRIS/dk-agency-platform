@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { normalizeNewsTopic } from '@/lib/news/topics';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 
@@ -50,11 +51,13 @@ export const metadata: Metadata = {
 export default async function HaberlerPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; page?: string }>;
+  searchParams: Promise<{ category?: string; page?: string; topic?: string }>;
 }) {
   const params = await searchParams;
   const locale = normalizeLocale(await getLocale());
   const t = await getTranslations({ locale, namespace: 'innerV2.news' });
+  const tf = await getTranslations({ locale, namespace: 'franchiseNews' });
+  const topic = normalizeNewsTopic(params.topic);
   const tc = await getTranslations({ locale, namespace: 'innerV2.common' });
 
   const category: NewsCategoryKey = (CATEGORIES as string[]).includes(params.category ?? '')
@@ -63,10 +66,10 @@ export default async function HaberlerPage({
   const requestedPage = Number(params.page || '1');
   const page = Number.isFinite(requestedPage) ? Math.max(1, Math.floor(requestedPage)) : 1;
   const offset = (page - 1) * PAGE_SIZE;
-  const firstAllPage = category === 'all' && page === 1;
+  const firstAllPage = category === 'all' && topic === 'all' && page === 1;
 
   const [result, vitrin, manset, stats] = await Promise.all([
-    getApprovedNewsArticles({ category, limit: PAGE_SIZE, offset }, locale),
+    getApprovedNewsArticles({ category, topic, limit: PAGE_SIZE, offset }, locale),
     firstAllPage ? getVitrinNewsArticles(1, locale) : Promise.resolve([] as PublicNewsArticle[]),
     firstAllPage ? getMansetNewsArticles(6, locale).catch(() => [] as PublicNewsArticle[]) : Promise.resolve([] as PublicNewsArticle[]),
     getPublicNewsStats().catch(() => null),
@@ -82,6 +85,7 @@ export default async function HaberlerPage({
   const listHref = (cat: NewsCategoryKey, p = 1) => {
     const qs = new URLSearchParams();
     if (cat !== 'all') qs.set('category', cat);
+    if (topic !== 'all') qs.set('topic', topic);
     if (p > 1) qs.set('page', String(p));
     const q = qs.toString();
     return withLocale(locale, `/haberler${q ? `?${q}` : ''}`);
@@ -128,9 +132,9 @@ export default async function HaberlerPage({
             {(['all', ...CATEGORIES] as NewsCategoryKey[]).map((cat) => (
               <Link
                 key={cat}
-                href={listHref(cat)}
+                href={withLocale(locale, `/haberler${cat === 'all' ? '' : `?category=${cat}`}`)}
                 className={s.pillB}
-                aria-current={category === cat ? 'page' : undefined}
+                aria-current={category === cat && topic === 'all' ? 'page' : undefined}
               >
                 {cat !== 'all' ? (
                   <span className={s.sw} style={{ background: SWATCH[cat] }} aria-hidden="true" />
@@ -138,6 +142,7 @@ export default async function HaberlerPage({
                 {t(`cats.${cat}`)}
               </Link>
             ))}
+            <Link href={withLocale(locale, '/haberler?topic=franchise')} className={s.pillB} aria-current={topic === 'franchise' ? 'page' : undefined} data-testid="franchise-news-filter">{tf('filter')}</Link>
           </nav>
         </div>
       </div>
@@ -217,12 +222,13 @@ export default async function HaberlerPage({
         <AdSlot placement="news-inline" className={s.adInline} />
 
         <NewsArchive
-          key={`${category}-${page}`}
+          key={`${category}-${topic}-${page}`}
           initialItems={grid}
           excludedIds={[...shownInLead, ...railIds]}
           initialOffset={offset + PAGE_SIZE}
           total={result.total}
           category={category}
+          topic={topic}
           locale={locale}
         />
         {totalPages > 1 ? (

@@ -458,7 +458,7 @@ export default async function BlogDetailPage({
                 <Icon name="tg" />
                 t.me/{TELEGRAM_HANDLE}
               </a>
-              <BooksPromo />
+              <BooksPromo context={`${article.slug} ${article.title}`} />
               <AdSlot placement="blog-sidebar" />
             </aside>
           </div>
