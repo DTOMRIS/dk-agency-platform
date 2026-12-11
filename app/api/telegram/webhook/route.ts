@@ -109,8 +109,8 @@ export async function POST(request: NextRequest) {
     const listingId = Number(listingMatch[2]);
     const approving = listingMatch[1] === 'approve';
     const result = approving
-      ? await approveListingFromTelegram(listingId)
-      : await rejectListingFromTelegram(listingId);
+      ? await approveListingFromTelegram(listingId, { defer: after })
+      : await rejectListingFromTelegram(listingId, { defer: after });
     let listingStatus: string;
     let listingButtons: Array<Array<{ text: string; url: string }>> = [];
     if (result.ok) {

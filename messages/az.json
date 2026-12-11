@@ -1,4 +1,166 @@
 {
+  "listingModeration": {
+    "save": "Dəyişikliyi saxla",
+    "saving": "Saxlanılır…",
+    "saved": "Status saxlanıldı.",
+    "failed": "Dəyişiklik təsdiqlənmədi. Məlumatlar saxlanılıb; yenidən cəhd edin.",
+    "conflict": "Elanın statusu başqa yerdə dəyişib. Səhifəni yeniləyib statusu yoxlayın.",
+    "invalidTransition": "Bu status keçidi mümkün deyil. Hazırkı statusu yoxlayın.",
+    "reasonRequired": "Rədd səbəbini yazın.",
+    "retry": "Yenidən cəhd et",
+    "retryBatch": "Seçim saxlanılıb. Statusu yoxlayıb əməliyyat düyməsinə yenidən basın.",
+    "batchSummary": "{updated} elan yeniləndi, {skipped} elan ötürüldü."
+  },
+  "listingNotification": {
+    "title": "Elanınıza yeni sorğu var",
+    "subject": "DK Agency — elanınıza yeni sorğu",
+    "greeting": "Salam, {name}.",
+    "open": "Sorğunu hesabımda aç",
+    "note": "Əlaqə məlumatlarını hesabınıza daxil olduqdan sonra görə bilərsiniz. Bu e-poçta cavab vermək alıcıya mesaj göndərmir."
+  },
+  "listingContact": {
+    "contactEyebrow": "Elan sahibi ilə əlaqə",
+    "contactTitle": "Sualınızı birbaşa ünvanlayın",
+    "messageAction": "Mesaj yaz",
+    "callAction": "Zəng et",
+    "whatsappAction": "WhatsApp",
+    "whatsappOpener": "Salam! DK Agency-də {code} nömrəli «{title}» elanı barədə məlumat almaq istəyirəm.",
+    "channelHelp": "Yeni müraciətlər hesabı bağlı olan satıcının panelində görünür; ona e-poçtla da xəbər verilir.",
+    "externalNote": "WhatsApp və zəng ayrı tətbiqdə açılır. Sayt bu kanallarda mesajın göndərilməsini və ya oxunmasını izləmir.",
+    "formTitle": "Elan sahibinə mesaj",
+    "formHelp": "{code} elanı haqqında sualınızı yazın. Cavab üçün əlaqə məlumatınızı əlavə edin.",
+    "nameLabel": "Adınız *",
+    "phoneLabel": "Telefonunuz *",
+    "emailLabel": "E-poçt (istəyə görə)",
+    "messageLabel": "Mesajınız *",
+    "consent": "Göndərməklə əlaqə məlumatınızı bu elan barədə cavab almaq üçün elan sahibi və DK ilə bölüşürsünüz.",
+    "submit": "Mesajı göndər",
+    "sending": "Saxlanılır…",
+    "savedTitle": "Mesajınız saxlanıldı",
+    "savedBody": "Müraciət qeydə alındı. Elan sahibi və ya DK verdiyiniz əlaqə məlumatları ilə cavab verə bilər.",
+    "failed": "Mesaj saxlanılmadı. Adı, telefonu və ən azı 10 simvolluq mesajı yoxlayıb yenidən sınayın. Yazdıqlarınız saxlanılıb.",
+    "failedRate": "Çox sorğu göndərilib. Bir qədər sonra yenidən sınayın. Yazdıqlarınız saxlanılıb.",
+    "failedClosed": "Bu elan hazırda müraciət qəbul etmir. Digər elanlara baxa bilərsiniz.",
+    "failedService": "Mesaj hazırda saxlanılmadı. Yazdıqlarınız saxlanılıb; bir qədər sonra yenidən sınayın.",
+    "closed": "Bu elan artıq müraciət qəbul etmir. Aktiv elanlara baxaraq axtarışınıza davam edə bilərsiniz."
+  },
+  "listingInbox": {
+    "title": "Elan müraciətləri",
+    "subtitle": "Elanlarınıza yazan alıcılar burada toplanır. Telefon, WhatsApp və ya e-poçtla cavab verin. Bu səhifə canlı çat deyil.",
+    "refresh": "Yenilə",
+    "refreshing": "Yenilənir…",
+    "retry": "Yenidən cəhd et",
+    "error": "Müraciətlər yenilənmədi. Əvvəl yüklənən məlumatlar saxlanılıb; yenidən cəhd edin.",
+    "search": "Müraciətlərdə axtar",
+    "searchHint": "Ad, mesaj və ya elan adı",
+    "listingFilter": "Elan",
+    "allListings": "Bütün elanlar",
+    "count": "{count} müraciət",
+    "noMatches": "Bu axtarışa uyğun müraciət tapılmadı.",
+    "call": "Zəng et",
+    "email": "E-poçt yaz",
+    "noContact": "Əlaqə məlumatı göstərilməyib.",
+    "sold": "«{title}» elanı satılmış kimi bağlanıb",
+    "expired": "«{title}» elanının müddəti bitib"
+  },
+  "listingQuick": {
+    "choiceTitle": "Elanı necə hazırlamaq istəyirsiniz?",
+    "choiceIntro": "İki üsul eyni yoxlama və göndərmə prosesinə aparır.",
+    "quickTitle": "Şəkil və mətnlə sürətli başla",
+    "quickBody": "WhatsApp mesajı kimi yazın, şəkilləri əlavə edin. AI mətndən elan layihəsi hazırlasın.",
+    "manualTitle": "5 addımlı formu doldur",
+    "manualBody": "Kateqoriya, məlumat, detallar, şəkillər və önizləməni özünüz doldurun.",
+    "preserve": "Üsulu dəyişəndə yazdıqlarınız və seçilmiş şəkillər qalır.",
+    "changeMode": "Üsulu dəyiş",
+    "quickHelp": "Mətndə nə satıldığını, yeri, qiyməti və məlum detalları yazın. Layihəni yoxlayıb tamamladıqdan sonra göndərəcəksiniz.",
+    "textLabel": "Elan mətni",
+    "textPlaceholder": "Məsələn: Nərimanovda işlək kafe devir olunur. Qiymət 45000 AZN, aylıq icarə 1800 AZN…",
+    "photoLabel": "Şəkillər (1–10 ədəd)",
+    "photoNote": "Şəkillər elana əlavə olunur. AI yalnız mətni oxuyur; şəkilləri və sənədləri yoxlamır.",
+    "photoAlt": "Elan şəkli {number}",
+    "textError": "10–3500 simvol arasında elan mətni yazın.",
+    "photoError": "Ən azı bir şəkil əlavə edin.",
+    "aiError": "AI layihəsi alınmadı. Girişinizi yoxlayın, tək bir elanı AZN qiyməti ilə yazın və yenidən sınayın; yaxud 5 addımlı formdan davam edin.",
+    "draftButton": "Elan layihəsini hazırla",
+    "busy": "Layihə hazırlanır…",
+    "photosBusy": "Şəkillər hazırlanır…",
+    "manualFallback": "5 addımlı formdan davam et",
+    "reviewNotice": "AI layihəsi hazırdır. Kateqoriyanı, mətni, qiyməti və bütün detalları yoxlayın; çatışmayanları tamamlayın. Hələ göndərilməyib."
+  },
+  "devirAssessment": {
+    "title": "Devir almaq, yoxsa sıfırdan açmaq?",
+    "intro": "Əvvəl məkanın risklərini, sonra pul ehtiyacını yoxlayın. Ucuz elan həmişə sərfəli biznes deyil.",
+    "declaration": "Cavablar sizin bəyanınızdır. DK sənədləri yoxlamır; bu nəticə qiymətləndirmə, hüquqi rəy və ya alış tövsiyəsi deyil.",
+    "statuses": {
+      "unknown": "Hələ yoxlanmayıb",
+      "verified": "Sənədlə yoxlamışam",
+      "problem": "Problem var"
+    },
+    "checks": {
+      "lease": {
+        "title": "İcarə və devir hüququ",
+        "help": "Mülkiyyətçinin yazılı razılığını, devir şərtlərini, qalan icarə müddətini və artım şərtlərini yoxlayın."
+      },
+      "exhaust": {
+        "title": "Baca və havalandırma",
+        "help": "Bacanın çıxışını, qoxu və səs təsirini, layihəni mühəndislə yerində yoxlayın."
+      },
+      "neighbors": {
+        "title": "Qonşu şikayətləri",
+        "help": "Əvvəlki şikayətləri, təmir vaxtlarını və həll olunmamış mübahisələri mülkiyyətçidən soruşun."
+      },
+      "power": {
+        "title": "Elektrik gücü",
+        "help": "Rəsmi ayrılmış gücü avadanlıqların eyni vaxtdakı yükü ilə elektrik mütəxəssisinə müqayisə etdirin."
+      },
+      "aqta": {
+        "title": "AQTA qeydiyyatı",
+        "help": "Obyekt və yeni operator üçün qeydiyyat tələblərini yoxlayın. AQTA qeydiyyatı üçün müraciət ASAN/KOBİA vasitəsilə verilir. Dövlət rüsumu yoxdur, müraciət pulsuzdur."
+      },
+      "records": {
+        "title": "Maliyyə qeydləri",
+        "help": "Satış, bank/POS, vergi, borc və avadanlıq mülkiyyəti qeydlərini tutuşdurun. Satış mənfəət deyil."
+      }
+    },
+    "costTitle": "Pul ehtiyacını müqayisə edin",
+    "costHelp": "Bütün xanaları AZN ilə doldurun. Xərc yoxdursa 0 yazın. Sıfırdan açılış büdcəsinə də depozit və dövriyyə kapitalını daxil edin.",
+    "costs": {
+      "price": "İstənilən devir qiyməti (AZN)",
+      "repair": "Təmir və texniki düzəliş (AZN)",
+      "deposit": "İcarə depoziti (AZN)",
+      "capital": "Dövriyyə kapitalı (AZN)",
+      "newOpening": "Sıfırdan açılışın tam büdcəsi (AZN)"
+    },
+    "verdicts": {
+      "stop": "Ödənişdən əvvəl problemləri həll edin",
+      "investigate": "Qərardan əvvəl çatışmayan məlumatı yoxlayın",
+      "review": "Növbəti addım: müstəqil sənəd və yerində yoxlama"
+    },
+    "counts": "Problem: {problems} · Yoxlanmamış: {unknown}",
+    "incomplete": "Müqayisə üçün bütün məbləğləri düzgün daxil edin.",
+    "total": "Devir üçün ilkin pul ehtiyacı: {value} AZN",
+    "difference": "Sıfırdan açılış büdcəsi − devir ehtiyacı: {value} AZN",
+    "comparisonNote": "Müsbət fərq devirin daha az ilkin pul tələb etdiyini göstərir. Bu, gəlirlilik və ya bazar dəyəri deyil; bilinməyən borclar və risklər ayrıca yoxlanmalıdır.",
+    "aiButton": "AI ilə növbəti addımı şərh et",
+    "aiBusy": "Şərh hazırlanır…",
+    "aiError": "AI şərhi alınmadı. Yuxarıdakı hesab və yoxlama siyahısı qüvvədədir; yenidən sınaya bilərsiniz.",
+    "privacy": "Cavablar bu səhifədə saxlanılır; səhifədən çıxanda itir. AI düyməsi yalnız seçilmiş statusları və məbləğləri şərh üçün göndərir.",
+    "nextSteps": "Növbəti addımlar",
+    "budgetLink": "Başabaş və açılış büdcəsi",
+    "aqtaLink": "AQTA yoxlama siyahısı",
+    "blogLink": "Bloqda devir və açılış məlumatları",
+    "expertLink": "Mütəxəssislə müzakirə et"
+  },
+  "listingAi": {
+    "request": "AI ilə elanı nəzərdən keçir",
+    "description": "Şərh yalnız daxil etdiyiniz məlumatlara əsaslanır. Bazar qiymətləndirməsi və ya sənədlərin təsdiqi deyil.",
+    "title": "AI şərhi",
+    "loading": "AI məlumatları nəzərdən keçirir…",
+    "waiting": "Bu, bir neçə saniyə çəkə bilər.",
+    "analyze": "AI şərhi al",
+    "error": "AI şərhi alınmadı. Yenidən cəhd edin və ya AI seçimini söndürüb elanı saxlayın.",
+    "saveError": "Elan saxlanmadı. Məlumatları yoxlayıb yenidən cəhd edin."
+  },
   "holiday2026": {
     "month": "NOYABR",
     "label": "Bayram təbriki",

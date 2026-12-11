@@ -1,10 +1,11 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { Check, Copy, MapPin, MessageCircle, Share2 } from 'lucide-react';
+import { Check, Copy, MapPin, Share2 } from 'lucide-react';
 import LeadForm from '@/components/listings/LeadForm';
+import ListingContactActions from '@/components/listings/ListingContactActions';
 import { getCategoryById } from '@/lib/data/listingCategories';
 import { getFieldsForType } from '@/lib/data/listingFieldConfig';
 import { type MockListing } from '@/lib/data/mockListings';
@@ -56,6 +57,7 @@ export function buildWhatsappShareText(listing: MockListing, lead: string, canon
 
 export default function ListingDetailClient({ listing, copy, locale, canonicalUrl }: Props) {
   const tBack = useTranslations('pageBack');
+  const contactFormId = `listing-contact-${useId()}`;
   const [activeImage, setActiveImage] = useState(0);
   const [toast, setToast] = useState('');
   const category = getCategoryById(listing.type);
@@ -63,7 +65,6 @@ export default function ListingDetailClient({ listing, copy, locale, canonicalUr
 
   const prefix = locale === 'az' ? '' : `/${locale}`;
   const shareLink = canonicalUrl;
-  const whatsappMessage = `Salam! DK Agency-dən ${listing.trackingCode} nömrəli "${listing.title}" elanı haqqında məlumat almaq istəyirəm.`;
 
   const handleCopy = async () => {
     if (!shareLink || !navigator.clipboard) return;
@@ -72,15 +73,12 @@ export default function ListingDetailClient({ listing, copy, locale, canonicalUr
     setTimeout(() => setToast(''), 2400);
   };
 
-  const handleWhatsapp = () => {
-    window.open(`https://wa.me/${listing.phone}?text=${encodeURIComponent(whatsappMessage)}`, '_blank', 'noopener,noreferrer');
-  };
 
   const ghostButton =
     'inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[#E4DCCD] bg-white px-5 py-3 text-sm font-bold text-[#0F172A] transition hover:border-[#0F172A]';
 
   return (
-    <main className={s.page}>
+    <main className={`${s.page} pb-40 lg:pb-0`}>
       <div className={home.wrap}>
         <Crumbs backHref={`${prefix}/ilanlar`} backLabel={tBack('listings')} trail={listing.trackingCode} />
 
@@ -90,7 +88,7 @@ export default function ListingDetailClient({ listing, copy, locale, canonicalUr
             <div className="overflow-hidden rounded-[22px] border border-[#E4DCCD] bg-white">
               <div className="relative aspect-[16/10]">
                 <Image
-                  src={listing.images[activeImage]?.url ?? listing.images[0]?.url ?? '/placeholder-listing.svg'}
+                  src={listing.images[activeImage]?.url ?? listing.images[0]?.url ?? '/images/listings/placeholder-1.svg'}
                   alt={listing.images[activeImage]?.alt ?? listing.title}
                   fill
                   className="object-cover"
@@ -167,18 +165,13 @@ export default function ListingDetailClient({ listing, copy, locale, canonicalUr
 
           {/* Right column */}
           <div className="space-y-4">
-            <LeadForm trackingCode={listing.trackingCode} title={listing.title} tone="v2" />
+            <ListingContactActions phone={listing.phone} trackingCode={listing.trackingCode} title={listing.title} formId={contactFormId} available={listing.status === 'showcase_ready'} />
+            {listing.status === 'showcase_ready' && <LeadForm key={listing.trackingCode} trackingCode={listing.trackingCode} title={listing.title} tone="v2" formId={contactFormId} />}
 
             <div className="rounded-[22px] border border-[#E4DCCD] bg-white p-5 sm:p-6">
               <h2 className="text-[20px] font-black tracking-[-0.02em] text-[#0F172A]">{copy.contact}</h2>
               <div className="mt-4 space-y-3">
-                <button
-                  type="button"
-                  onClick={handleWhatsapp}
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
-                >
-                  <MessageCircle className="h-5 w-5" /> {copy.whatsapp}
-                </button>
+
 
                 <button type="button" onClick={handleCopy} className={ghostButton}>
                   {toast ? <><Check className="h-4 w-4 text-emerald-600" /> {toast}</> : <><Copy className="h-4 w-4" /> {copy.copyLink}</>}

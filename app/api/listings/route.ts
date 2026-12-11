@@ -116,11 +116,10 @@ export async function POST(request: NextRequest) {
   }
 
   if (!dbAvailable || !db) {
-    return NextResponse.json({
-      success: true,
-      source: 'mock',
-      data: { id: Date.now(), trackingCode, ...body },
-    });
+    return NextResponse.json(
+      { success: false, error: 'Elan hazırda saxlanıla bilmir. Bir qədər sonra yenidən cəhd edin.' },
+      { status: 503 }
+    );
   }
 
   // Free listing limit: max 2 per non-admin user (until September 2026)

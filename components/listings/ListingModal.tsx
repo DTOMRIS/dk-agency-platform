@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import Image from 'next/image';
-import { Check, Copy, MapPin, MessageCircle, Share2, X } from 'lucide-react';
+import { Check, Copy, MapPin, Share2, X } from 'lucide-react';
 import LeadForm from '@/components/listings/LeadForm';
+import ListingContactActions from '@/components/listings/ListingContactActions';
 import { getCategoryById } from '@/lib/data/listingCategories';
 import { getFieldsForType } from '@/lib/data/listingFieldConfig';
 import type { MockListing } from '@/lib/data/mockListings';
@@ -33,6 +34,7 @@ function renderFieldValue(value: string | number | boolean | undefined, yes: str
 
 export default function ListingModal({ listing, onClose, tone = 'panel' }: ListingModalProps) {
   const t = useTranslations('listingsV2.detail');
+  const contactFormId = `listing-modal-contact-${useId()}`;
   const ui = LISTING_MODAL_TONES[tone];
   const [activeImage, setActiveImage] = useState(0);
   const [toast, setToast] = useState('');
@@ -60,21 +62,12 @@ export default function ListingModal({ listing, onClose, tone = 'panel' }: Listi
     typeof window === 'undefined'
       ? ''
       : `${window.location.origin}/ilanlar?tracking=${listing.trackingCode}`;
-  const whatsappMessage = `Salam! DK Agency-dən ${listing.trackingCode} nömrəli "${listing.title}" elanı haqqında məlumat almaq istəyirəm.`;
 
   const handleCopy = async () => {
     if (!shareLink || !navigator.clipboard) return;
     await navigator.clipboard.writeText(shareLink);
     setToast(t('linkCopied'));
     setTimeout(() => setToast(''), 2400);
-  };
-
-  const handleWhatsapp = () => {
-    window.open(
-      `https://wa.me/${listing.phone}?text=${encodeURIComponent(whatsappMessage)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
   };
 
   const handleShareWhatsapp = () => {
@@ -97,12 +90,12 @@ export default function ListingModal({ listing, onClose, tone = 'panel' }: Listi
           <X className="h-5 w-5" />
         </button>
 
-        <div className="grid gap-6 p-4 pb-8 md:grid-cols-[1.2fr_0.8fr] md:p-8">
+        <div className="grid gap-6 p-4 pb-44 md:grid-cols-[1.2fr_0.8fr] md:p-8 md:pb-44 lg:pb-8">
           <div className="space-y-5">
             <div className={ui.frame}>
               <div className="relative aspect-[16/10]">
                 <Image
-                  src={listing.images[activeImage]?.url ?? listing.images[0].url}
+                  src={listing.images[activeImage]?.url ?? listing.images[0]?.url ?? '/images/listings/placeholder-1.svg'}
                   alt={listing.images[activeImage]?.alt ?? listing.title}
                   fill
                   className="object-cover"
@@ -166,19 +159,12 @@ export default function ListingModal({ listing, onClose, tone = 'panel' }: Listi
           </div>
 
           <div className="space-y-4">
-            <LeadForm trackingCode={listing.trackingCode} title={listing.title} tone={tone} />
+            <ListingContactActions phone={listing.phone} trackingCode={listing.trackingCode} title={listing.title} formId={contactFormId} available={listing.status === 'showcase_ready'} />
+            {listing.status === 'showcase_ready' && <LeadForm key={listing.trackingCode} trackingCode={listing.trackingCode} title={listing.title} tone={tone} formId={contactFormId} />}
 
             <div className={`${ui.card} shadow-sm`}>
               <h3 className={ui.sectionTitle}>{t('contact')}</h3>
               <div className="mt-4 space-y-3">
-                <button
-                  type="button"
-                  onClick={handleWhatsapp}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-600"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {t('whatsapp')}
-                </button>
                 <button
                   type="button"
                   onClick={handleCopy}

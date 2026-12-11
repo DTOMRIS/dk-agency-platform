@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Bell, CheckCircle, Clock, Inbox, XCircle, type LucideIcon } from 'lucide-react';
 
 import { formatDate, useOwnerListings, type OwnerListing } from '@/components/b2b-panel/useOwnerListings';
@@ -14,20 +14,22 @@ const SEEN_KEY = 'dk_b2b_notifications_seen_at';
 
 type Item = { key: string; at: string; icon: LucideIcon; tone: string; text: string; href: string };
 
-function buildItems(listings: OwnerListing[], t: (k: string, v?: Record<string, string>) => string): Item[] {
+function buildItems(listings: OwnerListing[], t: (k: string, v?: Record<string, string>) => string, ti: (k: string, v?: Record<string, string>) => string): Item[] {
   const items: Item[] = [];
   for (const l of listings) {
-    const at = l.updatedAt ?? l.createdAt;
+    const at = (l.status === 'showcase_ready' ? l.publishedAt : undefined) ?? l.updatedAt ?? l.createdAt;
     if (l.status === 'showcase_ready') {
-      items.push({ key: `s-${l.id}`, at, icon: CheckCircle, tone: 'bg-green-50 text-green-600', text: t('published', { title: l.title }), href: '/b2b-panel/ilanlarim' });
+      items.push({ key: `s-${l.id}`, at, icon: CheckCircle, tone: 'bg-green-50 text-green-600', text: t('published', { title: l.title }), href: `/b2b-panel/ilanlarim/${l.id}` });
     } else if (l.status === 'rejected') {
       const reason = l.rejectedReason ? ` — ${l.rejectedReason}` : '';
-      items.push({ key: `s-${l.id}`, at, icon: XCircle, tone: 'bg-red-50 text-red-600', text: t('rejected', { title: l.title }) + reason, href: '/b2b-panel/ilanlarim' });
+      items.push({ key: `s-${l.id}`, at, icon: XCircle, tone: 'bg-red-50 text-red-600', text: t('rejected', { title: l.title }) + reason, href: `/b2b-panel/ilanlarim/${l.id}` });
+    } else if (l.status === 'sold' || l.status === 'expired') {
+      items.push({ key: `s-${l.id}`, at, icon: Clock, tone: 'bg-slate-100 text-slate-700', text: ti(l.status, { title: l.title }), href: `/b2b-panel/ilanlarim/${l.id}` });
     } else if (l.status !== 'draft') {
-      items.push({ key: `s-${l.id}`, at, icon: Clock, tone: 'bg-amber-50 text-amber-600', text: t('inReview', { title: l.title }), href: '/b2b-panel/ilanlarim' });
+      items.push({ key: `s-${l.id}`, at, icon: Clock, tone: 'bg-amber-50 text-amber-600', text: t('inReview', { title: l.title }), href: `/b2b-panel/ilanlarim/${l.id}` });
     }
     (l.leads ?? []).forEach((lead, i) => {
-      items.push({ key: `l-${l.id}-${i}`, at: lead.createdAt, icon: Inbox, tone: 'bg-indigo-50 text-indigo-600', text: t('newOffer', { name: lead.name, title: l.title }), href: '/b2b-panel/teklifler' });
+      items.push({ key: `l-${l.id}-${i}`, at: lead.createdAt, icon: Inbox, tone: 'bg-indigo-50 text-indigo-600', text: t('newOffer', { name: lead.name, title: l.title }), href: `/b2b-panel/teklifler?listing=${l.id}` });
     });
   }
   return items.sort((a, b) => b.at.localeCompare(a.at));
@@ -42,21 +44,23 @@ function readSeen(): string | null {
 }
 
 export default function NotificationsPage() {
+  const locale = useLocale();
   const t = useTranslations('b2bPages.notifications');
+  const ti = useTranslations('listingInbox');
   const { listings, loading, failed } = useOwnerListings();
   // Səhifə açılanda əvvəlki "görüldü" anı oxunur; sonra indiki an yazılır (növbəti açılış üçün).
   const [seenAt] = useState<string | null>(() => (typeof window === 'undefined' ? null : readSeen()));
 
   useEffect(() => {
-    if (loading) return;
+    if (loading || failed) return;
     try {
       localStorage.setItem(SEEN_KEY, new Date().toISOString());
     } catch {
       /* gizli rejim — oxunmamış nişanı sadəcə işləmir */
     }
-  }, [loading]);
+  }, [loading, failed]);
 
-  const items = buildItems(listings, t);
+  const items = buildItems(listings, t, ti);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
@@ -82,7 +86,7 @@ export default function NotificationsPage() {
             const unread = seenAt === null || item.at > seenAt;
             return (
               <li key={item.key}>
-                <Link href={item.href} className="flex items-start gap-3 p-4 hover:bg-slate-50">
+                <Link href={`${locale === 'az' ? '' : `/${locale}`}${item.href}`} className="flex items-start gap-3 p-4 hover:bg-slate-50">
                   <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${item.tone}`}>
                     <Icon size={16} />
                   </span>

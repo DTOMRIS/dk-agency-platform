@@ -1,12 +1,12 @@
 # DK Agency — System Audit (CANLI)
 
 > Avtomatik: `node scripts/generate-audit.mjs` | Hər PR-ın DoD-una daxil.
-> Son güncəlləmə: 2026-12-06 16:09:26 | Branch: feat/TASK-0578-winter-snow | 08e56d96
+> Son güncəlləmə: 2026-12-11 06:04:35 | Branch: feat/TASK-0580-devir-assessment | c41b42e9
 
 ## Route İnventarı
 | Kateqoriya | Say |
 |-----------|-----|
-| Toplam page.tsx | 256 |
+| Toplam page.tsx | 258 |
 | Dashboard | 66 |
 | Toolkit | 51 |
 
@@ -22,7 +22,7 @@ AI Insight bağlı səhifə: **9**
 ## i18n
 | AZ | EN | RU | TR | Parity |
 |----|----|----|----|----|
-| 6207 | 6207 | 6207 | 6207 | ✅ |
+| 6335 | 6335 | 6335 | 6335 | ✅ |
 
 ## Protected (14)
 - `lib/data/listingFieldConfig.ts`
@@ -43,18 +43,18 @@ AI Insight bağlı səhifə: **9**
 ## ENV (.env.local)
 | Key | Status |
 |-----|--------|
-| DEEPSEEK_API_KEY | ✅ |
+| DEEPSEEK_API_KEY | ❌ |
 | GEMINI_API_KEY | ❌ Yoxdur / İstifadə edilmir (DeepSeek/Claude aktiv) |
 | ANTHROPIC_API_KEY | ⚠️ fallback yox |
-| SMTP_USER | ✅ |
+| SMTP_USER | ❌ |
 
 ## Email Backend
 | Komponent | Status |
 |-----------|--------|
 | Provider | ✅ Hostinger SMTP (nodemailer) |
 | Templates | ✅ lib/email/templates.ts |
-| Routes | ✅ 11 API route sendEmail() |
-| SMTP_USER | ✅ .env.local-da dolu |
+| Routes | ✅ 10 API route sendEmail() |
+| SMTP_USER | ⚠️ boş → console.log mock |
 
 ## Fatura OCR
 | Komponent | Status |

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
 import { ArrowRight, Briefcase, ChevronDown, ChevronUp, PackageSearch, Search, SlidersHorizontal } from 'lucide-react';
+import DevirAssessment from '@/components/listings/DevirAssessment';
 import ListingCard from '@/components/listings/ListingCard';
 import ListingModal from '@/components/listings/ListingModal';
 import {
@@ -168,6 +169,8 @@ export default function ListingsShowcasePage() {
           </div>
         </div>
       </section>
+
+      <section className={`${home.wrap} pb-8`}><DevirAssessment /></section>
 
       {/* ── Filter Bar (sticky) ──────────────────────────── */}
       <section className="sticky top-[68px] z-20 border-y border-[#E4DCCD] bg-[#FBF8F3]/95 backdrop-blur-md xl:top-[76px]">
