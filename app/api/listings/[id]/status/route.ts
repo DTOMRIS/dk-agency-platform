@@ -1,46 +1,43 @@
-import { eq } from 'drizzle-orm';
-import { NextRequest, NextResponse } from 'next/server';
-import { db, dbAvailable } from '@/lib/db';
-import { listings } from '@/lib/db/schema';
-import { getServerMemberSession } from '@/lib/members/server-session';
+import { NextRequest, NextResponse, after } from 'next/server';
+import { requireApiAdmin } from '@/lib/api/guards';
 import { updateListingStatus } from '@/lib/repositories/listingRepository';
+import { notifyListingStatus } from '@/lib/listings/status-notification';
+import { LISTING_STATUSES, type ListingWorkflowStatus } from '@/lib/utils/listingStatus';
 
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> },
-) {
-  const session = await getServerMemberSession();
-  if (!session.loggedIn || session.plan !== 'admin') {
-    return NextResponse.json({ success: false, error: 'Admin girişi tələb olunur.' }, { status: 403 });
-  }
-
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const guard = await requireApiAdmin();
+  if (!guard.ok) return guard.response;
   const { id } = await params;
-  const body = await request.json();
-
-  const result = await updateListingStatus(Number(id), {
-    status: body.status,
-    isShowcase: body.isShowcase,
-    isFeatured: body.isFeatured,
-    rejectedReason: body.rejectedReason || null,
-  });
-
-  // Send status change emails (fire-and-forget)
-  if (dbAvailable && db && (body.status === 'showcase_ready' || body.status === 'rejected')) {
-    db.select({ email: listings.email, trackingCode: listings.trackingCode, title: listings.title, ownerName: listings.ownerName })
-      .from(listings)
-      .where(eq(listings.id, Number(id)))
-      .then((rows) => {
-        const row = rows[0];
-        if (!row?.email) return;
-        return import('@/lib/email/templates').then(({ emailTemplates, sendEmail }) => {
-          const template = body.status === 'showcase_ready'
-            ? emailTemplates.listingApproved(row.trackingCode || id, row.title || 'Elan', row.ownerName || 'Üzv')
-            : emailTemplates.listingRejected(row.trackingCode || id, 'Admin qərarı ilə rədd edildi', row.ownerName || 'Üzv');
-          return sendEmail(row.email!, template);
-        });
-      })
-      .catch((err) => console.error('[email] Listing status notification failed:', err));
+  const listingId = Number(id);
+  if (!/^\d+$/.test(id) || !Number.isSafeInteger(listingId) || listingId <= 0) {
+    return NextResponse.json({ success: false, error: 'Invalid listing id' }, { status: 400 });
   }
-
+  let body: unknown;
+  try { body = await request.json(); } catch {
+    return NextResponse.json({ success: false, error: 'Invalid JSON' }, { status: 400 });
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return NextResponse.json({ success: false, error: 'Invalid input' }, { status: 400 });
+  }
+  const input = body as Record<string, unknown>;
+  if (typeof input.status !== 'string' || !Object.hasOwn(LISTING_STATUSES, input.status)
+    || (input.isShowcase !== undefined && typeof input.isShowcase !== 'boolean')
+    || (input.isFeatured !== undefined && typeof input.isFeatured !== 'boolean')
+    || (input.rejectedReason != null && typeof input.rejectedReason !== 'string')) {
+    return NextResponse.json({ success: false, error: 'Invalid input' }, { status: 400 });
+  }
+  const status = input.status as ListingWorkflowStatus;
+  const result = await updateListingStatus(listingId, {
+    status,
+    isShowcase: input.isShowcase as boolean | undefined,
+    isFeatured: input.isFeatured as boolean | undefined,
+    rejectedReason: typeof input.rejectedReason === 'string' ? input.rejectedReason.trim().slice(0, 5000) : null,
+  });
+  if (!result.success) {
+    const httpStatus = result.error === 'not_found' ? 404 : result.error === 'unavailable' ? 503
+      : result.error === 'conflict' ? 409 : 400;
+    return NextResponse.json({ success: false, error: result.error }, { status: httpStatus });
+  }
+  if (result.changed) after(() => notifyListingStatus(listingId, status));
   return NextResponse.json({ success: true, source: result.source });
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 import {
@@ -258,6 +259,7 @@ function formatDate(value: string) {
 }
 
 export default function DashboardIlanlarPage() {
+  const tm = useTranslations('listingModeration');
   const pathname = usePathname();
   const locale = normalizeLocale(pathname.split('/')[1]);
   const copy = pageCopy[locale];
@@ -274,6 +276,9 @@ export default function DashboardIlanlarPage() {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [batchLoading, setBatchLoading] = useState(false);
   const [batchReason, setBatchReason] = useState('');
+  const [refreshVersion, setRefreshVersion] = useState(0);
+  const [batchResult, setBatchResult] = useState<{ updated: number; skipped: number; errors: string[] } | null>(null);
+  const [batchError, setBatchError] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -322,7 +327,7 @@ export default function DashboardIlanlarPage() {
     return () => {
       cancelled = true;
     };
-  }, [page, search, statusFilter]);
+  }, [page, search, statusFilter, refreshVersion]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -347,34 +352,29 @@ export default function DashboardIlanlarPage() {
 
   const handleBatchStatus = useCallback(
     async (targetStatus: ListingWorkflowStatus) => {
-      if (selectedIds.size === 0) return;
-      if (targetStatus === 'rejected' && !batchReason.trim()) return;
-      setBatchLoading(true);
+      if (selectedIds.size === 0 || batchLoading) return;
+      if (targetStatus === 'rejected' && !batchReason.trim()) { setBatchError(tm('reasonRequired')); return; }
+      setBatchLoading(true); setBatchError(''); setBatchResult(null);
       try {
-        const res = await fetch('/api/listings/batch-status', {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ids: Array.from(selectedIds),
-            status: targetStatus,
-            rejectedReason: targetStatus === 'rejected' ? batchReason.trim() : undefined,
-          }),
+        const response = await fetch('/api/listings/batch-status', {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids: Array.from(selectedIds), status: targetStatus,
+            rejectedReason: targetStatus === 'rejected' ? batchReason.trim() : undefined }),
         });
-        const data = await res.json();
-        if (data.success) {
-          // Refresh listings
-          setSelectedIds(new Set());
-          setBatchReason('');
-          setPage(1);
-          setStatusFilter('all');
+        const payload: unknown = await response.json().catch(() => null);
+        if (!response.ok || !payload || typeof payload !== 'object' || !('success' in payload) || payload.success !== true
+          || !('updated' in payload) || typeof payload.updated !== 'number' || !('skipped' in payload) || typeof payload.skipped !== 'number') {
+          setBatchError(tm('failed')); return;
         }
-      } catch {
-        // silent
-      } finally {
-        setBatchLoading(false);
-      }
+        const errors = 'errors' in payload && Array.isArray(payload.errors) ? payload.errors.filter((value): value is string => typeof value === 'string') : [];
+        setBatchResult({ updated: payload.updated, skipped: payload.skipped, errors });
+        if (payload.skipped === 0 && errors.length === 0 && payload.updated === selectedIds.size) {
+          setSelectedIds(new Set()); setBatchReason('');
+        }
+      } catch { setBatchError(tm('failed')); }
+      finally { setBatchLoading(false); setRefreshVersion(value => value + 1); }
     },
-    [selectedIds, batchReason]
+    [selectedIds, batchReason, batchLoading, tm]
   );
 
   function getAgeBadge(createdAt: string) {
@@ -470,6 +470,8 @@ export default function DashboardIlanlarPage() {
           </div>
         </div>
 
+        {batchError && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-slate-900">{batchError}<p className="mt-2">{tm('retryBatch')}</p></div>}
+        {batchResult && <div role="status" className="rounded-xl border border-slate-300 bg-white p-4 text-sm text-slate-900"><p>{tm('batchSummary', { updated: batchResult.updated, skipped: batchResult.skipped })}</p>{batchResult.errors.length > 0 && <ul className="mt-2 list-inside list-disc">{batchResult.errors.slice(0, 10).map((error, index) => <li key={index} className="break-words">{error}</li>)}</ul>}</div>}
         {/* Batch action bar */}
         {selectedIds.size > 0 && (
           <div className={`${cardCls} flex flex-wrap items-center gap-2 p-3 sm:p-4`}>
@@ -511,7 +513,7 @@ export default function DashboardIlanlarPage() {
             </div>
             <button
               type="button"
-              onClick={() => { setSelectedIds(new Set()); setBatchReason(''); }}
+              disabled={batchLoading} onClick={() => { setSelectedIds(new Set()); setBatchReason(''); }}
               className="ml-auto inline-flex h-8 items-center rounded-full px-3 text-[12px] font-semibold text-[#334155] hover:bg-[#EFE9DE]"
             >
               {copy.batchCancel}
@@ -526,7 +528,7 @@ export default function DashboardIlanlarPage() {
               <thead>
                 <tr className="bg-[#FBF8F3] text-left text-[12px] uppercase tracking-wide text-[#5B6474]">
                   <th className="w-10 px-4 py-4">
-                    <button type="button" onClick={toggleAll} className="text-[#5B6474] hover:text-[#0F172A]">
+                    <button type="button" disabled={batchLoading} onClick={toggleAll} className="text-[#5B6474] hover:text-[#0F172A]">
                       {selectedIds.size === listings.length && listings.length > 0 ? <CheckSquare className="h-4 w-4 text-[#0F172A]" /> : <Square className="h-4 w-4" />}
                     </button>
                   </th>
@@ -554,7 +556,7 @@ export default function DashboardIlanlarPage() {
                       className={`border-t border-[#EFE9DE] text-[#5B6474] transition-colors ${isSelected ? 'bg-[#EFE9DE]' : 'hover:bg-[#FBF8F3]'}`}
                     >
                       <td className="px-4 py-3.5">
-                        <button type="button" onClick={() => toggleSelect(listing.id)} className="text-[#5B6474] hover:text-[#0F172A]">
+                        <button type="button" disabled={batchLoading} onClick={() => toggleSelect(listing.id)} className="text-[#5B6474] hover:text-[#0F172A]">
                           {isSelected ? <CheckSquare className="h-4 w-4 text-[#0F172A]" /> : <Square className="h-4 w-4" />}
                         </button>
                       </td>

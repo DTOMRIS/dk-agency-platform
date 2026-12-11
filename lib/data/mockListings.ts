@@ -52,6 +52,7 @@ export interface MockListing {
   rejectedReason?: string | null;
   createdAt: string;
   updatedAt: string;
+  publishedAt?: string;
 }
 
 const IMG = [

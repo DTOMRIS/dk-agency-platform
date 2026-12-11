@@ -1,14 +1,14 @@
 # DK Agency — Sistem xəritəsi (avtomatik)
 
-> `node scripts/generate-system-map.mjs` · 2026-12-11 · feat/TASK-0580-devir-assessment · 46dd183c
+> `node scripts/generate-system-map.mjs` · 2026-12-11 · feat/TASK-0580-devir-assessment · 03cc5790
 > **Qayda (Doğan 10.10.2026):** səhifəyə toxunmazdan əvvəl bu faylı oxu. Eyni işi görən başqa səhifə / komponent varsa, düzəlişi ORADA və ya ortaq komponentdə et — yeni yamaq yazma. İş bitəndə xəritəni yenidən yarat.
 
 ## Xülasə
-- Ünvan: **138** (həqiqi səhifə 124, yönləndirmə 10, güzgü 4) · page faylı 255
-- Dizayn (həqiqi səhifələr): v2 **103** · köhnə **0** · qarışıq **0** · işarəsiz 21
+- Ünvan: **138** (həqiqi səhifə 123, yönləndirmə 11, güzgü 4) · page faylı 257
+- Dizayn (həqiqi səhifələr): v2 **102** · köhnə **0** · qarışıq **0** · işarəsiz 21
 - Geri düyməsi yoxdur: **0** səhifə
 - API: **118** route · yoxlanmamış qorumasız: **0** · qəsdən ictimai (səbəbli): 34
-- Sənəd: 66 (+ 415 tapşırıq kartı)
+- Sənəd: 68 (+ 415 tapşırıq kartı)
 
 ## Eyni işi görən yerlər (dublikat riski)
 | İş | Səhifələr | Komponentlər | API |
@@ -21,7 +21,7 @@
 | Sezon | /marketinq/sezon-analitikasi | 5: marketinq-ocagi/hubs/SezonHub.tsx, marketinq-ocagi/sezon-analitikasi/SezonAnalitikasiPage.tsx, marketinq-ocagi/sezon-planlama/SezonForm.tsx, marketinq-ocagi/sezon-planlama/SezonPlanlamaPage.tsx, marketinq-ocagi/sezon-planlama/SezonResult.tsx | /api/marketing-tools/sezon-planlama |
 | Lokasiya | /marketinq/lokasyon-analiz | 1: marketinq-ocagi/lokasyon-analiz/LokasyonAnalizPage.tsx | — |
 | Audit / KST / yoxlama | /dashboard/aqta-checklist, /dashboard/auditor, /marketinq/restoran-audit, /toolkit/aqta-checklist | 4: marketinq-ocagi/kst-yoxlayici/KSTQuestionnaireForm.tsx, marketinq-ocagi/kst-yoxlayici/KSTResultCard.tsx, marketinq-ocagi/kst-yoxlayici/KSTYoxlayiciPage.tsx, marketinq-ocagi/restoran-audit/RestoranAuditPage.tsx | /api/marketing-tools/kst-yoxlayici |
-| Elan / listing | /b2b-panel/ilanlarim/[id]/edit, /b2b-panel/ilanlarim/[id], /b2b-panel/ilanlarim, /b2b-panel/yeni-ilan, /dashboard/ilanlar/[id], /dashboard/ilanlar, /dashboard/ilanlar/whatsapp, /ilan-ver, /ilanlar/[slug], /ilanlar, /is-elanlari, /listings, /dashboard/ilanlar/yarat | 8: listings/CreateListingForm.tsx, listings/DevirAssessment.tsx, listings/LeadForm.tsx, listings/ListingCard.tsx, listings/ListingDetailClient.tsx, listings/ListingForm.tsx, listings/ListingModal.tsx, listings/ListingsShowcasePage.tsx | /api/listings/[id]/leads, /api/listings/[id]/reviews, /api/listings/[id], /api/listings/[id]/status, /api/listings/admin/whatsapp-import, /api/listings/batch-status, /api/listings |
+| Elan / listing | /b2b-panel/ilanlarim/[id]/edit, /b2b-panel/ilanlarim/[id], /b2b-panel/ilanlarim, /b2b-panel/yeni-ilan, /dashboard/ilanlar/[id], /dashboard/ilanlar, /dashboard/ilanlar/whatsapp, /ilan-ver, /ilanlar/[slug], /ilanlar, /is-elanlari, /listings, /dashboard/ilanlar/yarat | 9: listings/CreateListingForm.tsx, listings/DevirAssessment.tsx, listings/LeadForm.tsx, listings/ListingCard.tsx, listings/ListingContactActions.tsx, listings/ListingDetailClient.tsx, listings/ListingForm.tsx, listings/ListingModal.tsx … | /api/listings/[id]/leads, /api/listings/[id]/reviews, /api/listings/[id], /api/listings/[id]/status, /api/listings/admin/whatsapp-import, /api/listings/batch-status, /api/listings |
 | Faktura / qaimə | /b2b-panel/faturalar, /dashboard/fatura-kateqoriyalar, /dashboard/faturalar/[id], /dashboard/faturalar | 0:  | /api/invoice-categories, /api/invoice-ocr, /api/invoice-pdf, /api/invoices |
 | Giriş / qeydiyyat | /auth/forgot-password, /auth/login, /auth/register, /forgot-password, /reset-password, /verify-email | 4: auth/AuthShell.tsx, auth/ForgotPasswordPageClient.tsx, auth/ResetPasswordPageClient.tsx, auth/VerifyEmailPageClient.tsx | /api/admin/members/[id]/reset-password, /api/auth/change-password, /api/auth/confirm, /api/auth/forgot-password, /api/auth/login, /api/auth/logout, /api/auth/me, /api/auth/register, /api/auth/reset-password, /api/auth/verify-email |
 | Başabaş | /toolkit/basabas | 0:  | — |
@@ -108,14 +108,14 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `/auth/login` | səhifə | v2 | — | ✓ | 25 | auth/AuthShell.tsx |
 | `/auth/register` | səhifə | v2 | — | ✓ | 54 | auth/AuthShell.tsx |
 
-### Müştəri paneli (b2b-panel) — 27 ünvan (v2 17 · köhnə 0 · qarışıq 0)
+### Müştəri paneli (b2b-panel) — 27 ünvan (v2 16 · köhnə 0 · qarışıq 0)
 | Ünvan | Növ | Dizayn | Giriş | Geri | AZ | Əsas komponent |
 |---|---|---|---|---|---|---|
 | `/b2b-panel` | səhifə | — | layout (/b2b-panel) | — (panel ana səhifəsi) | 1 | dashboard/RecommendationWidget.tsx, dashboard/NudgeBanner.tsx |
 | `/b2b-panel/[slug]` (yalnız kök) | səhifə | — | layout (/b2b-panel) | ✓ |  |  |
 | `/b2b-panel/analizler` (yalnız kök) | səhifə | — | layout (/b2b-panel) | ✓ | 5 |  |
 | `/b2b-panel/ayarlar` (yalnız kök) | səhifə | — | layout (/b2b-panel) | ✓ | 26 |  |
-| `/b2b-panel/bildirimler` (yalnız kök) | səhifə | — | layout (/b2b-panel) | ✓ | 2 | b2b-panel/useOwnerListings.ts |
+| `/b2b-panel/bildirimler` | səhifə | — | layout (/b2b-panel) | ✓ | 2 | b2b-panel/useOwnerListings.ts |
 | `/b2b-panel/destek` (yalnız kök) | səhifə | v2 | layout (/b2b-panel) | ✓ | 1 |  |
 | `/b2b-panel/faturalar` | səhifə | — | layout (/b2b-panel) | ✓ |  | LaunchCampaignBanner.tsx |
 | `/b2b-panel/favoriler` (yalnız kök) | səhifə | v2 | layout (/b2b-panel) | ✓ | 2 | listings/ListingCard.tsx, listings/ListingModal.tsx |
@@ -124,9 +124,9 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `/b2b-panel/ilanlarim/[id]/edit` | səhifə | v2 | layout (/b2b-panel) | ✓ | 19 | listings/ListingForm.tsx |
 | `/b2b-panel/marketinq-ocagi` | səhifə | v2 | layout (/b2b-panel) | ✓ | 100 | home/v2/homeV2.module.css, marketinq-ocagi/MarketinqV2.tsx |
 | `/b2b-panel/marketinq-ocagi/[slug]` | səhifə | v2 | layout (/b2b-panel) | ✓ | 112 | marketinq-ocagi/MarketinqV2.tsx, marketinq-ocagi/sosial-metrik/SosialMetrikPage.tsx, marketinq-ocagi/marka-kompasi/MarkaKompasiPage.tsx |
-| `/b2b-panel/mesajlar` | səhifə | v2 | layout (/b2b-panel) | ✓ | 23 |  |
+| `/b2b-panel/mesajlar` | → /${locale} | — | layout (/b2b-panel) | ✓ |  |  |
 | `/b2b-panel/profil` (yalnız kök) | səhifə | — | layout (/b2b-panel) | ✓ | 40 |  |
-| `/b2b-panel/teklifler` (yalnız kök) | səhifə | — | layout (/b2b-panel) | ✓ | 1 | b2b-panel/useOwnerListings.ts |
+| `/b2b-panel/teklifler` | səhifə | — | layout (/b2b-panel) | ✓ |  | b2b-panel/useOwnerListings.ts |
 | `/b2b-panel/toolkit` | → /toolkit | — | layout (/b2b-panel) | ✓ |  |  |
 | `/b2b-panel/toolkit/financial-health` (yalnız kök) | səhifə | v2 | layout (/b2b-panel) | ✓ | 3 | shared/ComingSoon.tsx |
 | `/b2b-panel/toolkit/franchise-readiness` (yalnız kök) | səhifə | v2 | layout (/b2b-panel) | ✓ | 3 | shared/ComingSoon.tsx |
@@ -170,7 +170,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `/dashboard/franchise-leads` | səhifə | v2 | səhifədə | ✓ | 7 |  |
 | `/dashboard/funnel` | → /auth/login | v2 | səhifədə | ✓ |  | dashboard/ActivationFunnelWidget.tsx |
 | `/dashboard/ilanlar` | səhifə | v2 | layout (/dashboard) | ✓ | 49 |  |
-| `/dashboard/ilanlar/[id]` | səhifə | v2 | layout (/dashboard) | ✓ | 16 |  |
+| `/dashboard/ilanlar/[id]` | səhifə | v2 | layout (/dashboard) | ✓ | 15 |  |
 | `/dashboard/ilanlar/whatsapp` | səhifə | v2 | layout (/dashboard) | ✓ | 72 |  |
 | `/dashboard/ilanlar/yarat` (yalnız kök) | səhifə | v2 | layout (/dashboard) | ✓ |  | listings/CreateListingForm.tsx |
 | `/dashboard/kazan-leads` | səhifə | v2 | səhifədə | ✓ |  | dashboard/KazanSalesBoard.tsx |
@@ -306,7 +306,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/ADR/README.md` | Architecture Decision Records (ADR) | 2026-10-08 | 37 |
 | `docs/ADR/_TEMPLATE.md` | ADR-NNNN: {Başlıq} | 2026-05-27 | 25 |
 | `docs/API-MAP.md` | API Map — DK Agency Platform | 2026-05-27 | 167 |
-| `docs/ARCHITECTURE/SYSTEM-MAP.md` | DK Agency — Sistem xəritəsi (avtomatik) | 2026-12-06 | 355 |
+| `docs/ARCHITECTURE/SYSTEM-MAP.md` | DK Agency — Sistem xəritəsi (avtomatik) | 2026-12-11 | 357 |
 | `docs/BLOG-CITATION-AUDIT.md` | Blog Atıf (Citation) Auditi — Tiered | 2026-06-06 | 73 |
 | `docs/BRAND-GUIDE.md` | DK Agency -- Marka Qaydalari | 2026-03-24 | 47 |
 | `docs/CHANGELOG.md` | CHANGELOG | 2026-12-06 | 682 |
@@ -331,9 +331,10 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/REPO-GOVERNANCE.md` | REPO GOVERNANCE | 2026-10-04 | 29 |
 | `docs/RSS-SOURCES.md` | RSS Mənbələri — Xəbər Aqreqasiyası | 2026-11-05 | 46 |
 | `docs/RUNBOOK.md` | RUNBOOK | 2026-09-13 | 67 |
+| `docs/SESSION-JOURNAL.md` | Session Journal | 2026-06-09 | 6 |
 | `docs/SKILL-MATRIX.md` | DK Agency Skill Matrix (v1) | 2026-06-07 | 80 |
 | `docs/STATE.md` | STATE | 2026-11-30 | 384 |
-| `docs/SYSTEM-AUDIT.md` | DK Agency — System Audit (CANLI) | 2026-12-06 | 76 |
+| `docs/SYSTEM-AUDIT.md` | DK Agency — System Audit (CANLI) | 2026-12-11 | 76 |
 | `docs/TASK-CARD-TEMPLATE.md` | Task Card Template | 2026-03-26 | 15 |
 | `docs/TECH_DEBT.md` | Tech Debt Registry — DK Agency Platform | 2026-09-29 | 281 |
 | `docs/XEBER-TERCUME-SISTEMI.md` | Xəbər Tərcümə Sistemi — Texniki Sənəd | 2026-03-26 | 142 |
@@ -351,4 +352,5 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/reports/2026-10-11-blog-content-audit.md` | Bloq məzmun auditi — 37 yazı (2026-10-11, TASK-0545) | 2026-10-11 | 25 |
 | `docs/reports/2026-10-11-owner-nory-marginedge.md` | Rəqib araşdırması — Owner.com, Nory, MarginEdge (2026-10-11) | 2026-10-11 | 23 |
 | `docs/reports/2026-10-11-whatsapp-automation.md` | WhatsApp avtomatlaşdırması — araşdırma (2026-10-11, TASK-0540) | 2026-10-11 | 31 |
-| `docs/reports/2026-12-11-devir-business-model.md` | Devir qərar dəstəyi — araşdırma və mərhələli biznes modeli |  | 72 |
+| `docs/reports/2026-12-11-devir-business-model.md` | Devir qərar dəstəyi — araşdırma və mərhələli biznes modeli | 2026-12-11 | 72 |
+| `docs/reports/2026-12-11-listing-contact-design.md` | Elan əlaqə axını — dizayn baxışı |  | 47 |

@@ -1,12 +1,12 @@
 # DK Agency — System Audit (CANLI)
 
 > Avtomatik: `node scripts/generate-audit.mjs` | Hər PR-ın DoD-una daxil.
-> Son güncəlləmə: 2026-12-11 04:42:48 | Branch: feat/TASK-0580-devir-assessment | 46dd183c
+> Son güncəlləmə: 2026-12-11 05:44:26 | Branch: feat/TASK-0580-devir-assessment | 03cc5790
 
 ## Route İnventarı
 | Kateqoriya | Say |
 |-----------|-----|
-| Toplam page.tsx | 256 |
+| Toplam page.tsx | 258 |
 | Dashboard | 66 |
 | Toolkit | 51 |
 
@@ -22,7 +22,7 @@ AI Insight bağlı səhifə: **9**
 ## i18n
 | AZ | EN | RU | TR | Parity |
 |----|----|----|----|----|
-| 6279 | 6279 | 6279 | 6279 | ✅ |
+| 6335 | 6335 | 6335 | 6335 | ✅ |
 
 ## Protected (14)
 - `lib/data/listingFieldConfig.ts`
@@ -53,7 +53,7 @@ AI Insight bağlı səhifə: **9**
 |-----------|--------|
 | Provider | ✅ Hostinger SMTP (nodemailer) |
 | Templates | ✅ lib/email/templates.ts |
-| Routes | ✅ 11 API route sendEmail() |
+| Routes | ✅ 10 API route sendEmail() |
 | SMTP_USER | ⚠️ boş → console.log mock |
 
 ## Fatura OCR

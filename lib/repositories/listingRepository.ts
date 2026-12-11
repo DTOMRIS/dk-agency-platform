@@ -2,7 +2,7 @@ import { and, desc, eq, gte, ilike, inArray, lte, or, sql } from 'drizzle-orm';
 import { db, dbAvailable } from '@/lib/db';
 import { listingLeads, listingMedia, listingReviews, listings } from '@/lib/db/schema';
 import { MOCK_LISTINGS, type MockListing } from '@/lib/data/mockListings';
-import type { ListingWorkflowStatus } from '@/lib/utils/listingStatus';
+import { canTransition, type ListingWorkflowStatus } from '@/lib/utils/listingStatus';
 import { pendingCountSql } from '@/lib/listings/pending-statuses';
 import { PUBLIC_CACHE_TAGS, invalidatePublicCache } from '@/lib/cache/public-cache';
 
@@ -76,6 +76,7 @@ function mapDbListing(
     rejectedReason: row.rejectedReason || null,
     createdAt: row.createdAt?.toISOString() || new Date().toISOString(),
     updatedAt: row.updatedAt?.toISOString() || new Date().toISOString(),
+    publishedAt: row.publishedAt?.toISOString(),
   };
 }
 
@@ -202,29 +203,39 @@ export async function updateListingStatus(
   }
 ) {
   if (!dbAvailable || !db) {
-    return { success: true, source: 'mock' as const };
+    return { success: false as const, source: 'unavailable' as const, error: 'unavailable' as const };
+  }
+  const [current] = await db.select({ status: listings.status }).from(listings).where(eq(listings.id, id));
+  if (!current) return { success: false as const, source: 'db' as const, error: 'not_found' as const };
+  const changed = current.status !== input.status;
+  if (changed && !canTransition(current.status as ListingWorkflowStatus, input.status)) {
+    return { success: false as const, source: 'db' as const, error: 'invalid_transition' as const };
   }
 
   const set: Record<string, unknown> = {
     status: input.status,
-    isShowcase: input.isShowcase ?? false,
-    isFeatured: input.isFeatured ?? false,
+    ...(input.isShowcase !== undefined ? { isShowcase: input.isShowcase } : input.status === 'showcase_ready' ? { isShowcase: true } : {}),
+    ...(input.isFeatured !== undefined ? { isFeatured: input.isFeatured } : {}),
     updatedAt: new Date(),
-    publishedAt: input.status === 'showcase_ready' ? new Date() : null,
+    ...(changed ? { publishedAt: input.status === 'showcase_ready' ? new Date() : null } : {}),
   };
 
-  if (input.status === 'rejected' && input.rejectedReason) {
-    set.rejectedReason = input.rejectedReason;
+  if (input.status === 'rejected') {
+    set.rejectedReason = input.rejectedReason || null;
   }
 
-  if (input.status === 'showcase_ready') {
+  if (changed && input.status === 'showcase_ready') {
     set.approvedAt = new Date();
+    set.rejectedReason = null;
   }
 
-  await db.update(listings).set(set).where(eq(listings.id, id));
+  const updated = await db.update(listings).set(set)
+    .where(and(eq(listings.id, id), eq(listings.status, current.status)))
+    .returning({ id: listings.id });
+  if (!updated.length) return { success: false as const, source: 'db' as const, error: 'conflict' as const };
   invalidatePublicCache(PUBLIC_CACHE_TAGS.listings);
 
-  return { success: true, source: 'db' as const };
+  return { success: true as const, changed, source: 'db' as const };
 }
 
 export async function createListingReview(listingId: number, input: ListingReviewInput) {

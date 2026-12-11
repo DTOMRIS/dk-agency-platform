@@ -41,6 +41,9 @@ interface PrivateContact {
 export default function DashboardIlanDetailPage() {
   const params = useParams<{ id: string }>();
   const t = useTranslations('listingDetail');
+  const tm = useTranslations('listingModeration');
+  const [statusSaving, setStatusSaving] = useState(false);
+  const [statusError, setStatusError] = useState('');
   const [listing, setListing] = useState<MockListing | null>(null);
   const [activeImage, setActiveImage] = useState(0);
   const [status, setStatus] = useState<ListingWorkflowStatus>('submitted');
@@ -124,28 +127,29 @@ export default function DashboardIlanDetailPage() {
   }
 
   const handleStatusUpdate = async () => {
-    if (!listing) return;
-    if (status !== nextStatus && !canTransition(status, nextStatus)) return;
-    if (nextStatus === 'rejected' && !rejectedReason.trim()) {
-      setToast('Rədd səbəbi yazılmalıdır!');
+    if (!listing || statusSaving) return;
+    if (status !== nextStatus && !canTransition(status, nextStatus)) { setStatusError(tm('invalidTransition')); return; }
+    if (nextStatus === 'rejected' && !rejectedReason.trim()) { setStatusError(tm('reasonRequired')); return; }
+    setStatusSaving(true); setStatusError(''); setToast('');
+    const target = nextStatus;
+    try {
+      const response = await fetch(`/api/listings/${listing.id}/status`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: target, isFeatured, isShowcase,
+          rejectedReason: target === 'rejected' ? rejectedReason.trim() : undefined }),
+      });
+      const payload: unknown = await response.json().catch(() => null);
+      if (!response.ok || !payload || typeof payload !== 'object' || !('success' in payload) || payload.success !== true) {
+        setStatusError(tm(response.status === 409 ? 'conflict' : 'failed')); return;
+      }
+      setStatus(target);
+      setListing(previous => previous ? { ...previous, status: target, isFeatured, isShowcase,
+        rejectedReason: target === 'rejected' ? rejectedReason.trim() : target === 'showcase_ready' ? null : previous.rejectedReason } : previous);
+      if (target === 'rejected') setRejectedReason('');
+      setToast(tm('saved'));
       setTimeout(() => setToast(''), 2400);
-      return;
-    }
-    // Email notifications are handled server-side in /api/listings/[id]/status PATCH
-    const response = await fetch(`/api/listings/${listing.id}/status`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        status: nextStatus,
-        isFeatured,
-        isShowcase,
-        rejectedReason: nextStatus === 'rejected' ? rejectedReason.trim() : undefined,
-      }),
-    }).catch(() => null);
-    setStatus(nextStatus);
-    if (nextStatus === 'rejected') setRejectedReason('');
-    setToast(t('statusUpdated'));
-    setTimeout(() => setToast(''), 2400);
+    } catch { setStatusError(tm('failed')); }
+    finally { setStatusSaving(false); }
   };
 
   const handleSaveNote = async () => {
@@ -410,6 +414,8 @@ export default function DashboardIlanDetailPage() {
               <div className="mt-4 space-y-4">
                 <select
                   value={nextStatus}
+                  disabled={statusSaving}
+                  data-testid="listing-status-select"
                   onChange={(event) => setNextStatus(event.target.value as ListingWorkflowStatus)}
                   className="w-full rounded-xl border border-[#E4DCCD] bg-[#FBF8F3] px-4 py-3 text-sm text-[#0F172A] outline-none focus:border-[#0F172A]"
                 >
@@ -428,6 +434,7 @@ export default function DashboardIlanDetailPage() {
                     </label>
                     <textarea
                       value={rejectedReason}
+                      disabled={statusSaving}
                       onChange={(e) => setRejectedReason(e.target.value)}
                       rows={3}
                       placeholder="Rədd səbəbini yazın (owner-ə göstəriləcək)..."
@@ -437,21 +444,24 @@ export default function DashboardIlanDetailPage() {
                 )}
 
                 <label className="flex items-center gap-3 rounded-2xl bg-[#FBF8F3] px-4 py-3 text-sm font-semibold text-[#334155]">
-                  <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} className="h-4 w-4 rounded border-[#E4DCCD] text-[var(--dk-red)]" />
+                  <input type="checkbox" disabled={statusSaving} checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} className="h-4 w-4 rounded border-[#E4DCCD] text-[var(--dk-red)]" />
                   Seçilmiş elan
                 </label>
                 <label className="flex items-center gap-3 rounded-2xl bg-[#FBF8F3] px-4 py-3 text-sm font-semibold text-[#334155]">
-                  <input type="checkbox" checked={isShowcase} onChange={(e) => setIsShowcase(e.target.checked)} className="h-4 w-4 rounded border-[#E4DCCD] text-[var(--dk-red)]" />
+                  <input type="checkbox" disabled={statusSaving} checked={isShowcase} onChange={(e) => setIsShowcase(e.target.checked)} className="h-4 w-4 rounded border-[#E4DCCD] text-[var(--dk-red)]" />
                   Vitrində göstər
                 </label>
 
                 <button
                   type="button"
                   onClick={handleStatusUpdate}
-                  className="w-full rounded-full bg-dk-red-strong px-5 py-3.5 text-sm font-bold text-white transition hover:bg-dk-red-deep"
+                  disabled={statusSaving}
+                  data-testid="listing-status-save"
+                  className="w-full rounded-full border border-[#BE2F47] bg-[#FFF1F3] px-5 py-3.5 text-sm font-bold text-slate-900 transition hover:bg-[#FCE3E8] disabled:opacity-60"
                 >
-                  Dəyiş
+                  {tm(statusSaving ? 'saving' : 'save')}
                 </button>
+                {statusError && <div role="alert" data-testid="listing-status-error" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-slate-900"><p>{statusError}</p><button type="button" disabled={statusSaving} onClick={() => void handleStatusUpdate()} className="mt-2 min-h-11 font-semibold text-slate-900 underline disabled:opacity-60">{tm('retry')}</button></div>}
               </div>
             </div>
 

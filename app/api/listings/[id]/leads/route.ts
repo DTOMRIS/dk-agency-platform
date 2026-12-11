@@ -1,11 +1,16 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { NextRequest, NextResponse, after } from 'next/server';
 import { db, dbAvailable } from '@/lib/db';
-import { listingLeads, listings } from '@/lib/db/schema';
+import { listingLeads, listings, users } from '@/lib/db/schema';
 import { getServerMemberSession } from '@/lib/members/server-session';
 import { getListingLeadsByListingId } from '@/lib/repositories/listingRepository';
 import { attributionLine } from '@/lib/analytics/attribution';
 import { readAttribution, recordLeadSource } from '@/lib/analytics/attribution-server';
+import { listingEnquirySchema } from '@/lib/listings/enquiry-schema';
+import { notifyListingPublisher } from '@/lib/listings/enquiry-notification';
+import { emailTemplates, sendEmail } from '@/lib/email/templates';
+import { contactNotificationPreview } from '@/lib/contact/capture';
+import { checkRateLimit, getClientIp, rateLimitExceeded, RATE_LIMITS } from '@/lib/utils/rate-limit';
 import { leadButtons, notifyOwner } from '@/lib/telegram/notify-owner';
 
 export async function GET(
@@ -22,84 +27,71 @@ export async function GET(
   return NextResponse.json({ success: true, data });
 }
 
+/** public-ok: bounded, rate-limited public enquiries for published listings only. */
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const { id } = await params;
-  const body = await request.json();
-  const listingId = Number(id);
+  const parsed = listingEnquirySchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) {
+    return NextResponse.json({ success: false, error: 'invalid_fields' }, { status: 400 });
+  }
+  const body = parsed.data;
+  const limit = checkRateLimit(`listing-enquiry:${getClientIp(request)}`, RATE_LIMITS.leadMessage);
+  if (!limit.success) return rateLimitExceeded(limit, body.locale);
 
   if (!dbAvailable || !db) {
-    // TASK-0538: was `success: true` (mock) — the lead was lost while the visitor saw «sent».
-    return NextResponse.json({ success: false, error: 'Müraciət hazırda qəbul edilmir.' }, { status: 503 });
+    return NextResponse.json({ success: false, error: 'unavailable' }, { status: 503 });
   }
+  const { id } = await params;
+  if (!id || id.length > 80) return NextResponse.json({ success: false, error: 'not_found' }, { status: 404 });
 
-  const resolvedListingId = Number.isNaN(listingId)
-    ? await db
-        .select({ id: listings.id })
-        .from(listings)
-        .where(eq(listings.trackingCode, id))
-        .then((items) => items[0]?.id)
-    : listingId;
+  try {
+    const numericId = /^\d+$/.test(id) ? Number(id) : null;
+    const [listing] = await db.select({
+      id: listings.id, status: listings.status, isShowcase: listings.isShowcase,
+      title: listings.title, trackingCode: listings.trackingCode,
+      ownerEmail: users.email, ownerName: users.name,
+    }).from(listings)
+      .leftJoin(users, and(eq(users.id, listings.ownerId), isNull(users.deletedAt)))
+      .where(and(numericId === null ? eq(listings.trackingCode, id) : eq(listings.id, numericId), isNull(listings.deletedAt)));
+    if (!listing || listing.status !== 'showcase_ready' || !listing.isShowcase) {
+      return NextResponse.json({ success: false, error: 'not_available' }, { status: 404 });
+    }
+    const [inserted] = await db.insert(listingLeads).values({
+      listingId: listing.id, name: body.name, phone: body.phone,
+      email: body.email || null, message: body.message, status: 'new',
+    }).returning({ id: listingLeads.id });
+    if (!inserted) throw new Error('Enquiry insert returned no record');
 
-  if (!resolvedListingId) {
-    return NextResponse.json({ success: false, error: 'Elan tapılmadı.' }, { status: 404 });
-  }
-
-  const inserted = await db
-    .insert(listingLeads)
-    .values({
-      listingId: resolvedListingId,
-      name: body.name,
-      phone: body.phone || null,
-      email: body.email || null,
-      message: body.message || null,
-      status: 'new',
-    })
-    .returning();
-
-  // Admin notification (fire-and-forget)
-  const listing = await db
-    .select({ trackingCode: listings.trackingCode, title: listings.title })
-    .from(listings)
-    .where(eq(listings.id, resolvedListingId))
-    .then((items) => items[0]);
-
-  // TASK-0541: listing enquiries only went by e-mail — now also the owner's Telegram, with the source.
-  const leadAttr = readAttribution(request);
-  after(async () => {
-    await recordLeadSource(leadAttr, 'listing_lead', listing?.trackingCode ? `/ilanlar/${listing.trackingCode}` : null);
-    await notifyOwner({
-      title: '🔔 Yeni elan müraciəti',
-      lines: [
-        listing?.title ? `Elan: ${listing.title}` : null,
-        listing?.trackingCode ? `Kod: ${listing.trackingCode}` : null,
-        `Ad: ${body.name || 'Anonim'}`,
-        body.phone ? `Telefon: ${body.phone}` : null,
-        body.email ? `E-poçt: ${body.email}` : null,
-        body.message ? `Mesaj: ${body.message}` : null,
-        attributionLine(leadAttr),
-      ],
-      buttons: leadButtons(body.phone, `/dashboard/ilanlar/${resolvedListingId}`),
+    const leadAttr = readAttribution(request);
+    after(async () => {
+      const jobs: Promise<unknown>[] = [
+        recordLeadSource(leadAttr, 'listing_lead', `/ilanlar/${listing.trackingCode}`),
+        notifyOwner({
+          title: '🔔 Yeni elan müraciəti',
+          lines: contactNotificationPreview([
+            `Elan: ${listing.title}`, `Kod: ${listing.trackingCode}`, `Ad: ${body.name}`,
+            `Telefon: ${body.phone}`, body.email ? `E-poçt: ${body.email}` : null,
+            `Mesaj: ${body.message}`, attributionLine(leadAttr),
+          ]),
+          buttons: leadButtons(body.phone, `/dashboard/ilanlar/${listing.id}`),
+        }),
+        sendEmail(process.env.ADMIN_EMAIL || 'info@dkagency.com.tr',
+          emailTemplates.listingLeadAdmin(listing.trackingCode, listing.title, body.name, body.phone!, body.message),
+          'listing_enquiry_admin'),
+      ];
+      if (listing.ownerEmail) jobs.push(notifyListingPublisher({
+        recipient: listing.ownerEmail, ownerName: listing.ownerName || '', listingId: listing.id,
+        listingTitle: listing.title, name: body.name, message: body.message,
+      }));
+      const outcomes = await Promise.allSettled(jobs);
+      for (const outcome of outcomes) if (outcome.status === 'rejected') console.error('[listing-enquiry] Notification task failed');
     });
-  });
-
-  if (listing) {
-    import('@/lib/email/templates').then(({ emailTemplates, sendEmail }) => {
-      const adminEmail = process.env.ADMIN_EMAIL || 'info@dkagency.com.tr';
-      sendEmail(
-        adminEmail,
-        emailTemplates.listingLeadAdmin(
-          listing.trackingCode || String(resolvedListingId),
-          listing.title || 'Elan',
-          body.name || 'Anonim',
-          body.phone || '-',
-          body.message || '',
-        ),
-      ).catch((err) => console.error('[email] Listing lead admin mail failed:', err));
-    }).catch((err) => console.error('[email] Listing lead admin import failed:', err));
+    // This confirms the database record only; SMTP/WhatsApp delivery is never claimed.
+    return NextResponse.json({ success: true, source: 'db', id: inserted.id }, { status: 201 });
+  } catch {
+    console.error('[listing-enquiry] Could not save enquiry');
+    return NextResponse.json({ success: false, error: 'unavailable' }, { status: 503 });
   }
-
-  return NextResponse.json({ success: true, source: 'db', data: inserted[0] }, { status: 201 });
 }
