@@ -8,6 +8,7 @@
  *          Only food + packaging move with sales; wages, rent and the rest are paid either way.
  */
 
+import { pnlScenario } from '@/lib/toolkit/product-scenarios';
 import { useMemo, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
@@ -52,12 +53,8 @@ export default function PnlScenarioPanel({ revenue, variableCost, labor, otherFi
   const breakeven = pnlBreakeven(revenue, variableCost, fixedCost);
 
   const scenario = useMemo(() => {
-    const sales = revenue * (1 + salesGrowth / 100);
-    const variable = variableCost * (1 + salesGrowth / 100) * (1 - foodCut / 100);
-    const fixed = fixedCost * (1 - fixedCut / 100);
-    const net = sales - variable - fixed;
-    return { sales, net, delta: net - netProfit };
-  }, [fixedCost, fixedCut, foodCut, netProfit, revenue, salesGrowth, variableCost]);
+    return pnlScenario(revenue, variableCost, fixedCost, salesGrowth, foodCut, fixedCut);
+  }, [fixedCost, fixedCut, foodCut, revenue, salesGrowth, variableCost]);
 
   if (revenue <= 0) return null;
 

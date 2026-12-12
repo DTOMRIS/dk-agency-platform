@@ -1,4 +1,47 @@
 {
+  "toolkitStories": {
+    "sample": "Örnek veriler · canlı hesaplama",
+    "pnl": {
+      "kicker": "01 / Ayın sonucu",
+      "title": "Satış artıyor. Peki kâr?",
+      "description": "Yalnızca ciroya bakmayın. Hangi giderlerin satışla arttığını, hangilerinin sabit kaldığını görün.",
+      "benefits": [
+        "Satış senaryosunu burada değiştirin.",
+        "Gıda ve ambalaj gideri satışla artar.",
+        "Kârı ve değişimi ayrı görün."
+      ],
+      "action": "Kendi ayımı hesaplayayım",
+      "screen": "Kâr ve zarar",
+      "sales": "Aylık satış",
+      "profit": "Net kâr",
+      "variable": "Gıda ve ambalaj",
+      "fixed": "Personel ve diğer sabit giderler",
+      "growth": "Satış artarsa ne değişir?",
+      "change": "Başlangıca göre fark"
+    },
+    "delivery": {
+      "kicker": "02 / Bir siparişin hesabı",
+      "title": "Sipariş geldi. Size ne kaldı?",
+      "description": "Komisyon tek gider değil. Gıda, ambalaj ve işçilik payını çıkarın, siparişten kalan tutarı görün.",
+      "benefits": [
+        "Komisyonu değiştirip sonucu karşılaştırın.",
+        "Örnekteki her gideri ayrı görün.",
+        "Kendi sözleşmenizin koşullarıyla devam edin."
+      ],
+      "action": "Kendi siparişimi hesaplayayım",
+      "screen": "Teslimat hesabı",
+      "order": "Sipariş tutarı",
+      "channel": "Teslimat kanalı",
+      "commission": "Komisyon",
+      "food": "Gıda · %33",
+      "other": "Ambalaj ve işçilik",
+      "remaining": "Bu giderlerden sonra kalan",
+      "note": "Kira, vergi ve diğer aylık giderler düşülmemiştir.",
+      "contract": "Örnek orandır. Sözleşmenizi kontrol edin.",
+      "lower": "Komisyonu azalt",
+      "raise": "Komisyonu artır"
+    }
+  },
   "toolkitStudio": {
     "title": "Restoran hesaplama araçları.",
     "description": "Porsiyon maliyetini, siparişten kalan tutarı ve aylık kârınızı hesaplayın.",

@@ -24,6 +24,7 @@ import {
   getToolMeta,
   type ToolGroup,
 } from '@/lib/toolkit/tool-directory';
+import ProductStories from './ProductStories';
 import { CostPreview, ExcelPreview } from './ToolkitPreviews';
 import s from './toolkitDirectory.module.css';
 
@@ -196,6 +197,8 @@ export default function ToolkitDirectory() {
           </div>
         </section>
       )}
+
+      {!q && group === 'all' && <ProductStories ready={ready} />}
 
       <section className={`${s.wrap} ${s.directory}`} aria-labelledby="tk-all-title">
         <div className={s.sectionHead}>

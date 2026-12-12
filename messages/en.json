@@ -1,4 +1,47 @@
 {
+  "toolkitStories": {
+    "sample": "Illustrative inputs · live calculation",
+    "pnl": {
+      "kicker": "01 / The monthly result",
+      "title": "Sales grow. Does profit?",
+      "description": "Look beyond turnover. See which costs rise with sales and which stay fixed.",
+      "benefits": [
+        "Change the sales scenario right here.",
+        "Food and packaging rise with sales.",
+        "See profit and the change separately."
+      ],
+      "action": "Calculate my month",
+      "screen": "Profit and loss",
+      "sales": "Monthly sales",
+      "profit": "Net profit",
+      "variable": "Food and packaging",
+      "fixed": "Labor and other fixed costs",
+      "growth": "What if sales grow?",
+      "change": "Change from the starting point"
+    },
+    "delivery": {
+      "kicker": "02 / Inside an order",
+      "title": "An order arrives. What stays?",
+      "description": "Commission is only one cost. Deduct food, packaging and labor to see what remains from an order.",
+      "benefits": [
+        "Adjust commission and compare the result.",
+        "See each cost used in this example.",
+        "Continue with your own contract terms."
+      ],
+      "action": "Calculate my order",
+      "screen": "Delivery calculation",
+      "order": "Order value",
+      "channel": "Delivery channel",
+      "commission": "Commission",
+      "food": "Food · 33%",
+      "other": "Packaging and labor",
+      "remaining": "Remaining after these costs",
+      "note": "Rent, tax and other monthly costs are not deducted.",
+      "contract": "Illustrative rate. Check your contract.",
+      "lower": "Lower commission",
+      "raise": "Raise commission"
+    }
+  },
   "toolkitStudio": {
     "title": "Restaurant calculators.",
     "description": "Calculate the cost per dish, earnings per order and monthly profit.",

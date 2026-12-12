@@ -194,25 +194,10 @@
   margin-block: 23px 12px;
   gap: clamp(18px,2vw,32px);
 }
-.ring {
-  flex: none;
-  width: clamp(116px, 11vw, 158px);
-  aspect-ratio: 1;
-  padding: 13px;
-  border-radius: 50%;
-}
-.ring > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: white;
-  border-radius: 50%;
-  width: 100%;
-  height: 100%;
-}
-.ring span, .price span { font-size: 14px; color: var(--muted); }
-.ring strong, .price strong {
+
+
+.price span { font-size: 14px; color: var(--muted); }
+.price strong {
   font-size: clamp(21px, 2vw, 31px);
   font-weight: 600;
   letter-spacing: -.036em;
@@ -480,7 +465,7 @@
   .hero { grid-template-columns: minmax(0,44%) minmax(0,51%); }
   .recipe { width: 93%; padding: 24px; }
   .price { width: 85%; padding: 18px 20px; }
-  .ring { padding: 10px; }
+
   .summary { gap: 16px; }
   .summary dl { font-size: 13px; }
   .tool { gap: 14px 10px; padding: 18px; }
@@ -498,9 +483,9 @@
   .recipe { width: 95%; padding: 20px; }
   .price { width: 92%; margin-right: 1%; }
   .summary { gap: 12px; }
-  .ring { width: 104px; padding: 9px; }
-  .ring strong { font-size: 20px; }
-  .price span, .ring span { font-size: 13px; }
+
+
+  .price span { font-size: 13px; }
   .summary dl > div { gap: 8px; }
   .copy h1 { font-size: 41px; }
   .picker button { font-size: 13px; padding-inline: 10px; }
@@ -516,7 +501,7 @@
   .hero[data-searching=true] { padding-bottom: 0; }
   .recipe { width: 90%; padding: 26px; }
   .price { width: 80%; margin-right: 4%; }
-  .ring { width: 130px; }
+
   .summary { gap: 20px; }
   .summary dl { font-size: 14px; }
   .featured > div { gap: 12px; }
@@ -542,9 +527,9 @@
   .recipe { width: calc(100% - 14px); padding: 16px 16px 19px; }
   .recipe h2 { font-size: 19px; }
   .recipe header p, .workbook p { font-size: 12px; }
-  .ring { width: 99px; padding: 8px; }
-  .ring span { font-size: 12px; }
-  .ring strong { font-size: 19px; }
+
+
+
   .summary { margin-block: 10px 3px; padding-top: 10px; gap: 12px; }
   .summary dl { font-size: 12px; }
   .summary dl > div { padding-block: 4px; }
@@ -589,10 +574,18 @@
 }
 @media (max-width: 380px) {
   .page { --edge: 18px; }
-  .ring { width: 89px; }
-  .ring strong { font-size: 17px; }
+
+
   .chips { column-gap: 10px; }
   .groups button { padding-inline: 7px; font-size: 13px; }
   .icon { width: 32px; height: 32px; }
   .tool footer { gap: 8px; }
 }
+
+/* Recipe workspace: linear cost breakdown, not a decorative circular KPI. */
+.costMetric { flex: none; width: 126px; border-left: 3px solid #d63b54; padding: 10px 0 10px 16px; }
+.costMetric span { display: block; color: #526173; font-size: 12px; }
+.costMetric strong { display: block; font-size: 34px; font-weight: 650; letter-spacing: -.04em; color: #142033; margin-block: 5px 13px; }
+.costMeter { height: 6px; width: 100%; background: #e3eaf2; border-radius: 2px; overflow: hidden; }
+.costMeter i { display: block; height: 100%; background: #d63b54; transition: width .2s; }
+@media(max-width:750px) { .costMetric { width: 106px; padding-left: 12px; } .costMetric strong { font-size: 29px; } }
