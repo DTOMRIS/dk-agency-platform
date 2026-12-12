@@ -84,6 +84,7 @@ const STATIC_PATHS: Array<{
   { path: '/', changeFrequency: 'daily', priority: 1 },
   { path: '/blog', changeFrequency: 'daily', priority: 0.9 },
   { path: '/haberler', changeFrequency: 'daily', priority: 0.9 },
+  { path: '/tanitim', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/toolkit', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/franchise', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/sektor', changeFrequency: 'weekly', priority: 0.8 },
@@ -144,14 +145,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entriesFor(`/haberler/${item.slug}`, new Date(item.publishedAt || now), 'weekly', 0.75)
   );
 
-  // TASK-0513: /tanitim yalnız AZ-dır (müstəqil HTML, app/tanitim/route.ts) — dil variantı yoxdur.
-  const tanitimEntry: MetadataRoute.Sitemap = [
-    { url: absolute('/tanitim'), changeFrequency: 'monthly', priority: 0.9 },
-  ];
-
   return [
     ...staticEntries,
-    ...tanitimEntry,
     ...toolkitEntries,
     ...franchiseEntries,
     ...sektorEntries,

@@ -23,7 +23,7 @@ export default function PublicChrome({ children }: { children: React.ReactNode }
   const pathname = usePathname();
   const path = stripLocalePrefix(pathname);
   const marketplaceFlow = path === '/ilanlar' || path.startsWith('/ilanlar/') || path === '/ilan-ver';
-  const focusedFlow = marketplaceFlow || path === '/franchise' || path.startsWith('/franchise/');
+  const focusedFlow = path === '/tanitim' || marketplaceFlow || path === '/franchise' || path.startsWith('/franchise/');
 
   if (isDashboardRoute(pathname)) {
     return <>{children}</>;

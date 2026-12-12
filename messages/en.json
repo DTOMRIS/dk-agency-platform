@@ -1,4 +1,129 @@
 {
+  "tanitimPage": {
+    "meta": {
+      "title": "Restaurant numbers, teams and OCAQ | DK Agency",
+      "description": "Measure food cost, plan staffing costs and explore the OCAQ daily-control example. Free tools and a system built with your team."
+    },
+    "home": "Home",
+    "sample": "Illustrative data — for demonstration only.",
+    "reset": "Restore example",
+    "hero": {
+      "eyebrow": "DK · Restaurant operating system",
+      "title": "See the numbers. Run the shift.",
+      "description": "Food cost, staffing expenses and daily control. Measure the numbers first, then build a working routine together.",
+      "demo": "Explore OCAQ example",
+      "openShift": "Open shift example",
+      "photo": "Restaurant owner — representative visual",
+      "photoLabel": "Representative visual"
+    },
+    "nav": {
+      "label": "On this page",
+      "cost": "Food cost",
+      "staff": "Team costs",
+      "ocaq": "OCAQ · daily control"
+    },
+    "cost": {
+      "kicker": "01 / Where does the money go?",
+      "title": "See costs in numbers.",
+      "description": "Adjust monthly sales, actual food cost and your own target. See the difference in currency.",
+      "benefits": [
+        "Your chosen target, not an industry norm.",
+        "Change monthly sales to compare.",
+        "Then calculate your own recipe cost."
+      ],
+      "tool": "Open recipe calculator",
+      "screen": "Food-cost calculation",
+      "revenue": "Monthly sales",
+      "actual": "Actual food cost",
+      "target": "Your chosen target",
+      "current": "Actual amount",
+      "planned": "Amount at target",
+      "gap": "Monthly cost above target",
+      "note": "A calculated difference, not guaranteed savings or net profit.",
+      "annual": "Same monthly scenario ×12: {amount}"
+    },
+    "staff": {
+      "kicker": "02 / Team costs",
+      "title": "Plan the shift with numbers.",
+      "description": "See staffing costs, work hours and the monthly plan in one workbook. Explore the real Excel preview below."
+    },
+    "ocaq": {
+      "briefTitle": "Shift checks",
+      "screen": "OCAQ · shift log",
+      "shift": "Choose a shift",
+      "morning": "Morning shift",
+      "evening": "Evening shift",
+      "tasks": {
+        "morning": [
+          "Review refrigerator log",
+          "Record opening cash",
+          "Check dining-room cleaning"
+        ],
+        "evening": [
+          "Write shift handover",
+          "Complete waste log",
+          "Check closing cash"
+        ]
+      },
+      "roles": [
+        "Shift lead",
+        "Cashier",
+        "Shift team"
+      ],
+      "done": "Checked",
+      "waiting": "Pending",
+      "localNote": "Interactive example. Changes stay on this page; they are not sent to a location or saved.",
+      "handover": "The shift changes. The record stays.",
+      "handoverNote": "Who owns it, what is pending — one log.",
+      "kicker": "03 / Daily control",
+      "title": "Keep the record when shifts change.",
+      "description": "Switch between morning and evening, check items and see open work in this OCAQ example. Define the routine for your own location together in a demo.",
+      "benefits": [
+        "Each check has a visible owner.",
+        "Completed and open work are distinct.",
+        "Location-specific setup is agreed in a meeting."
+      ],
+      "access": "This is a demonstration. Setup and usage terms are agreed separately."
+    },
+    "process": {
+      "kicker": "How we work",
+      "title": "A working routine, beyond a login.",
+      "steps": [
+        {
+          "title": "Review together",
+          "body": "Discuss existing numbers and daily workflows. Start with a free diagnostic conversation."
+        },
+        {
+          "title": "Choose the priority",
+          "body": "Food cost, staffing or shift control — decide what needs attention first."
+        },
+        {
+          "title": "Build together",
+          "body": "Put the agreed work into practice with a suitable tool, a responsible person and a follow-up routine."
+        }
+      ]
+    },
+    "tools": {
+      "title": "A tool for each question.",
+      "description": "Continue with your own figures. Go straight to the free tools.",
+      "pnl": "Profit and loss",
+      "delivery": "Delivery calculation",
+      "menu": "Menu matrix",
+      "kazan": "KAZAN AI"
+    },
+    "closing": {
+      "kicker": "With DK Agency",
+      "title": "Where should your restaurant start?",
+      "description": "Tell us what you want to control. Discuss a first step that fits your numbers and working conditions.",
+      "tools": "Explore the tools first"
+    },
+    "contact": {
+      "action": "Free diagnostic",
+      "demo": "Request an OCAQ demo",
+      "message": "Hello Doğan, I would like a free diagnostic for my restaurant after visiting the introduction page.",
+      "demoMessage": "Hello Doğan, I explored the OCAQ shift example on the introduction page. I would like an OCAQ demo for my location."
+    }
+  },
   "toolkitStories": {
     "sample": "Illustrative inputs · live calculation",
     "pnl": {

@@ -113,12 +113,12 @@ export function CostPreview({ ready }: { ready: boolean }) {
 const samples = ['menfeet-zerer-12-ay', 'anbar-ve-maya-deyeri', 'isci-xerci'] as const;
 type Sample = (typeof samples)[number];
 
-export function ExcelPreview({ ready }: { ready: boolean }) {
+export function ExcelPreview({ ready, initialSample = samples[0] }: { ready: boolean; initialSample?: Sample }) {
   const locale = normalizeLocale(useLocale());
   const t = useTranslations('excelTemplates');
   const ts = useTranslations('toolkitStudio');
   const tc = useTranslations('innerV2.common');
-  const [selected, setSelected] = useState<Sample>(samples[0]);
+  const [selected, setSelected] = useState<Sample>(initialSample);
   const template = getExcelTemplate(selected);
   const image = useRef<HTMLDivElement>(null);
   const name = t(`items.${selected}.title`);
