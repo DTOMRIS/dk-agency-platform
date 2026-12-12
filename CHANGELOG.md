@@ -1,3 +1,10 @@
+## 2026-12-12 — TASK-0589: Franchise subpage audit and studio
+
+- Rebuilt Radar, readiness, buyer checklist, ROI and Françbuk in a shared mobile product frame; main franchise design retained.
+- Radar now exposes official sources, check dates and verified US references, with Azerbaijan rights unconfirmed. ROI suppresses invalid/stale results and separates annual ROI from monthly-average profit.
+- Assessments explain self-reported limits and unresolved risks. Manual intake safely resumes, preserves data across failures/locks, retries saves and exports localized Markdown; saving edits does not imply review approval.
+- Full findings and source table: docs/reports/2026-12-12-franchise-subpage-audit.md. No protected files, new APIs, dependencies or production writes.
+
 ## 2026-12-12 — TASK-0588: Tanıtım and OCAQ Studio
 
 - Replaced standalone AZ-only HTML with four-language /tanitim pages using shared site navigation and the existing message form. Legacy HTML URL redirects; existing OCAQ/module anchors remain.

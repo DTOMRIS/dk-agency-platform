@@ -1,4 +1,92 @@
 {
+  "franchiseReview": {
+    "boundary": "Yanıtlarınıza dayalı bir ön değerlendirmedir. Belgeler doğrulanmaz; sonuç franchise onayı veya yatırım tavsiyesi değildir.",
+    "manualBoundary": "Yapay zekâ ile belge oluşturmak için giriş ve USTA düzeyinde erişim gerekir. İlk taslağı kullanımdan önce operasyon ve hukuk uzmanı incelemelidir.",
+    "plan": "Karara giden yol",
+    "manualPlan": "El kitabının çalışma planı",
+    "count": "{count} madde · adım adım",
+    "steps": [
+      {
+        "title": "Yanıtlayın",
+        "body": "Mevcut durumu kendi bilgilerinizle anlatın."
+      },
+      {
+        "title": "Eksikleri görün",
+        "body": "Zayıf alanları ve doğrulanacak bilgileri ayırın."
+      },
+      {
+        "title": "Sonraki adımı seçin",
+        "body": "Sonucu belge ve uzman incelemesiyle ilerletin."
+      }
+    ],
+    "privacy": "İlerleme bu tarayıcıda saklanır. Yapay zekâ raporu veya belge için bilgiler sunucuya gönderilir.",
+    "book": "Markanı çoxalt kitabına bak",
+    "networkError": "İstek tamamlanmadı. Bilgileriniz duruyor; bağlantınızı kontrol edip tekrar deneyin.",
+    "saveError": "Değişiklikler sunucuda kaydedilmedi. Sayfadan ayrılmadan tekrar deneyin veya dosyayı indirin.",
+    "login": "Giriş yap",
+    "keptProgress": "Giriş yaptıktan sonra bu araca dönün. Form ilerlemesi bu tarayıcıda korunur.",
+    "selfAssessment": "İlk öz değerlendirme",
+    "unresolved": "Toplam puan her riski kapatmaz",
+    "unresolvedBody": "En düşük yanıt verilen alanlar ayrıca incelenmelidir. Diğer alanlardaki yüksek puanlar bu eksikleri gidermez.",
+    "restart": "Yeniden değerlendir",
+    "aiUnavailable": "Yapay zekâ yorumu hazır olmadı. Yanıtlara dayalı sonuç çalışıyor; belge kontrolüyle devam edin.",
+    "resultNote": "Bu sonuç yanıtlarınızın özetidir. Belgeler, gelecekteki kazanç ve sözleşmenin uygunluğu doğrulanmamıştır.",
+    "ownerVerdict": {
+      "not_ready": "Temel hazırlık zayıf",
+      "developing": "Hazırlık gelişim aşamasında",
+      "almost": "İlk hazırlık göstergesi ortanın üzerinde",
+      "ready": "İlk hazırlık puanı yüksek"
+    },
+    "buyerVerdict": {
+      "risky": "Açıklığa kavuşması gereken alanlar çok",
+      "cautious": "Ek kontrol gerekiyor",
+      "promising": "Yanıtlarda olumlu göstergeler var",
+      "strong": "İlk uygunluk puanı yüksek"
+    },
+    "saveNote": "Kaydetmek düzenlemeleri korur; belgeyi incelenmiş veya onaylanmış yapmaz."
+  },
+  "franchiseTools": {
+    "nav": {
+      "title": "Diğer araçlar",
+      "readiness": "Hazırlık testi",
+      "buyer": "Alıcı listesi",
+      "roi": "ROI",
+      "radar": "Radar",
+      "franchbook": "Franchise el kitabı"
+    },
+    "roi": {
+      "title": "Yatırım ne zaman geri döner?",
+      "deck": "Örnekteki yıllık satış ve giderleri kendi rakamlarınızla değiştirin. Royalti ve reklam payından sonra kalan kârı görün.",
+      "annualRoi": "Yıllık ROI",
+      "payback": "Geri dönüş",
+      "period": "Kâr dönemi",
+      "annual": "Yıllık",
+      "monthly": "Aylık ortalama",
+      "monthlyProfit": "Aylık ortalama vergi öncesi kâr",
+      "missing": "Getiri ve geri dönüş süresini hesaplamak için ilk yatırım tutarını girin.",
+      "invalid": "Tutarlar negatif olamaz. Yüzdeler 0 ile 100 arasında olmalıdır. İşaretli alanları kontrol edin.",
+      "amount": "Sıfır veya pozitif bir tutar girin.",
+      "percentage": "0 ile 100 arasında bir yüzde girin.",
+      "overflow": "Sonuç görüntülenemeyecek kadar büyük. Girdiğiniz tutarları kontrol edin.",
+      "scope": "Vergiler, finansman giderleri ve mevsimsel değişimler hesaba katılmaz. Aylık ortalamalar yıllık tutarların 12’ye bölünmesiyle hesaplanır.",
+      "edit": "Rakamları değiştir"
+    },
+    "radar": {
+      "search": "Marka adına göre ara",
+      "clear": "Aramayı temizle",
+      "comparison": "ABD yatırım aralığı",
+      "territory": "Tutarlar ABD pazarı içindir. Azerbaycan’daki bedel ve bölge haklarını markadan ayrıca teyit edin.",
+      "onlyPublished": "Yalnızca ABD tutarı açıklananlar",
+      "filter": "Sektöre göre filtrele",
+      "count": "{count} marka",
+      "reset": "Tüm filtreleri temizle",
+      "ask": "Markadan güncel teklif alın",
+      "confirmModel": "{model} modelini markayla teyit edin.",
+      "checked": "Kontrol tarihi",
+      "usSource": "ABD kaynağı",
+      "source": "Kaynağa bak"
+    }
+  },
   "tanitimPage": {
     "meta": {
       "title": "Restoran rakamları, ekip ve OCAQ | DK Agency",
@@ -584,13 +672,13 @@
   },
   "franchiseRadar": {
     "meta": {
-      "title": "Franchise Radar — Azerbaycan'a gelmemiş markalar | DK Agency",
-      "description": "Azerbaycan'da henüz olmayan küresel franchise markaları: yatırım aralığı, menşe ve giriş modeli. İlgilendiğiniz markayı seçin."
+      "title": "Franchise Radarı — Markaları kaynaklarıyla araştırın",
+      "description": "Markaları resmî kaynak, referans pazar ve kontrol tarihiyle araştırın. Azerbaycan bölge hakları ve yatırım ayrıca doğrulanmalıdır."
     },
     "hero": {
       "badge": "Franchise Radar",
-      "title": "Azerbaycan'a henüz gelmemiş markalar",
-      "subtitle": "Küresel franchise markaları kataloğu — yatırım aralığı, menşe ve giriş modeli ile. Bir marka seçin, DK ekibi sizinle iletişime geçsin."
+      "title": "Franchise markalarını araştırın",
+      "subtitle": "Markaları resmî kaynak, referans pazar ve kontrol tarihiyle araştırın. Azerbaycan bölge hakları ve yatırım ayrıca doğrulanmalıdır."
     },
     "filters": {
       "all": "Tümü"
@@ -635,16 +723,16 @@
       "coming_soon": "Yakında"
     },
     "brandDesc": {
-      "fiveGuys": "Premium burger segmenti Bakü’de boş. Five Guys’ın \"fresh, never frozen\" modeli orta-üst gelirli müşteri için güçlü bir fırsat.",
-      "wendys": "QSR’de kare burger farklılaşması ve güçlü drive-thru modeli; Bakü’nün büyüyen fast-food pazarında tanınmış marka boşluğu.",
-      "tacoBell": "Meksika mutfağı Azerbaycan’da az temsil ediliyor. Taco Bell küresel bir QSR markası olarak yeni bir kategori açabilir.",
-      "shakeShack": "Yalnızca ülke lisansı ile büyüyor — Türkiye zaten var, Azerbaycan yok. Ülke düzeyinde özel bir fırsat.",
-      "dunkin": "Kahve ve donut kategorisi Bakü’de zayıf rekabetli. Dunkin’in geniş fiyat aralığı hızlı zincir kurmaya imkan verir.",
-      "baskinRobbins": "31 çeşit dondurma markası aile ve genç segment için tanınır; düşük giriş yatırımıyla merkez lokasyonlarda güçlü.",
-      "kumon": "Japon matematik ve okuma metodolojisi; eğitime yüksek talepli Bakü’de düşük yatırımla sürekli abonelik geliri.",
-      "gonulKahvesi": "Türk kahve markası, kültürel yakınlık avantajı; yatırım verisi netleştiriliyor.",
-      "sevenEleven": "Dünyada 84.000+ mağazayla en büyük convenience store ağı. Azerbaycan'da SPAR benzeri marketler zaten in-store gurme alanları açıyor — 7-Eleven bu modele birebir uyar.",
-      "arbys": "Roast beef QSR lideri, Inspire Brands ailesinden. Türkiye'de zaten faaliyet gösteriyor (TAB Gıda). Azerbaycan'a en yakın bölgesel master franchise sahipleri mevcut."
+      "fiveGuys": "Restoran konsepti. Yerel giriş modeli, yatırım ve bölge koşulları markayla doğrulanmalıdır.",
+      "wendys": "Restoran konsepti. Yerel giriş modeli, yatırım ve bölge koşulları markayla doğrulanmalıdır.",
+      "tacoBell": "Restoran konsepti. Yerel giriş modeli, yatırım ve bölge koşulları markayla doğrulanmalıdır.",
+      "shakeShack": "Restoran konsepti. Yerel giriş modeli, yatırım ve bölge koşulları markayla doğrulanmalıdır.",
+      "dunkin": "Kahve ve kafe konsepti. Yerel giriş modeli ve bölge koşulları markayla doğrulanmalıdır.",
+      "baskinRobbins": "Dondurma konsepti. Yerel giriş modeli ve bölge koşulları markayla doğrulanmalıdır.",
+      "kumon": "Eğitim merkezi konsepti. Yerel giriş modeli ve bölge koşulları markayla doğrulanmalıdır.",
+      "gonulKahvesi": "Kahve ve kafe konsepti. Yerel giriş modeli ve bölge koşulları markayla doğrulanmalıdır.",
+      "sevenEleven": "Kolaylık mağazası konsepti. Yerel giriş modeli ve bölge koşulları markayla doğrulanmalıdır.",
+      "arbys": "Restoran konsepti. Yerel giriş modeli, yatırım ve bölge koşulları markayla doğrulanmalıdır."
     }
   },
   "b2bPanel": {
@@ -5613,7 +5701,10 @@
       },
       "export": {
         "defaultBrand": "Franchise El Kitabı",
-        "defaultSector": "Sektör"
+        "defaultSector": "Sektör",
+        "documentTitle": "Franchise işletme el kitabı taslağı",
+        "sectorLabel": "Sektör",
+        "reviewNote": "Yapay zekâ ile hazırlanmış ilk taslaktır. Kullanımdan önce insan incelemesi gerekir."
       }
     }
   },
@@ -5976,21 +6067,21 @@
         }
       },
       "7": {
-        "cat": "Büyüme potansiyeli",
-        "q": "Ağ büyüyor mu, sizin için büyüme imkânı var mı?",
+        "cat": "Ağın durumu",
+        "q": "Açılan, kapanan ve ağdan ayrılan şubeler hakkında doğrulanabilir bilginiz var mı?",
         "options": {
-          "0": "Hayır, ağ küçülüyor ya da durgun",
-          "1": "Kısmen — büyüme var ama yavaş",
-          "2": "Evet — ağ aktif büyüyor, benim için de imkân var"
+          "0": "Hayır — bilgi yok veya nedenler açık değil",
+          "1": "Kısmen — bazı bilgiler var, ancak tam kontrol edilmedi",
+          "2": "Evet — değişiklikleri ve nedenlerini belgeler ve franchise alanlarla görüşerek kontrol ettim"
         }
       },
       "8": {
-        "cat": "Franchisöre güven",
-        "q": "Franchisöre güveniyor musunuz? Sözleşme şartları adil mi?",
+        "cat": "Sözleşme ve bölge hakkı",
+        "q": "Bölge, süre, yenileme ve çıkış koşulları yazılı olarak açık mı? Mevcut ve eski franchise alanlarla görüştünüz mü?",
         "options": {
-          "0": "Hayır, endişelerim var, sözleşme tek taraflı",
-          "1": "Kısmen — genel olarak normal ama bazı maddeler endişe veriyor",
-          "2": "Evet — tam güveniyorum, sözleşme adil"
+          "0": "Hayır — koşullar veya franchise alanların deneyimi açık değil",
+          "1": "Kısmen — belgeler var, bazı maddeler ve deneyimler netleşmeli",
+          "2": "Evet — koşulları uzmanla, franchise alanların deneyimini doğrudan kontrol ettim"
         }
       }
     }

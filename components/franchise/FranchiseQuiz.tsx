@@ -3,6 +3,9 @@
 import { startTransition, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
+import FranchiseQuizIntro from './FranchiseQuizIntro';
+import reviewStyle from './franchiseReview.module.css';
+import { parseWizardProgress, wizardFieldComplete } from '@/lib/franchise/wizard-progress';
 import LeadForm from './LeadForm';
 import RadarChart from './RadarChart';
 import ToolResetControls from '@/components/toolkit/ToolResetControls';
@@ -96,6 +99,7 @@ export type WizardField = {
   type: 'text' | 'textarea';
   required?: boolean;
   maxLength?: number;
+  minLength?: number;
 };
 
 export type WizardStep = {
@@ -109,7 +113,7 @@ type WizardQuizConfig = {
   storageKey: string;
   steps: WizardStep[];
   submitLabelKey?: string;
-  onComplete: (values: Record<string, string>) => Promise<void> | void;
+  onComplete: (values: Record<string, string>) => Promise<boolean | void> | boolean | void;
 };
 
 export type QuizConfig = ScoreQuizConfig | WizardQuizConfig;
@@ -169,77 +173,53 @@ function ScoreRing({ score }: { score: number }) {
   );
 }
 
-function fieldIsComplete(value: string | undefined, field: WizardField) {
-  if (!field.required) return true;
-  const trimmed = value?.trim() || '';
-  if (!trimmed) return false;
-  const minLen = field.type === 'textarea' ? 10 : 2;
-  return trimmed.length >= minLen;
-}
-
 function WizardQuiz({ config }: { config: WizardQuizConfig }) {
   const t = useTranslations(config.namespace);
-  const [initialProgress] = useState(() => {
-    if (typeof window === 'undefined') return { step: -1, values: {} as Record<string, string> };
-    try {
-      const saved = window.localStorage.getItem(config.storageKey);
-      if (!saved) return { step: -1, values: {} as Record<string, string> };
-      const parsed = JSON.parse(saved) as { step?: number; values?: Record<string, string> };
-      return {
-        step: typeof parsed.step === 'number' ? parsed.step : -1,
-        values: parsed.values && typeof parsed.values === 'object' ? parsed.values : {},
-      };
-    } catch {
-      return { step: -1, values: {} as Record<string, string> };
-    }
-  });
-  const [step, setStep] = useState(initialProgress.step);
-  const [values, setValues] = useState<Record<string, string>>(initialProgress.values);
+  const review = useTranslations('franchiseReview');
+  const [step, setStep] = useState(-1);
+  const [values, setValues] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
-
+  const [restored, setRestored] = useState(false);
+  const [submitFailed, setSubmitFailed] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (step >= 0 && step < config.steps.length) {
-      localStorage.setItem(config.storageKey, JSON.stringify({ step, values }));
-    }
-  }, [config.steps.length, config.storageKey, step, values]);
+    let saved = null;
+    try { saved = parseWizardProgress(localStorage.getItem(config.storageKey), config.steps); } catch { /* Optional storage. */ }
+    startTransition(() => { if (saved) { setStep(saved.step); setValues(saved.values); } setRestored(true); });
+  }, [config.storageKey, config.steps]);
+  useEffect(() => {
+    if (!restored || step < 0 || step >= config.steps.length) return;
+    try { localStorage.setItem(config.storageKey, JSON.stringify({ step, values })); } catch { /* Continue without persistence. */ }
+  }, [config.steps.length, config.storageKey, restored, step, values]);
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); heading.current?.parentElement?.scrollIntoView({ block: 'start', behavior: 'instant' }); }, [step]);
 
-  if (step === -1) {
-    return (
-      <div className={CARD}>
-        <Eyebrow>{t('badge')}</Eyebrow>
-        <h1 className={`mt-3 mb-3 ${H1}`}>{t('title')}</h1>
-        <p className="mb-2 text-[16px] leading-7 text-slate-600">{t('subtitle')}</p>
-        <div className={LETTER}>
-          <p>{t('letter')}</p>
-          <p className="mt-2 font-bold text-[#0F172A]">{t('letterSign')}</p>
-        </div>
-        <button type="button" onClick={() => setStep(0)} className={BTN_PRIMARY}>
-          {t('startCta')}
-        </button>
-      </div>
-    );
-  }
+  if (step === -1) return <FranchiseQuizIntro namespace={config.namespace} count={config.steps.length} start={() => setStep(0)} disabled={!restored} manual />;
 
   const current = config.steps[step];
   const progress = (step / config.steps.length) * 100;
-  const canContinue = current.fields.every((field) => fieldIsComplete(values[field.name], field));
+  const canContinue = current.fields.every((field) => wizardFieldComplete(values[field.name], field));
 
   async function submitWizard() {
+    if (submitting) return;
     setSubmitting(true);
     try {
-      await config.onComplete(values);
-      localStorage.removeItem(config.storageKey);
+      setSubmitFailed(false);
+      const completed = await config.onComplete(values);
+      if (completed !== false) { try { localStorage.removeItem(config.storageKey); } catch { /* Optional storage. */ } }
+    } catch {
+      setSubmitFailed(true);
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <div className={CARD}>
+    <div className={`${CARD} ${reviewStyle.workspace}`}>
+      <h1 className="sr-only">{t('title')}</h1>
       <Progress label={t('stepLabel', { current: step + 1, total: config.steps.length })} progress={progress} />
 
       <Eyebrow>{t(`steps.${current.key}.eyebrow`)}</Eyebrow>
-      <h2 className={`mt-2 mb-5 ${H2}`}>{t(`steps.${current.key}.title`)}</h2>
+      <h2 ref={heading} tabIndex={-1} className={`mt-2 mb-5 ${H2}`}>{t(`steps.${current.key}.title`)}</h2>
 
       <div className="space-y-4">
         {current.fields.map((field) => {
@@ -252,6 +232,7 @@ function WizardQuiz({ config }: { config: WizardQuizConfig }) {
               </span>
               {field.type === 'textarea' ? (
                 <textarea
+                  disabled={submitting}
                   value={value}
                   maxLength={field.maxLength}
                   onChange={(event) => setValues((prev) => ({ ...prev, [field.name]: event.target.value }))}
@@ -261,6 +242,7 @@ function WizardQuiz({ config }: { config: WizardQuizConfig }) {
                 />
               ) : (
                 <input
+                  disabled={submitting}
                   value={value}
                   maxLength={field.maxLength}
                   onChange={(event) => setValues((prev) => ({ ...prev, [field.name]: event.target.value }))}
@@ -273,9 +255,10 @@ function WizardQuiz({ config }: { config: WizardQuizConfig }) {
         })}
       </div>
 
+      {submitFailed && <p role="alert" className={reviewStyle.notice}>{review('networkError')}</p>}
       <div className="mt-6 flex flex-wrap gap-3">
         {step > 0 && (
-          <button type="button" onClick={() => setStep((currentStep) => currentStep - 1)} className={BTN_SECONDARY}>
+          <button type="button" disabled={submitting} onClick={() => setStep((currentStep) => currentStep - 1)} className={BTN_SECONDARY}>
             ← {t('back')}
           </button>
         )}
@@ -298,6 +281,10 @@ function WizardQuiz({ config }: { config: WizardQuizConfig }) {
 function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
   const t = useTranslations(config.namespace);
   const locale = useLocale();
+  const review = useTranslations('franchiseReview');
+  const franchise = config.namespace === 'franchiseReadiness' || config.namespace === 'franchiseBuyer';
+  const cardClass = franchise ? `${CARD} ${reviewStyle.workspace}` : CARD;
+  const heading = useRef<HTMLHeadingElement>(null);
   const { questionCount, scoreOptions, storageKey, toolSource, aiReportPath } = config;
 
   const [step, setStep] = useState(config.startImmediately ? 0 : -1);
@@ -305,6 +292,8 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
   const [progressRestored, setProgressRestored] = useState(false);
   const [aiReport, setAiReport] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
+  const [aiFailed, setAiFailed] = useState(false);
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); heading.current?.parentElement?.scrollIntoView({ block: 'start', behavior: 'instant' }); }, [step]);
 
   useEffect(() => {
     let saved = null;
@@ -337,10 +326,11 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
     ? Math.round(validAnswers.reduce((sum, value) => sum + value, 0) / questionCount)
     : 0;
 
-  const fetchAiReport = useCallback(async () => {
+  const fetchAiReport = useCallback(async (signal?: AbortSignal) => {
     if (!aiReportPath) return;
 
     setAiLoading(true);
+    setAiFailed(false);
     try {
       const scores: Record<string, number> = {};
       for (let i = 0; i < questionCount; i++) {
@@ -349,6 +339,7 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
 
       const response = await fetch(aiReportPath, {
         method: 'POST',
+        signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           scores,
@@ -360,25 +351,27 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
 
       if (response.ok) {
         const data = await response.json();
-        setAiReport(data.report || null);
-      }
+        if (!signal?.aborted) { setAiReport(typeof data.report === 'string' ? data.report : null); setAiFailed(typeof data.report !== 'string'); }
+      } else if (!signal?.aborted) setAiFailed(true);
     } catch {
-      // AI is an enhancement; the quiz result remains usable without it.
+      if (!signal?.aborted) setAiFailed(true);
     }
-    setAiLoading(false);
+    if (!signal?.aborted) setAiLoading(false);
   }, [aiReportPath, answers, avgScore, config.reportType, locale, questionCount, t]);
 
   useEffect(() => {
     if (step === questionCount && !aiReport && aiReportPath) {
+      const controller = new AbortController();
       const timer = window.setTimeout(() => {
-        void fetchAiReport();
+        void fetchAiReport(controller.signal);
       }, 0);
-      return () => window.clearTimeout(timer);
+      return () => { window.clearTimeout(timer); controller.abort(); };
     }
     return undefined;
   }, [aiReport, aiReportPath, fetchAiReport, questionCount, step]);
 
   const verdict = config.getVerdict(avgScore);
+  const resultTitle = franchise ? review(`${config.namespace === 'franchiseBuyer' ? 'buyerVerdict' : 'ownerVerdict'}.${verdict}`) : t(`verdict.${verdict}.title`);
   // TASK-0538 (calc audit): answers score 25–100, so the worst possible average was shown as 25%. The ring, the
   // card and the bars show it rescaled to 0–100 ((x − min) / (max − min)); verdicts keep reading the raw average.
   const minOption = scoreOptions[0] ?? 0;
@@ -406,11 +399,12 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
     />
   ) : null;
 
-  if (!progressRestored) return <div className={CARD} aria-busy="true"><h1 className={H1}>{t('title')}</h1><div className="mt-6 h-24 rounded-xl bg-slate-100" aria-hidden="true" /></div>;
+  if (!progressRestored) return <div className={cardClass} aria-busy="true"><h1 className={H1}>{t('title')}</h1><div className="mt-6 h-24 rounded-xl bg-slate-100" aria-hidden="true" /></div>;
 
   if (step === -1) {
+    if (franchise) return <FranchiseQuizIntro namespace={config.namespace} count={questionCount} start={() => setStep(0)} />;
     return (
-      <div className={CARD}>
+      <div className={cardClass}>
         <Eyebrow>{t('badge')}</Eyebrow>
         <h1 className={`mt-3 mb-3 ${H1}`}>{t('title')}</h1>
         <p className="mb-2 text-[16px] leading-7 text-slate-600">{t('subtitle')}</p>
@@ -432,13 +426,13 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
       <>
       <h1 className="sr-only">{t('title')}</h1>
       {resetControls}
-      <div className={CARD} data-testid="tool-inputs">
+      <div className={cardClass} data-testid="tool-inputs">
         <Progress label={t('stepLabel', { current: step + 1, total: questionCount })} progress={progress} />
 
         <Eyebrow>{t(`questions.${step}.cat`)}</Eyebrow>
-        <h2 className={`mt-2 mb-5 ${H2}`}>{t(`questions.${step}.q`)}</h2>
+        <h2 ref={heading} tabIndex={-1} className={`mt-2 mb-5 ${H2}`}>{t(`questions.${step}.q`)}</h2>
 
-        <div className="space-y-3">
+        <div className="space-y-3" role="group" aria-label={t(`questions.${step}.q`)}>
           {scoreOptions.map((score, optIdx) => (
             <button
               key={optIdx}
@@ -493,27 +487,27 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
     <>
     <h1 className="sr-only">{t('title')}</h1>
     {resetControls}
-    <div className={CARD}>
+    <div className={cardClass}>
       <div className="mb-4">
         <Eyebrow>{t('resultBadge')}</Eyebrow>
       </div>
-      <ScoreRing score={displayScore} />
-      <h2 className={`text-center ${H2}`}>{t(`verdict.${verdict}.title`)}</h2>
-      <p className="mx-auto mt-2 mb-6 max-w-xl text-center text-[14.5px] leading-6 text-slate-600">{t(`verdict.${verdict}.sub`)}</p>
+      {franchise ? <div className={reviewStyle.resultScore}><span>{review('selfAssessment')}</span><strong>{displayScore}<small>/100</small></strong><p>{review('boundary')}</p></div> : <ScoreRing score={displayScore} />}
+      <h2 ref={heading} tabIndex={-1} className={`text-center ${H2}`}>{resultTitle}</h2>
+      <p className="mx-auto mt-2 mb-6 max-w-xl text-center text-[14.5px] leading-6 text-slate-600">{franchise ? review('resultNote') : t(`verdict.${verdict}.sub`)}</p>
 
       {/* Radar Chart */}
-      <div className="mb-6">
+      {!franchise && <div className="mb-6">
         <RadarChart
           labels={Array.from({ length: questionCount }, (_, i) => t(`questions.${i}.cat`))}
           values={answers.map((a) => (a == null ? 0 : rescaleToPercent(a, minOption, maxOption)))}
           maxValue={100}
         />
-      </div>
+      </div>}
 
       {/* Share / Download */}
       <div className="mb-6 flex justify-center gap-3">
         <a
-          href={`/api/franchise/result-card?type=${config.reportType === 'FranchiseBuyerReport' ? 'buyer' : 'readiness'}&score=${displayScore}&verdict=${encodeURIComponent(t(`verdict.${verdict}.title`))}&locale=${locale}`}
+          href={`/api/franchise/result-card?type=${config.reportType === 'FranchiseBuyerReport' ? 'buyer' : 'readiness'}&score=${displayScore}&verdict=${encodeURIComponent(resultTitle)}&locale=${locale}`}
           download={`dk-franchise-${displayScore}.png`}
           className={`${BTN_SECONDARY} gap-2`}
         >
@@ -572,6 +566,8 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
         </div>
       )}
 
+      {franchise && <><aside className={reviewStyle.notice}><b>{review('unresolved')}</b><p>{review('unresolvedBody')}</p><ul>{answers.map((value, index) => value === minOption ? <li key={index}>{t(`questions.${index}.cat`)}</li> : null)}</ul></aside><button type="button" className={BTN_SECONDARY} onClick={() => { setAnswers(new Array<number | null>(questionCount).fill(null)); setAiReport(null); setAiLoading(false); setAiFailed(false); setStep(0); }}>{review('restart')}</button></>}
+      {franchise && aiFailed && <p role="status" className={reviewStyle.notice}>{review('aiUnavailable')}</p>}
       <LeadForm toolSource={toolSource} score={scoreData} />
       <p className="mt-6 text-center text-[12.5px] leading-5 text-slate-500">{t('disclaimer')}</p>
     </div>

@@ -1,7 +1,7 @@
 # DK Agency — System Audit (CANLI)
 
 > Avtomatik: `node scripts/generate-audit.mjs` | Hər PR-ın DoD-una daxil.
-> Son güncəlləmə: 2026-12-12 10:45:04 | Branch: feat/TASK-0588-tanitim-ocaq-studio | 3bfae453
+> Son güncəlləmə: 2026-12-12 14:13:53 | Branch: feat/TASK-0589-franchise-tools-studio | a9653964
 
 ## Route İnventarı
 | Kateqoriya | Say |
@@ -22,7 +22,7 @@ AI Insight bağlı səhifə: **9**
 ## i18n
 | AZ | EN | RU | TR | Parity |
 |----|----|----|----|----|
-| 6617 | 6617 | 6617 | 6617 | ✅ |
+| 6681 | 6681 | 6681 | 6681 | ✅ |
 
 ## Protected (14)
 - `lib/data/listingFieldConfig.ts`

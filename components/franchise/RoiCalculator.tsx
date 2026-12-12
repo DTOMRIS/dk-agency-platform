@@ -1,192 +1,307 @@
 'use client';
 
-/**
- * @file RoiCalculator.tsx
- * @purpose Franchise ROI calculator. TASK-0531 (owner 10.10: «/franchise/roi-kalkulyatoru eski model»):
- *          v2 design — cream surface, white input cards, ink result panel that stays in view on desktop.
- *          Pattern taken from turnover-cost calculators that convert well: the next step (a free review of
- *          the numbers) sits INSIDE the result panel, where the number lands — not in a separate block.
- *          Same maths as before (lib/data/franchiseRoi.ts); inputs use the shared DecimalInput (12,5 = 12.5).
- */
-
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
-import { ChevronDown, Info, MessageCircle } from 'lucide-react';
-import { calcRoi, ROI_DEFAULTS, type RoiInput, type RoiVerdict } from '@/lib/data/franchiseRoi';
-import { AZ_NUMBER_LOCALE } from '@/lib/i18n/format';
+import { useLocale, useTranslations } from 'next-intl';
+import { ArrowDown, ArrowUp, ChevronDown, Info, MessageCircle } from 'lucide-react';
+import { calcRoi, ROI_DEFAULTS, type RoiInput } from '@/lib/data/franchiseRoi';
+import { formatNumber } from '@/lib/i18n/format';
+import { parseDecimal } from '@/lib/toolkit/parse-decimal';
 import DecimalInput from '@/components/toolkit/DecimalInput';
 import ToolResetControls from '@/components/toolkit/ToolResetControls';
 import { whatsappHref } from '@/lib/contact-channels';
+import { useFranchiseReady } from './useFranchiseReady';
+import s from './franchiseTools.module.css';
 
-const fmt = (n: number) => `${n.toLocaleString(AZ_NUMBER_LOCALE, { maximumFractionDigits: 0 })} ₼`;
-
-const VERDICT_TONE: Record<RoiVerdict, string> = {
-  good: 'bg-emerald-400/15 text-emerald-200 ring-emerald-300/30',
-  mid: 'bg-amber-400/15 text-amber-100 ring-amber-300/30',
-  bad: 'bg-[#D63B54]/20 text-rose-100 ring-rose-300/30',
-  negative: 'bg-[#D63B54]/20 text-rose-100 ring-rose-300/30',
+const EMPTY: RoiInput = {
+  revenue: 0,
+  marginPercent: 0,
+  opex: 0,
+  royaltyPercent: 0,
+  adFundPercent: 0,
+  entryFee: 0,
+  setupCost: 0,
+  workingCapital: 0,
 };
 
-const EMPTY: RoiInput = { revenue: 0, marginPercent: 0, opex: 0, royaltyPercent: 0, adFundPercent: 0, entryFee: 0, setupCost: 0, workingCapital: 0 };
-
-type Field = { key: keyof RoiInput; unit: string };
-const OPERATING: Field[] = [
-  { key: 'revenue', unit: '₼' },
-  { key: 'marginPercent', unit: '%' },
-  { key: 'opex', unit: '₼' },
-  { key: 'royaltyPercent', unit: '%' },
-  { key: 'adFundPercent', unit: '%' },
-];
-const INVESTMENT: Field[] = [
-  { key: 'entryFee', unit: '₼' },
-  { key: 'setupCost', unit: '₼' },
-  { key: 'workingCapital', unit: '₼' },
-];
+const operating = ['revenue', 'marginPercent', 'opex', 'royaltyPercent', 'adFundPercent'] as const;
+const investment = ['entryFee', 'setupCost', 'workingCapital'] as const;
 
 export default function RoiCalculator({ initialRoyalty }: { initialRoyalty?: number }) {
   const t = useTranslations('franchiseRoi');
+  const ui = useTranslations('franchiseTools.roi');
+  const finance = useTranslations('franchiseSaas.finance');
+  const locale = useLocale();
+  const ready = useFranchiseReady();
   const [inputs, setInputs] = useState<RoiInput>(() => ({
     ...ROI_DEFAULTS,
     royaltyPercent:
-      typeof initialRoyalty === 'number' && Number.isFinite(initialRoyalty) && initialRoyalty >= 0 && initialRoyalty <= 20
+      typeof initialRoyalty === 'number' &&
+      Number.isFinite(initialRoyalty) &&
+      initialRoyalty >= 0 &&
+      initialRoyalty <= 20
         ? initialRoyalty
         : ROI_DEFAULTS.royaltyPercent,
   }));
-  const [explainOpen, setExplainOpen] = useState(false);
+  const [period, setPeriod] = useState<'annual' | 'monthly'>('annual');
+  // DecimalInput deliberately retains the last parseable value during editing.
+  // Keep unreadable drafts separate so that the previous result cannot appear current.
+  const [draftErrors, setDraftErrors] = useState<Partial<Record<keyof RoiInput, boolean>>>({});
+  const [revision, setRevision] = useState(0);
+  function reset(next: RoiInput) {
+    setInputs(next);
+    setDraftErrors({});
+    // Clear invalid draft text even when its last numeric value already equals the preset.
+    setRevision((previous) => previous + 1);
+  }
+  const invalid = (key: keyof RoiInput) =>
+    draftErrors[key] ||
+    !Number.isFinite(inputs[key]) ||
+    inputs[key] < 0 ||
+    (key.endsWith('Percent') && inputs[key] > 100);
   const result = calcRoi(inputs);
-  const set = (key: keyof RoiInput) => (value: number) => setInputs((prev) => ({ ...prev, [key]: value }));
+  const finite =
+    [
+      result.investment,
+      result.grossProfit,
+      result.royaltyAdFund,
+      result.netProfit,
+      result.roi,
+    ].every(Number.isFinite) &&
+    (result.netProfit <= 0 || Number.isFinite(result.paybackMonths));
+  const error = [...operating, ...investment].some(invalid)
+    ? ui('invalid')
+    : !finite
+      ? ui('overflow')
+      : result.investment <= 0
+        ? ui('missing')
+        : null;
+  const valid = !error;
+  const money = (value: number) => formatNumber(value, locale, { maximumFractionDigits: 2 }) + ' ₼';
+  const roi = formatNumber(result.roi, locale, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  const annualReturn = valid ? (result.roi > 0 ? '+' : '') + roi + '%' : '–';
+  const payback = !valid
+    ? '–'
+    : Number.isFinite(result.paybackMonths)
+      ? finance('months', { count: Math.round(result.paybackMonths) })
+      : t('noProfit');
 
-  const card = 'rounded-[22px] border border-[#E4DCCD] bg-white p-5 sm:p-6';
-  const fieldRow = (f: Field) => (
-    <label key={f.key} className="block" data-testid={`roi-${f.key}`}>
-      <span className="flex items-center gap-1.5 text-[14px] font-bold text-[#0F172A]">{t(`fields.${f.key}.label`)}</span>
-      <span className="mt-0.5 block text-[12.5px] leading-5 text-slate-500">{t(`fields.${f.key}.hint`)}</span>
-      <span className="mt-2 flex items-stretch overflow-hidden rounded-xl border border-[#E4DCCD] bg-white focus-within:border-[#D63B54] focus-within:ring-2 focus-within:ring-[#D63B54]/15">
+  // Only the profit breakdown switches period. ROI, investment and payback keep their own units.
+  const divisor = period === 'monthly' ? 12 : 1;
+  const lines = [
+    { key: 'grossProfit', value: result.grossProfit, label: t('results.grossProfit') },
+    { key: 'royaltyAdFund', value: -result.royaltyAdFund, label: t('results.royaltyAdFund') },
+    { key: 'opex', value: -inputs.opex, label: t('results.opex') },
+    {
+      key: 'netProfit',
+      value: result.netProfit,
+      label: period === 'monthly' ? ui('monthlyProfit') : t('results.netProfit'),
+    },
+  ];
+  // Absolute lengths share one scale. Minus signs and colours distinguish deductions and losses.
+  const peak = Math.max(...lines.map(({ value }) => Math.abs(value))) || 1;
+  const fieldRow = (key: keyof RoiInput) => (
+    <label key={key} className={s.field} data-testid={`roi-${key}`}>
+      <span>
+        {t(`fields.${key}.label`)}
+        <small>
+          {invalid(key)
+            ? ui(key.endsWith('Percent') ? 'percentage' : 'amount')
+            : t(`fields.${key}.hint`)}
+        </small>
+      </span>
+      <span className={s.amount}>
         <DecimalInput
-          value={inputs[f.key]}
-          onValueChange={set(f.key)}
-          className="w-full min-w-0 border-0 bg-transparent px-3.5 py-3 text-[15px] font-semibold text-[#0F172A] outline-none"
+          key={revision}
+          value={inputs[key]}
+          aria-invalid={invalid(key)}
+          aria-describedby={invalid(key) ? 'roi-error' : undefined}
+          onInput={(event) => {
+            const draft = event.currentTarget.value.trim();
+            const unreadable = draft !== '' && parseDecimal(draft) === null;
+            setDraftErrors((previous) =>
+              !!previous[key] === unreadable ? previous : { ...previous, [key]: unreadable }
+            );
+          }}
+          onValueChange={(value) => setInputs((prev) => ({ ...prev, [key]: value }))}
         />
-        <span className="grid min-w-12 place-items-center border-l border-[#EFE9DE] bg-[#F6F1E9] px-3 text-[13px] font-bold text-slate-600">{f.unit}</span>
+        <span>{key.endsWith('Percent') ? '%' : '₼'}</span>
       </span>
     </label>
   );
 
-  const payback = result.paybackMonths < Infinity ? `${Math.round(result.paybackMonths)} ${t('months')}` : t('noProfit');
-  const lines: Array<[string, string, boolean?]> = [
-    [t('results.grossProfit'), fmt(result.grossProfit)],
-    [t('results.royaltyAdFund'), `− ${fmt(result.royaltyAdFund)}`],
-    [t('results.opex'), `− ${fmt(inputs.opex)}`],
-    [t('results.netProfit'), fmt(result.netProfit), true],
-  ];
-
   return (
-    <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
-        <div className="space-y-5" data-testid="tool-inputs">
+    <>
+      <header className={s.intro}>
+        <div>
+          <p className={s.eyebrow}>{t('badge')}</p>
+          <h1>{ui('title')}</h1>
+          <p>{ui('deck')}</p>
+        </div>
+        <fieldset disabled={!ready} className={s.controls}>
           <ToolResetControls
             snapshot={() => inputs}
-            restore={setInputs}
-            onClear={() => setInputs({ ...EMPTY })}
-            onLoadExample={() => setInputs({ ...ROI_DEFAULTS })}
+            restore={reset}
+            onClear={() => reset({ ...EMPTY })}
+            onLoadExample={() => reset({ ...ROI_DEFAULTS })}
           />
-          <section className={card}>
-            <h2 className="text-[12px] font-black uppercase tracking-[0.16em] text-[#BE2F47]">{t('sectionOperating')}</h2>
-            <div className="mt-4 grid gap-5 sm:grid-cols-2">{OPERATING.map(fieldRow)}</div>
-          </section>
-          <section className={card}>
-            <h2 className="text-[12px] font-black uppercase tracking-[0.16em] text-[#BE2F47]">{t('sectionInvestment')}</h2>
-            <div className="mt-4 grid gap-5 sm:grid-cols-2">{INVESTMENT.map(fieldRow)}</div>
-            <div className="mt-5 flex items-center justify-between rounded-xl bg-[#F6F1E9] px-4 py-3 text-[14px] font-bold text-[#0F172A]">
-              <span>{t('totalInvestment')}</span>
-              <span className="tabular-nums">{fmt(result.investment)}</span>
-            </div>
-          </section>
-        </div>
+        </fieldset>
+      </header>
 
-        {/* Result — ink panel, sticky on desktop; the next step lives here, where the number lands. */}
-        <aside className="rounded-[26px] bg-[#0F172A] p-6 text-white shadow-[0_24px_60px_-28px_rgba(15,23,42,0.6)] sm:p-7 lg:sticky lg:top-24" data-testid="tool-result-sheet" aria-live="polite">
-          <p className="text-[12px] font-black uppercase tracking-[0.16em] text-slate-400">{t('roiLabel')}</p>
-          <p className="mt-2 text-[56px] font-black leading-none tracking-[-0.04em] tabular-nums" data-testid="roi-value">
-            {result.roi > 0 ? '+' : ''}
-            {result.roi.toFixed(1)}%
-          </p>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-white/[0.06] p-3.5">
-              <p className="text-[12px] font-semibold text-slate-400">{t('results.payback')}</p>
-              <p className="mt-1 text-[20px] font-black tabular-nums">{payback}</p>
+      <div className={s.workbench}>
+        <a className={s.jump} href="#roi-results">
+          <span>
+            {ui('annualRoi')}
+            <strong>{annualReturn}</strong>
+          </span>
+          <span>
+            {ui('payback')}
+            <strong>{payback}</strong>
+          </span>
+          <ArrowDown size={19} aria-hidden="true" />
+        </a>
+
+        <fieldset id="roi-inputs" className={s.inputs} data-testid="tool-inputs" disabled={!ready}>
+          <section>
+            <h2>
+              <span aria-hidden="true">01</span>
+              {t('sectionOperating')}
+            </h2>
+            {operating.map(fieldRow)}
+          </section>
+          <section>
+            <h2>
+              <span aria-hidden="true">02</span>
+              {t('sectionInvestment')}
+            </h2>
+            {investment.map(fieldRow)}
+            <div className={s.investment}>
+              <span>{t('totalInvestment')}</span>
+              <strong>{valid ? money(result.investment) : '–'}</strong>
             </div>
-            <div className="rounded-2xl bg-white/[0.06] p-3.5">
-              <p className="text-[12px] font-semibold text-slate-400">{t('totalInvestment')}</p>
-              <p className="mt-1 text-[20px] font-black tabular-nums">{fmt(result.investment)}</p>
+          </section>
+        </fieldset>
+
+        <aside
+          id="roi-results"
+          className={s.result}
+          data-testid="tool-result-sheet"
+          aria-live="polite"
+        >
+          <div className={s.sheet}>
+            <header className={s.yield}>
+              <div>
+                <h2>{ui('annualRoi')}</h2>
+                <strong data-testid="roi-value">{annualReturn}</strong>
+              </div>
+              <div>
+                <p>{ui('payback')}</p>
+                <strong data-testid="roi-payback">{payback}</strong>
+              </div>
+            </header>
+            <div className={s.breakdown}>
+              <div className={s.period} role="group" aria-label={ui('period')}>
+                {(['annual', 'monthly'] as const).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    disabled={!ready}
+                    data-testid={`roi-${key}`}
+                    onClick={() => setPeriod(key)}
+                    aria-pressed={period === key}
+                  >
+                    {ui(key)}
+                  </button>
+                ))}
+              </div>
+              <dl>
+                {lines.map(({ key, value, label }) => (
+                  <div key={key} data-loss={value < 0}>
+                    <dt>{label}</dt>
+                    <dd data-testid={`roi-line-${key}`}>
+                      {valid ? money(value === 0 ? 0 : value / divisor) : '–'}
+                    </dd>
+                    <dd aria-hidden="true" className={s.meter}>
+                      {valid && <span style={{ width: `${(Math.abs(value) / peak) * 100}%` }} />}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p
+                className={s.verdict}
+                data-verdict={valid ? result.verdict : 'empty'}
+                data-testid="roi-verdict"
+              >
+                {error ? (
+                  <span id="roi-error" data-testid="roi-error" role="alert">
+                    {error}
+                  </span>
+                ) : (
+                  t(`verdict.${result.verdict}`)
+                )}
+              </p>
             </div>
           </div>
-          <dl className="mt-5 space-y-2.5 text-[14px]">
-            {lines.map(([label, value, strong]) => (
-              <div key={label} className={`flex justify-between gap-4 ${strong ? 'border-t border-white/15 pt-3 text-[16px] font-black' : 'text-slate-300'}`}>
-                <dt>{label}</dt>
-                <dd className="tabular-nums">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className={`mt-5 rounded-2xl p-4 text-[14px] font-semibold leading-6 ring-1 ${VERDICT_TONE[result.verdict]}`} data-testid="roi-verdict">
-            {t(`verdict.${result.verdict}`)}
-          </p>
-          <div className="mt-5 border-t border-white/10 pt-5">
-            <p className="text-[15px] font-black">{t('cta.title')}</p>
-            <p className="mt-1 text-[13.5px] leading-6 text-slate-300">{t('cta.body')}</p>
-            <a
-              href={whatsappHref(t('cta.wa', { roi: result.roi.toFixed(1), payback, investment: fmt(result.investment) }))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-dk-red-strong px-5 text-[14px] font-bold text-white transition-colors hover:bg-dk-red-deep"
-            >
-              <MessageCircle size={16} aria-hidden="true" />
-              {t('cta.button')}
-            </a>
+          <div className={s.invested}>
+            <span>{t('totalInvestment')}</span>
+            <strong>{valid ? money(result.investment) : '–'}</strong>
           </div>
         </aside>
       </div>
+      <a href="#roi-inputs" className={s.toInputs}>
+        <ArrowUp size={16} aria-hidden="true" />
+        {ui('edit')}
+      </a>
 
-      <div className="rounded-[22px] border border-[#E4DCCD] bg-white">
-        <button
-          type="button"
-          onClick={() => setExplainOpen((open) => !open)}
-          aria-expanded={explainOpen}
-          className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left text-[15px] font-bold text-[#0F172A] sm:px-6"
-        >
-          <span className="flex items-center gap-2">
-            <Info size={17} className="text-[#BE2F47]" aria-hidden="true" />
-            {t('explain.toggle')}
-          </span>
-          <ChevronDown className={`h-5 w-5 shrink-0 text-slate-400 transition-transform ${explainOpen ? 'rotate-180' : ''}`} />
-        </button>
-        {explainOpen ? (
-          <div className="grid gap-6 border-t border-[#EFE9DE] px-5 pb-6 pt-5 sm:px-6 md:grid-cols-2">
-            <div>
-              <h3 className="text-[12px] font-black uppercase tracking-[0.16em] text-[#BE2F47]">{t('explain.paymentTypesTitle')}</h3>
-              <div className="mt-3 space-y-3 text-[14px] leading-6 text-slate-600">
-                <p><strong className="text-[#0F172A]">{t('explain.entryFeeTitle')}</strong> {t('explain.entryFeeDesc')}</p>
-                <p><strong className="text-[#0F172A]">{t('explain.royaltyTitle')}</strong> {t('explain.royaltyDesc')}</p>
-                <p><strong className="text-[#0F172A]">{t('explain.adFundTitle')}</strong> {t('explain.adFundDesc')}</p>
-              </div>
-            </div>
-            <div>
-              <h3 className="text-[12px] font-black uppercase tracking-[0.16em] text-[#BE2F47]">{t('explain.franchiseTypesTitle')}</h3>
-              <div className="mt-3 space-y-3 text-[14px] leading-6 text-slate-600">
-                <p><strong className="text-[#0F172A]">{t('explain.singleUnit')}</strong> {t('explain.singleUnitDesc')}</p>
-                <p><strong className="text-[#0F172A]">{t('explain.area')}</strong> {t('explain.areaDesc')}</p>
-                <p><strong className="text-[#0F172A]">{t('explain.master')}</strong> {t('explain.masterDesc')}</p>
-                <p><strong className="text-[#0F172A]">{t('explain.sub')}</strong> {t('explain.subDesc')}</p>
-              </div>
-              <div className="mt-4 rounded-2xl bg-[#F6F1E9] p-4 text-[14px] leading-6">
-                <p className="font-bold text-[#0F172A]">{t('explain.warning')}</p>
-                <p className="mt-2 text-slate-600">{t('explain.tip')}</p>
-              </div>
-            </div>
+      <p className={s.assumptions}>{ui('scope')}</p>
+      <details className={s.explain}>
+        <summary>
+          <Info size={18} aria-hidden="true" />
+          {t('explain.toggle')}
+          <ChevronDown size={20} aria-hidden="true" />
+        </summary>
+        <div>
+          <section>
+            <h3>{t('explain.paymentTypesTitle')}</h3>
+            {(['entryFee', 'royalty', 'adFund'] as const).map((key) => (
+              <p key={key}>
+                <strong>{t(`explain.${key}Title`)}</strong> {t(`explain.${key}Desc`)}
+              </p>
+            ))}
+          </section>
+          <section>
+            <h3>{t('explain.franchiseTypesTitle')}</h3>
+            {(['singleUnit', 'area', 'master', 'sub'] as const).map((key) => (
+              <p key={key}>
+                <strong>{t(`explain.${key}`)}</strong> {t(`explain.${key}Desc`)}
+              </p>
+            ))}
+            <p>
+              <strong>{t('explain.warning')}</strong>
+            </p>
+            <p>{t('explain.tip')}</p>
+          </section>
+        </div>
+      </details>
+      {valid && (
+        <section className={s.consult}>
+          <div>
+            <h2>{t('cta.title')}</h2>
+            <p>{t('cta.body')}</p>
           </div>
-        ) : null}
-      </div>
-    </div>
+          <a
+            className={s.primary}
+            href={whatsappHref(t('cta.wa', { roi, payback, investment: money(result.investment) }))}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle size={17} aria-hidden="true" />
+            {t('cta.button')}
+          </a>
+        </section>
+      )}
+    </>
   );
 }

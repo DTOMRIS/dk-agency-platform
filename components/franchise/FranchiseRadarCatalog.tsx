@@ -1,24 +1,35 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useEffect, useRef, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import {
+  ArrowRight,
+  ArrowUpRight,
   Beef,
+  Check,
+  ChevronDown,
   Coffee,
   GraduationCap,
   IceCream,
   Sandwich,
+  Search,
   Store,
-  MapPin,
-  ArrowRight,
+  X,
   type LucideIcon,
 } from 'lucide-react';
-import { getAllBrands, ACTIVE_SECTORS } from '@/lib/data/franchiseDirectory';
-import type { FranchiseBrand, FranchiseSector } from '@/lib/data/franchiseDirectory';
+import {
+  getAllBrands,
+  ACTIVE_SECTORS,
+  type FranchiseBrand,
+  type FranchiseSector,
+} from '@/lib/data/franchiseDirectory';
 import { trackFranchiseRadar } from '@/lib/analytics/franchiseEvents';
+import { formatNumber } from '@/lib/i18n/format';
 import FranchiseLeadModal from './FranchiseLeadModal';
+import { useFranchiseReady } from './useFranchiseReady';
+import s from './franchiseTools.module.css';
 
-const ICONS: Record<string, LucideIcon> = {
+const icons: Record<string, LucideIcon> = {
   Beef,
   Sandwich,
   Coffee,
@@ -26,140 +37,238 @@ const ICONS: Record<string, LucideIcon> = {
   GraduationCap,
   Store,
 };
+const catalog = getAllBrands();
+const sectors = ['all', ...ACTIVE_SECTORS] as const;
+type Sector = 'all' | FranchiseSector;
 
-const ORIGIN_FLAG: Record<string, string> = { US: '🇺🇸', TR: '🇹🇷', JP: '🇯🇵' };
-
-function formatUsd(min: number | null, max: number | null, notDisclosed: string): string {
-  if (min == null && max == null) return notDisclosed;
-  const fmt = (n: number) => (n >= 1000 ? `$${Math.round(n / 1000)}K` : `$${n}`);
-  if (min != null && max != null) return `${fmt(min)} – ${fmt(max)}`;
-  return fmt((min ?? max) as number);
+function hasUSRange(brand: FranchiseBrand): brand is FranchiseBrand & {
+  investmentMinUsd: number;
+  investmentMaxUsd: number;
+} {
+  return (
+    brand.investmentVerified &&
+    brand.referenceMarket === 'US' &&
+    brand.investmentMinUsd !== null &&
+    brand.investmentMaxUsd !== null
+  );
 }
+
+// The comparison is catalog-wide, independent of the search. All ranges share a zero origin.
+const published = catalog
+  .filter(hasUSRange)
+  .sort((a, b) => a.investmentMinUsd - b.investmentMinUsd);
+const ceiling = Math.max(1, ...published.map((brand) => brand.investmentMaxUsd));
+const position = (value: number) => (100 * value) / ceiling + '%';
 
 export default function FranchiseRadarCatalog() {
   const t = useTranslations('franchiseRadar');
-  const [sector, setSector] = useState<FranchiseSector | 'all'>('all');
+  const ui = useTranslations('franchiseTools.radar');
+  const locale = useLocale();
+  const ready = useFranchiseReady();
+  const [sector, setSector] = useState<Sector>('all');
   const [active, setActive] = useState<FranchiseBrand | null>(null);
+  const [query, setQuery] = useState('');
+  const search = useRef<HTMLInputElement>(null);
+  const [verified, setVerified] = useState(false);
+  const [showRanges, setShowRanges] = useState(false);
 
   useEffect(() => {
     trackFranchiseRadar({ action: 'view' });
   }, []);
 
-  const brands = useMemo(
-    () => (sector === 'all' ? getAllBrands() : getAllBrands().filter((b) => b.sector === sector)),
-    [sector]
+  const money = (value: number) => '$' + formatNumber(value, locale);
+  const range = (brand: (typeof published)[number]) =>
+    money(brand.investmentMinUsd) + ' – ' + money(brand.investmentMaxUsd);
+  const fold = (str: string) =>
+    str
+      .normalize('NFKD')
+      .toLowerCase()
+      .replace(/[\p{M}\p{P}\s]/gu, '')
+      .replaceAll('ı', 'i');
+  const term = fold(query);
+  const filtered = (verified ? published : catalog).filter((brand) =>
+    fold(brand.brandName).includes(term)
   );
+  const brands = filtered.filter((brand) => sector === 'all' || brand.sector === sector);
 
-  function selectSector(next: FranchiseSector | 'all') {
+  function selectSector(next: Sector) {
     setSector(next);
     if (next !== 'all') trackFranchiseRadar({ action: 'filter', sector: next });
   }
 
   return (
-    <div>
-      {/* Filters */}
-      <div className="mb-8 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => selectSector('all')}
-          aria-pressed={sector === 'all'}
-          className={`min-h-10 rounded-full px-4 py-2 text-[13.5px] font-bold transition ${
-            sector === 'all'
-              ? 'bg-[#0F172A] text-white'
-              : 'border border-[#E4DCCD] bg-white text-[#0F172A] hover:border-[#0F172A]'
-          }`}
-        >
-          {t('filters.all')}
-        </button>
-        {ACTIVE_SECTORS.map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => selectSector(s)}
-            aria-pressed={sector === s}
-            className={`min-h-10 rounded-full px-4 py-2 text-[13.5px] font-bold transition ${
-              sector === s
-                ? 'bg-[#0F172A] text-white'
-                : 'border border-[#E4DCCD] bg-white text-[#0F172A] hover:border-[#0F172A]'
-            }`}
-          >
-            {t(`sectors.${s}`)}
-          </button>
-        ))}
-      </div>
-
-      {/* Grid */}
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {brands.map((b) => {
-          const Icon = ICONS[b.iconCategory] ?? Store;
-          return (
-            <div
-              key={b.slug}
-              className="flex flex-col rounded-[22px] border border-[#E4DCCD] bg-white p-6 transition hover:border-[#0F172A]"
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F6F1E9] text-[#0F172A]">
-                  <Icon size={24} aria-hidden="true" />
-                </div>
-                <span className="rounded-full bg-[#FDECEF] px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-[#BE2F47]">
-                  {t(`status.${b.azStatus}`)}
-                </span>
-              </div>
-
-              <h3 className="mt-4 text-[20px] font-black tracking-[-0.02em] text-[#0F172A]">{b.brandName}</h3>
-              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                <MapPin size={13} />
-                {ORIGIN_FLAG[b.origin] ? `${ORIGIN_FLAG[b.origin]} ` : ''}
-                {b.origin}
-                {b.founded ? ` · ${b.founded}` : ''}
-              </div>
-
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                <span className="rounded-md border border-[#E4DCCD] bg-[#FBF8F3] px-2 py-1 text-[11px] font-bold text-slate-700">
-                  {t(`sectors.${b.sector}`)}
-                </span>
-                <span className="rounded-md border border-[#E4DCCD] bg-[#FBF8F3] px-2 py-1 text-[11px] font-bold text-slate-700">
-                  {t(`entryModel.${b.entryModel}`)}
-                </span>
-              </div>
-
-              <p className="mt-3 text-[14.5px] leading-6 text-slate-600">
-                {t(`brandDesc.${b.descKey}`)}
-              </p>
-
-              <div className="mt-4 border-t border-[#EFE9DE] pt-3">
-                <div className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-500">
-                  {t('card.investment')}
-                </div>
-                <div className="text-[15px] font-black tabular-nums text-[#0F172A]">
-                  {formatUsd(b.investmentMinUsd, b.investmentMaxUsd, t('card.notDisclosed'))}
-                </div>
-              </div>
-
+    <>
+      <div className={s.radarHero}>
+        <header>
+          <p className={s.eyebrow}>{t('hero.badge')}</p>
+          <h1>{t('hero.title')}</h1>
+          <p>{t('hero.subtitle')}</p>
+          <div role="search" className={s.search}>
+            <Search size={20} aria-hidden="true" />
+            <input
+              ref={search}
+              type="search"
+              data-testid="radar-search"
+              aria-label={ui('search')}
+              aria-controls="radar-catalog"
+              placeholder={ui('search')}
+              disabled={!ready}
+              value={query}
+              autoComplete="off"
+              onChange={(e) => setQuery(e.currentTarget.value)}
+            />
+            {query && (
               <button
                 type="button"
-                onClick={() => setActive(b)}
-                className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-dk-red-strong px-5 text-[14px] font-bold text-white transition-colors hover:bg-dk-red-deep"
+                onClick={() => {
+                  setQuery('');
+                  search.current?.focus();
+                }}
+                aria-label={ui('clear')}
               >
-                {t('card.interested')} <ArrowRight size={16} />
+                <X size={18} aria-hidden="true" />
               </button>
+            )}
+          </div>
+        </header>
+
+        {published.length > 0 && (
+          <section className={s.market} aria-labelledby="radar-market-title">
+            <div className={s.comparison}>
+              <h2 id="radar-market-title">{ui('comparison')}</h2>
+              <button
+                type="button"
+                className={s.reveal}
+                aria-expanded={showRanges}
+                disabled={!ready}
+                aria-controls="radar-ranges"
+                onClick={() => setShowRanges(!showRanges)}
+              >
+                {ui('comparison')} <ChevronDown size={18} aria-hidden="true" />
+              </button>
+              <div className={s.ranges} id="radar-ranges" data-open={showRanges}>
+                <dl>
+                  {published.map((brand) => (
+                    <div key={brand.slug}>
+                      <dt>{brand.brandName}</dt>
+                      <dd className={s.track} aria-hidden="true">
+                        <span
+                          style={{
+                            marginLeft: position(brand.investmentMinUsd),
+                            width: position(brand.investmentMaxUsd - brand.investmentMinUsd),
+                          }}
+                        />
+                      </dd>
+                      <dd>{range(brand)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p>{ui('territory')}</p>
+              </div>
             </div>
+            <button
+              className={s.verified}
+              type="button"
+              data-testid="radar-verified"
+              aria-pressed={verified}
+              aria-controls="radar-catalog"
+              disabled={!ready}
+              onClick={() => setVerified(!verified)}
+            >
+              <span>{verified && <Check size={15} aria-hidden="true" />}</span>
+              {ui('onlyPublished')}
+            </button>
+          </section>
+        )}
+      </div>
+      <section className={s.catalog} id="radar-catalog" aria-labelledby="radar-result-count">
+        <div className={s.filters} role="group" aria-label={ui('filter')}>
+          {sectors.map((key) => (
+            <button
+              type="button"
+              key={key}
+              disabled={!ready}
+              onClick={() => selectSector(key)}
+              data-testid={'radar-sector-' + key}
+              aria-pressed={key === sector}
+            >
+              {key === 'all' ? t('filters.all') : t(`sectors.${key}`)}
+            </button>
+          ))}
+        </div>
+        <h2 id="radar-result-count" aria-live="polite">
+          {ui('count', { count: brands.length })}
+        </h2>
+        {brands.length === 0 && (
+          <button
+            className={s.clear}
+            type="button"
+            onClick={() => {
+              setVerified(false);
+              setQuery('');
+              setSector('all');
+              search.current?.focus();
+            }}
+          >
+            {ui('reset')}
+          </button>
+        )}
+        {brands.map((brand) => {
+          const Icon = icons[brand.iconCategory] ?? Store;
+          return (
+            <article className={s.brand} key={brand.slug} data-testid={'radar-brand-' + brand.slug}>
+              <div className={s.identity}>
+                <span>
+                  <Icon size={23} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>{brand.brandName}</h3>
+                  <p>
+                    {t(`sectors.${brand.sector}`)} · {brand.origin}
+                    {brand.founded && ' · ' + brand.founded}
+                  </p>
+                </div>
+              </div>
+              <div className={s.facts}>
+                <p>{hasUSRange(brand) ? ui('comparison') : t('card.investment')}</p>
+                <strong>{hasUSRange(brand) ? range(brand) : ui('ask')}</strong>
+                <p>{ui('confirmModel', { model: t(`entryModel.${brand.entryModel}`) })}</p>
+              </div>
+              <div className={s.evidence}>
+                <p>
+                  {ui('checked')} <time dateTime={brand.checkedAt}>{brand.checkedAt}</time>
+                </p>
+                <a
+                  href={brand.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid={'radar-source-' + brand.slug}
+                >
+                  {ui(brand.referenceMarket === 'US' ? 'usSource' : 'source')}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setActive(brand)}
+                  data-testid={'radar-interest-' + brand.slug}
+                  disabled={!ready}
+                >
+                  {t('card.interested')} <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </article>
           );
         })}
-      </div>
+      </section>
 
-      {/* Disclaimer */}
-      <p className="mt-10 rounded-2xl border border-[#E4DCCD] bg-white px-5 py-4 text-[12.5px] leading-5 text-slate-500">
-        {t('disclaimer')}
-      </p>
-
-      {active ? (
+      <p className={s.disclaimer}>{t('disclaimer')}</p>
+      {active && (
         <FranchiseLeadModal
           brandSlug={active.slug}
           brandName={active.brandName}
           onClose={() => setActive(null)}
         />
-      ) : null}
-    </div>
+      )}
+    </>
   );
 }

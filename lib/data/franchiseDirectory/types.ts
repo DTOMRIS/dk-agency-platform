@@ -31,6 +31,10 @@ export type FranchiseBrand = {
   descKey: string;
   /** Source note for audit (open-source data, may change) */
   sourceNote: string;
+  sourceUrl: string;
+  checkedAt: string;
+  referenceMarket: 'US' | 'international';
+  investmentVerified: boolean;
   /** lucide icon name used instead of a hosted logo */
   iconCategory: string;
 };
