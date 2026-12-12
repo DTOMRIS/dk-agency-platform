@@ -1,3 +1,9 @@
+## 2026-12-12 — TASK-0588: Tanıtım and OCAQ Studio
+
+- Replaced standalone AZ-only HTML with four-language /tanitim pages using shared site navigation and the existing message form. Legacy HTML URL redirects; existing OCAQ/module anchors remain.
+- Added restaurant-photo opening, live cost-gap calculation with editable target, real staff-cost Excel previews, interactive local-only shift examples and clear setup/demo boundaries. No fabricated live data or guaranteed savings.
+- No protected files, new APIs, dependencies, environment or production data writes. Full verification recorded in docs/tasks/TASK-0588.md.
+
 ## 2026-12-12 — TASK-0587: Toolkit product stories
 
 - Removed the rejected circular KPI and added alternating working P&L and delivery product workspaces before the tool directory. Layered backplates, shadows, direct actions and reduced-motion-aware entrances follow the approved franchise design.

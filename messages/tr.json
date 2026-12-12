@@ -1,4 +1,129 @@
 {
+  "tanitimPage": {
+    "meta": {
+      "title": "Restoran rakamları, ekip ve OCAQ | DK Agency",
+      "description": "Gıda maliyetini ölçün, personel giderini planlayın ve OCAQ günlük kontrol örneğini inceleyin. Ücretsiz araçlar ve ekibinizle kurulan sistem."
+    },
+    "home": "Ana sayfa",
+    "sample": "Örnek veriler — yalnızca gösterim amaçlıdır.",
+    "reset": "Örneği geri yükle",
+    "hero": {
+      "eyebrow": "DK · Restoran çalışma sistemi",
+      "title": "Rakamı görün. Vardiyayı yönetin.",
+      "description": "Gıda maliyeti, ekip gideri ve günlük kontrol. Önce rakamları ölçelim, sonra birlikte işleyen düzeni kuralım.",
+      "demo": "OCAQ örneğine bak",
+      "openShift": "Vardiya örneğini aç",
+      "photo": "Restoran sahibi — temsili görsel",
+      "photoLabel": "Temsili görsel"
+    },
+    "nav": {
+      "label": "Bu sayfada",
+      "cost": "Gıda maliyeti",
+      "staff": "Ekip gideri",
+      "ocaq": "OCAQ · günlük kontrol"
+    },
+    "cost": {
+      "kicker": "01 / Para nereye gidiyor?",
+      "title": "Gideri rakamla görün.",
+      "description": "Aylık satışı, gerçek gıda giderini ve kendi hedefinizi değiştirin. Aradaki farkı tutar olarak görün.",
+      "benefits": [
+        "Hedef sizindir, sektör normu değildir.",
+        "Aylık tutarı değiştirerek karşılaştırın.",
+        "Sonra kendi reçetenizin maliyetini hesaplayın."
+      ],
+      "tool": "Reçete hesaplayıcısını aç",
+      "screen": "Gıda gideri hesabı",
+      "revenue": "Aylık satış",
+      "actual": "Gerçek gıda gideri",
+      "target": "Seçtiğiniz hedef",
+      "current": "Gerçek tutar",
+      "planned": "Hedefe göre tutar",
+      "gap": "Hedefin üzerindeki aylık gider",
+      "note": "Hesaplanan farktır; garantili tasarruf veya net kâr değildir.",
+      "annual": "Aynı aylık senaryo ×12: {amount}"
+    },
+    "staff": {
+      "kicker": "02 / Ekibin hesabı",
+      "title": "Vardiyayı hisle değil, planla kurun.",
+      "description": "Personel giderini, çalışma saatlerini ve aylık planı aynı tabloda görün. Aşağıdaki gerçek Excel örneğini inceleyin."
+    },
+    "ocaq": {
+      "briefTitle": "Vardiya kontrolleri",
+      "screen": "OCAQ · vardiya defteri",
+      "shift": "Vardiya seçimi",
+      "morning": "Sabah vardiyası",
+      "evening": "Akşam vardiyası",
+      "tasks": {
+        "morning": [
+          "Soğutucu kaydını kontrol et",
+          "Açılış kasasını kaydet",
+          "Salon temizliğini kontrol et"
+        ],
+        "evening": [
+          "Vardiya devrini yaz",
+          "Fire kaydını tamamla",
+          "Kapanış kasasını kontrol et"
+        ]
+      },
+      "roles": [
+        "Vardiya sorumlusu",
+        "Kasiyer",
+        "Vardiya ekibi"
+      ],
+      "done": "Kontrol edildi",
+      "waiting": "Bekliyor",
+      "localNote": "Etkileşimli örnektir. Değişiklikler yalnızca bu sayfadadır, şubeye gönderilmez ve kaydedilmez.",
+      "handover": "Vardiya değişir. Kayıt kalır.",
+      "handoverNote": "Kim bakacak, ne bekliyor — aynı defterde.",
+      "kicker": "03 / Günlük kontrol",
+      "title": "Vardiya bitince bilgi kaybolmasın.",
+      "description": "OCAQ örneğinde sabahtan akşama geçin, maddeleri kontrol edin ve açık işi görün. Şubenize uygun düzeni demo görüşmesinde birlikte belirleyelim.",
+      "benefits": [
+        "Kontrolün sorumlusu görünür.",
+        "Tamamlanan ve açık iş ayrılır.",
+        "Şubeye uygun kurulum görüşmede belirlenir."
+      ],
+      "access": "Bu bir gösterim örneğidir. Kurulum ve kullanım koşulları ayrıca kararlaştırılır."
+    },
+    "process": {
+      "kicker": "Nasıl çalışıyoruz",
+      "title": "Bir giriş değil, işleyen düzen.",
+      "steps": [
+        {
+          "title": "Birlikte bakıyoruz",
+          "body": "Mevcut rakamları ve günlük iş akışını konuşuyoruz. İlk adım ücretsiz teşhistir."
+        },
+        {
+          "title": "Önceliği seçiyoruz",
+          "body": "Gıda maliyeti, ekip veya vardiya kontrolü — önce çözülmesi gereken işi belirliyoruz."
+        },
+        {
+          "title": "Birlikte kuruyoruz",
+          "body": "Uygun araç, sorumlu kişi ve takip düzeniyle kararlaştırılan işi uyguluyoruz."
+        }
+      ]
+    },
+    "tools": {
+      "title": "Her sorunun kendi aracı var.",
+      "description": "Hesabınıza kendi rakamlarınızla devam edin. Ücretsiz araçlara doğrudan geçin.",
+      "pnl": "Kâr ve zarar",
+      "delivery": "Teslimat hesabı",
+      "menu": "Menü matrisi",
+      "kazan": "KAZAN AI"
+    },
+    "closing": {
+      "kicker": "DK Agency ile",
+      "title": "Restoranınız için nereden başlayalım?",
+      "description": "Kontrol etmek istediğiniz alanı yazın. Rakamlarınıza ve çalışma koşullarınıza uygun ilk adımı konuşalım.",
+      "tools": "Önce araçları inceleyeyim"
+    },
+    "contact": {
+      "action": "Ücretsiz teşhis",
+      "demo": "OCAQ demosu istiyorum",
+      "message": "Merhaba Doğan Bey, tanıtım sayfasından restoranım için ücretsiz teşhis istiyorum.",
+      "demoMessage": "Merhaba Doğan Bey, tanıtım sayfasındaki OCAQ vardiya örneğini inceledim. Şubem için OCAQ demosu istiyorum."
+    }
+  },
   "toolkitStories": {
     "sample": "Örnek veriler · canlı hesaplama",
     "pnl": {

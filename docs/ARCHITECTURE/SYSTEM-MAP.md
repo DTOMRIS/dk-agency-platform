@@ -1,14 +1,14 @@
 # DK Agency — Sistem xəritəsi (avtomatik)
 
-> `node scripts/generate-system-map.mjs` · 2026-12-12 · feat/TASK-0587-toolkit-product-stories · 0c67de7a
+> `node scripts/generate-system-map.mjs` · 2026-12-12 · feat/TASK-0588-tanitim-ocaq-studio · 3bfae453
 > **Qayda (Doğan 10.10.2026):** səhifəyə toxunmazdan əvvəl bu faylı oxu. Eyni işi görən başqa səhifə / komponent varsa, düzəlişi ORADA və ya ortaq komponentdə et — yeni yamaq yazma. İş bitəndə xəritəni yenidən yarat.
 
 ## Xülasə
-- Ünvan: **138** (həqiqi səhifə 123, yönləndirmə 11, güzgü 4) · page faylı 257
-- Dizayn (həqiqi səhifələr): v2 **102** · köhnə **0** · qarışıq **0** · işarəsiz 21
+- Ünvan: **139** (həqiqi səhifə 124, yönləndirmə 11, güzgü 4) · page faylı 259
+- Dizayn (həqiqi səhifələr): v2 **103** · köhnə **0** · qarışıq **0** · işarəsiz 21
 - Geri düyməsi yoxdur: **0** səhifə
 - API: **118** route · yoxlanmamış qorumasız: **0** · qəsdən ictimai (səbəbli): 34
-- Sənəd: 75 (+ 422 tapşırıq kartı)
+- Sənəd: 75 (+ 423 tapşırıq kartı)
 
 ## Eyni işi görən yerlər (dublikat riski)
 | İş | Səhifələr | Komponentlər | API |
@@ -63,14 +63,14 @@ Cəmi **10**. Silməzdən əvvəl dinamik import / string ilə çağırış yoxl
 
 ## Ortaq UI variantları (bir olmalıdır)
 - **Logo (DK işarəsi)** (7): `components/auth/AuthShell.tsx`, `components/b2b-panel/B2BSidebar.tsx`, `components/brand/DkMark.tsx`, `components/dashboard/DashboardSidebar.tsx`, `components/layout/Footer.tsx`, `components/layout/Header.tsx`, `app/haberler/[slug]/page.tsx`
-- **Üst bar / header** (10): `components/dashboard/KazanSalesBoard.tsx`, `components/dashboard/supply/SuppliersTab.tsx`, `components/dashboard/ui/Charts.tsx`, `components/franchise/FranchiseEconomicsPreview.tsx`, `components/franchise/FranchiseProductTour.tsx`, `components/layout/Header.tsx`, `components/listings/DevirAssessment.tsx`, `components/listings/ListingsShowcasePage.tsx`, `components/toolkit/ProductStories.tsx`, `components/toolkit/ToolkitPreviews.tsx`
+- **Üst bar / header** (11): `components/dashboard/KazanSalesBoard.tsx`, `components/dashboard/supply/SuppliersTab.tsx`, `components/dashboard/ui/Charts.tsx`, `components/franchise/FranchiseEconomicsPreview.tsx`, `components/franchise/FranchiseProductTour.tsx`, `components/layout/Header.tsx`, `components/listings/DevirAssessment.tsx`, `components/listings/ListingsShowcasePage.tsx`, `components/tanitim/TanitimStudio.tsx`, `components/toolkit/ProductStories.tsx`, `components/toolkit/ToolkitPreviews.tsx`
 - **Geri düyməsi komponenti** (3): `components/inner/InnerParts.tsx`, `components/inner/PageBack.tsx`, `components/panel/PanelBackBar.tsx`
 - **Yan menyu (sidebar)** (2): `components/b2b-panel/B2BSidebar.tsx`, `components/dashboard/DashboardSidebar.tsx`
 
 ## Səhifələr — bölmə üzrə
 Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 = krem + Inter + inner/v2 tokenləri; köhnə = navy/gold/serif/boz fon) · **Giriş** · **Geri** · **AZ** = faylda sabit Azərbaycan mətni (i18n olmalıdır).
 
-### İctimai səhifələr — 27 ünvan (v2 15 · köhnə 0 · qarışıq 0)
+### İctimai səhifələr — 28 ünvan (v2 16 · köhnə 0 · qarışıq 0)
 | Ünvan | Növ | Dizayn | Giriş | Geri | AZ | Əsas komponent |
 |---|---|---|---|---|---|---|
 | `/` | səhifə | v2 | — | ✓ |  | ads/AdSlot.tsx, home/v2/HomeV2.tsx, home/v2/homeV2.module.css |
@@ -96,6 +96,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `/sektor` | səhifə | — | — | ✓ |  | inner/PageBack.tsx |
 | `/sektor/[slug]` | səhifə | — | — | ✓ | 1 | sektor/SektorLanding.tsx, inner/PageBack.tsx |
 | `/settings` | səhifə | v2 | səhifədə | ✓ |  | settings/SettingsPageClient.tsx |
+| `/tanitim` | səhifə | v2 | — | ✓ |  | tanitim/TanitimStudio.tsx |
 | `/terefdashlar` | səhifə | v2 | — | ✓ | 3 | shared/ComingSoon.tsx |
 | `/terms` | səhifə | — | — | ✓ | 2 | legal/LegalPageLayout.tsx |
 | `/uzvluk` | səhifə | — | səhifədə | ✓ |  | members/CheckoutActions.tsx, members/MemberLogoutButton.tsx, inner/PageBack.tsx |
@@ -316,7 +317,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/DECISIONS.md` | DECISIONS | 2026-05-27 | 6 |
 | `docs/DELIVERY-SYSTEM.md` | Delivery System (No-Regression Mode) | 2026-02-22 | 51 |
 | `docs/DEPLOYMENT.md` | DK Agency Deployment Guide | 2026-09-13 | 132 |
-| `docs/DEVLOG.md` | DK Agency Platform — Dev Log | 2026-12-12 | 1227 |
+| `docs/DEVLOG.md` | DK Agency Platform — Dev Log | 2026-12-12 | 1233 |
 | `docs/ENV-SETUP.md` | Environment Setup | 2026-04-24 | 23 |
 | `docs/FATURA-OCR-MASTERPLAN.md` | FATURA OCR MASTERPLAN — DK Agency | 2026-04-29 | 802 |
 | `docs/HANDOFF-11-IYUN-2026.md` | HANDOFF — 11 İyun 2026 Sessiyası | 2026-06-11 | 129 |

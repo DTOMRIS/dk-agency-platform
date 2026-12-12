@@ -1,4 +1,129 @@
 {
+  "tanitimPage": {
+    "meta": {
+      "title": "Restoran üçün rəqəmlər, komanda və OCAQ | DK Agency",
+      "description": "Maya dəyərini ölçün, personel xərcini planlayın və OCAQ gündəlik nəzarət nümunəsinə baxın. Pulsuz alətlər və sizinlə qurulan sistem."
+    },
+    "home": "Ana səhifə",
+    "sample": "Nümunə məlumat — yalnız təsvir üçün.",
+    "reset": "Nümunəni bərpa et",
+    "hero": {
+      "eyebrow": "DK · Restoranın iş sistemi",
+      "title": "Rəqəmi görün. Növbəni idarə edin.",
+      "description": "Maya dəyəri, komanda xərci və gündəlik nəzarət. Əvvəl rəqəmi ölçək, sonra sizinlə işləyən qaydanı quraq.",
+      "demo": "OCAQ nümunəsinə bax",
+      "openShift": "Növbə nümunəsini aç",
+      "photo": "Restoran sahibi — təmsili vizual",
+      "photoLabel": "Təmsili vizual"
+    },
+    "nav": {
+      "label": "Bu səhifədə",
+      "cost": "Maya dəyəri",
+      "staff": "Komanda xərci",
+      "ocaq": "OCAQ · gündəlik nəzarət"
+    },
+    "cost": {
+      "kicker": "01 / Pul harada qalır?",
+      "title": "Xərci rəqəmlə görün.",
+      "description": "Aylıq satışı, faktiki ərzaq xərcini və öz hədəfinizi dəyişin. Aradakı fərq hesabda görünsün.",
+      "benefits": [
+        "Hədəf sizindir, sektor norması deyil.",
+        "Aylıq məbləği dəyişərək müqayisə edin.",
+        "Sonra öz reseptinizin maya dəyərini hesablayın."
+      ],
+      "tool": "Resept kalkulyatorunu aç",
+      "screen": "Ərzaq xərcinin hesabı",
+      "revenue": "Aylıq satış",
+      "actual": "Faktiki ərzaq xərci",
+      "target": "Seçdiyiniz hədəf",
+      "current": "Faktiki məbləğ",
+      "planned": "Hədəf üzrə məbləğ",
+      "gap": "Hədəfdən artıq aylıq xərc",
+      "note": "Hesablanan fərqdir; zəmanətli qənaət və ya xalis mənfəət deyil.",
+      "annual": "Eyni aylıq ssenari ×12: {amount}"
+    },
+    "staff": {
+      "kicker": "02 / Komandanın hesabı",
+      "title": "Növbəni hisslə deyil, planla qurun.",
+      "description": "İşçi xərcini, iş saatlarını və aylıq planı eyni cədvəldə görün. Aşağıdakı real Excel nümunəsini yoxlayın."
+    },
+    "ocaq": {
+      "briefTitle": "Növbə yoxlamaları",
+      "screen": "OCAQ · növbə jurnalı",
+      "shift": "Növbə seçimi",
+      "morning": "Səhər növbəsi",
+      "evening": "Axşam növbəsi",
+      "tasks": {
+        "morning": [
+          "Soyuducu qeydini yoxla",
+          "Açılış kassasını qeyd et",
+          "Zalın təmizliyini yoxla"
+        ],
+        "evening": [
+          "Növbə təhvilini yaz",
+          "İtki qeydini tamamla",
+          "Bağlanış kassasını yoxla"
+        ]
+      },
+      "roles": [
+        "Növbə rəhbəri",
+        "Kassir",
+        "Növbə komandası"
+      ],
+      "done": "Yoxlanıb",
+      "waiting": "Gözləyir",
+      "localNote": "İnteraktiv nümunədir. Dəyişikliklər yalnız bu səhifədədir, filiala göndərilmir və saxlanılmır.",
+      "handover": "Növbə dəyişir. Qeyd qalır.",
+      "handoverNote": "Kim baxacaq, nə gözləyir — eyni jurnalda.",
+      "kicker": "03 / Gündəlik nəzarət",
+      "title": "Növbə bitəndə məlumat itməsin.",
+      "description": "OCAQ nümunəsində səhərdən axşama keçin, bəndləri yoxlayın və açıq işi görün. Öz filialınızın qaydasını demo görüşündə birlikdə dəqiqləşdirək.",
+      "benefits": [
+        "Yoxlamanın məsulu görünür.",
+        "Tamamlanan və açıq iş ayrılır.",
+        "Filiala uyğun quruluş görüşdə müəyyənləşir."
+      ],
+      "access": "Bu, nümayiş nümunəsidir. Quraşdırma və istifadə şərtləri ayrıca razılaşdırılır."
+    },
+    "process": {
+      "kicker": "Necə işləyirik",
+      "title": "Bir giriş deyil, işləyən qayda.",
+      "steps": [
+        {
+          "title": "Birlikdə baxırıq",
+          "body": "Mövcud rəqəmləri və gündəlik iş axınını danışırıq. İlk addım pulsuz diaqnostikadır."
+        },
+        {
+          "title": "Prioriteti seçirik",
+          "body": "Maya dəyəri, komanda və ya növbə nəzarəti — əvvəl həll ediləcək işi müəyyənləşdiririk."
+        },
+        {
+          "title": "Sizinlə qururuq",
+          "body": "Uyğun alət, məsul şəxs və izləmə qaydası ilə razılaşdırılmış işi tətbiq edirik."
+        }
+      ]
+    },
+    "tools": {
+      "title": "Hər sualın öz aləti var.",
+      "description": "Hesabınızı öz rəqəmlərinizlə davam etdirin. Pulsuz alətlərə birbaşa keçin.",
+      "pnl": "Mənfəət və zərər",
+      "delivery": "Çatdırılma hesabı",
+      "menu": "Menyu matrisi",
+      "kazan": "KAZAN AI"
+    },
+    "closing": {
+      "kicker": "DK Agency ilə",
+      "title": "Restoranınız üçün haradan başlayaq?",
+      "description": "Nəzarət etmək istədiyiniz sahəni yazın. Rəqəmlərinizə və iş şəraitinizə uyğun ilk addımı danışaq.",
+      "tools": "Əvvəl alətləri yoxlayım"
+    },
+    "contact": {
+      "action": "Pulsuz diaqnostika",
+      "demo": "OCAQ demosu istəyirəm",
+      "message": "Salam Doğan bəy, tanıtım səhifəsindən restoranım üçün pulsuz diaqnostika istəyirəm.",
+      "demoMessage": "Salam Doğan bəy, tanıtım səhifəsində OCAQ növbə nümunəsinə baxdım. Filialım üçün OCAQ demosu istəyirəm."
+    }
+  },
   "toolkitStories": {
     "sample": "Nümunə məlumat · canlı hesab",
     "pnl": {
