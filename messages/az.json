@@ -1,4 +1,47 @@
 {
+  "toolkitStories": {
+    "sample": "Nümunə məlumat · canlı hesab",
+    "pnl": {
+      "kicker": "01 / Ayın nəticəsi",
+      "title": "Satış artır. Bəs mənfəət?",
+      "description": "Təkcə dövriyyəyə baxmayın. Xərclərin hansı hissəsinin satışla artdığını, hansının sabit qaldığını görün.",
+      "benefits": [
+        "Satış ssenarisini elə burada dəyişin.",
+        "Ərzaq və qablaşdırma satışla birlikdə artır.",
+        "Mənfəəti və dəyişməni ayrı görün."
+      ],
+      "action": "Öz ayımı hesablayım",
+      "screen": "Mənfəət və zərər",
+      "sales": "Aylıq satış",
+      "profit": "Xalis mənfəət",
+      "variable": "Ərzaq və qablaşdırma",
+      "fixed": "İşçi və digər sabit xərclər",
+      "growth": "Satış artsa nə dəyişər?",
+      "change": "Başlanğıca görə fərq"
+    },
+    "delivery": {
+      "kicker": "02 / Bir sifarişin hesabı",
+      "title": "Sifariş gəldi. Sizə nə qaldı?",
+      "description": "Komissiya tək xərc deyil. Ərzaq, qablaşdırma və əməyin payını çıxın, bir sifarişdən qalan məbləği görün.",
+      "benefits": [
+        "Komissiyanı dəyişib nəticəni müqayisə edin.",
+        "Nümunədəki xərcləri ayrı-ayrı görün.",
+        "Öz müqavilənizin şərtləri ilə davam edin."
+      ],
+      "action": "Öz sifarişimi hesablayım",
+      "screen": "Çatdırılma hesabı",
+      "order": "Sifariş məbləği",
+      "channel": "Çatdırılma kanalı",
+      "commission": "Komissiya",
+      "food": "Ərzaq · 33%",
+      "other": "Qablaşdırma və əmək",
+      "remaining": "Bu xərclərdən sonra qalan",
+      "note": "İcarə, vergi və digər aylıq xərclər çıxılmayıb.",
+      "contract": "Nümunə faizdir. Müqavilənizi yoxlayın.",
+      "lower": "Komissiyanı azalt",
+      "raise": "Komissiyanı artır"
+    }
+  },
   "toolkitStudio": {
     "title": "Restoranınız üçün hesablayıcılar.",
     "description": "Porsiyanın maya dəyərini, sifarişdən qalan məbləği və aylıq mənfəəti hesablayın.",

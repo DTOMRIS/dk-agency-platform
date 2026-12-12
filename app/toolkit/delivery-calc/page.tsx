@@ -1,5 +1,6 @@
 'use client';
 
+import { deliveryContribution } from '@/lib/toolkit/product-scenarios';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
@@ -72,8 +73,7 @@ export default function DeliveryCalcPage() {
       const isOwn = platform === 'own';
       const commission = isOwn ? commissions.own : orderValue * (commissions[platform] / 100);
       const commissionPct = isOwn ? (orderValue > 0 ? Math.round((commission / orderValue) * 1000) / 10 : 0) : commissions[platform];
-      const foodCost = orderValue * (foodCostPct / 100);
-      const net = orderValue - commission - foodCost - packagingCost - laborCost;
+      const { foodCost, net } = deliveryContribution(orderValue, commission, foodCostPct, packagingCost, laborCost);
       return { platform, commissionPct, commission, foodCost, net, monthlyNet: net * dailyOrders * monthlyDays };
     });
     return { dineInFoodCost, dineInNet, rows };

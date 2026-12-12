@@ -1,6 +1,6 @@
 # DK Agency — Sistem xəritəsi (avtomatik)
 
-> `node scripts/generate-system-map.mjs` · 2026-12-12 · feat/TASK-0586-franchise-book-and-product-pages · 4416fef4
+> `node scripts/generate-system-map.mjs` · 2026-12-12 · feat/TASK-0587-toolkit-product-stories · 0c67de7a
 > **Qayda (Doğan 10.10.2026):** səhifəyə toxunmazdan əvvəl bu faylı oxu. Eyni işi görən başqa səhifə / komponent varsa, düzəlişi ORADA və ya ortaq komponentdə et — yeni yamaq yazma. İş bitəndə xəritəni yenidən yarat.
 
 ## Xülasə
@@ -8,7 +8,7 @@
 - Dizayn (həqiqi səhifələr): v2 **102** · köhnə **0** · qarışıq **0** · işarəsiz 21
 - Geri düyməsi yoxdur: **0** səhifə
 - API: **118** route · yoxlanmamış qorumasız: **0** · qəsdən ictimai (səbəbli): 34
-- Sənəd: 75 (+ 421 tapşırıq kartı)
+- Sənəd: 75 (+ 422 tapşırıq kartı)
 
 ## Eyni işi görən yerlər (dublikat riski)
 | İş | Səhifələr | Komponentlər | API |
@@ -63,7 +63,7 @@ Cəmi **10**. Silməzdən əvvəl dinamik import / string ilə çağırış yoxl
 
 ## Ortaq UI variantları (bir olmalıdır)
 - **Logo (DK işarəsi)** (7): `components/auth/AuthShell.tsx`, `components/b2b-panel/B2BSidebar.tsx`, `components/brand/DkMark.tsx`, `components/dashboard/DashboardSidebar.tsx`, `components/layout/Footer.tsx`, `components/layout/Header.tsx`, `app/haberler/[slug]/page.tsx`
-- **Üst bar / header** (9): `components/dashboard/KazanSalesBoard.tsx`, `components/dashboard/supply/SuppliersTab.tsx`, `components/dashboard/ui/Charts.tsx`, `components/franchise/FranchiseEconomicsPreview.tsx`, `components/franchise/FranchiseProductTour.tsx`, `components/layout/Header.tsx`, `components/listings/DevirAssessment.tsx`, `components/listings/ListingsShowcasePage.tsx`, `components/toolkit/ToolkitPreviews.tsx`
+- **Üst bar / header** (10): `components/dashboard/KazanSalesBoard.tsx`, `components/dashboard/supply/SuppliersTab.tsx`, `components/dashboard/ui/Charts.tsx`, `components/franchise/FranchiseEconomicsPreview.tsx`, `components/franchise/FranchiseProductTour.tsx`, `components/layout/Header.tsx`, `components/listings/DevirAssessment.tsx`, `components/listings/ListingsShowcasePage.tsx`, `components/toolkit/ProductStories.tsx`, `components/toolkit/ToolkitPreviews.tsx`
 - **Geri düyməsi komponenti** (3): `components/inner/InnerParts.tsx`, `components/inner/PageBack.tsx`, `components/panel/PanelBackBar.tsx`
 - **Yan menyu (sidebar)** (2): `components/b2b-panel/B2BSidebar.tsx`, `components/dashboard/DashboardSidebar.tsx`
 
@@ -306,7 +306,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/ADR/README.md` | Architecture Decision Records (ADR) | 2026-10-08 | 37 |
 | `docs/ADR/_TEMPLATE.md` | ADR-NNNN: {Başlıq} | 2026-05-27 | 25 |
 | `docs/API-MAP.md` | API Map — DK Agency Platform | 2026-05-27 | 167 |
-| `docs/ARCHITECTURE/SYSTEM-MAP.md` | DK Agency — Sistem xəritəsi (avtomatik) | 2026-12-12 | 363 |
+| `docs/ARCHITECTURE/SYSTEM-MAP.md` | DK Agency — Sistem xəritəsi (avtomatik) | 2026-12-12 | 364 |
 | `docs/BLOG-CITATION-AUDIT.md` | Blog Atıf (Citation) Auditi — Tiered | 2026-06-06 | 73 |
 | `docs/BRAND-GUIDE.md` | DK Agency -- Marka Qaydalari | 2026-03-24 | 47 |
 | `docs/CHANGELOG.md` | CHANGELOG | 2026-12-06 | 682 |
@@ -316,7 +316,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/DECISIONS.md` | DECISIONS | 2026-05-27 | 6 |
 | `docs/DELIVERY-SYSTEM.md` | Delivery System (No-Regression Mode) | 2026-02-22 | 51 |
 | `docs/DEPLOYMENT.md` | DK Agency Deployment Guide | 2026-09-13 | 132 |
-| `docs/DEVLOG.md` | DK Agency Platform — Dev Log | 2026-12-12 | 1222 |
+| `docs/DEVLOG.md` | DK Agency Platform — Dev Log | 2026-12-12 | 1227 |
 | `docs/ENV-SETUP.md` | Environment Setup | 2026-04-24 | 23 |
 | `docs/FATURA-OCR-MASTERPLAN.md` | FATURA OCR MASTERPLAN — DK Agency | 2026-04-29 | 802 |
 | `docs/HANDOFF-11-IYUN-2026.md` | HANDOFF — 11 İyun 2026 Sessiyası | 2026-06-11 | 129 |
@@ -360,4 +360,4 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/reports/2026-12-11-news-pipeline-health.md` | Xəbər axınının vəziyyəti — 11 dekabr 2026 | 2026-12-11 | 70 |
 | `docs/reports/2026-12-12-astra-design-review.md` | Astra3 \| DK Agency tasarım incelemesi | 2026-12-12 | 82 |
 | `docs/reports/2026-12-12-franchise-studio-design.md` | Franchise Studio — reference inspection and original asset | 2026-12-12 | 22 |
-| `docs/reports/2026-12-12-product-page-reference-map.md` | Product page reference map — TASK-0586 |  | 20 |
+| `docs/reports/2026-12-12-product-page-reference-map.md` | Product page reference map — TASK-0586 | 2026-12-12 | 20 |

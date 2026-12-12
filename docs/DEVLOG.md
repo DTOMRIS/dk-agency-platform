@@ -1,3 +1,8 @@
+## 2026-12-12 — TASK-0587: Toolkit product stories
+
+- Removed the rejected circular KPI and added alternating working P&L and delivery product workspaces before the tool directory. Layered backplates, shadows, direct actions and reduced-motion-aware entrances follow the approved franchise design.
+- Shared scenario arithmetic with the actual calculators; all existing search/filter/book/Excel routes preserved. No protected files, APIs or production writes.
+
 ## 2026-12-12 — TASK-0586: Franchise book and Toolkit Studio
 
 - Added the verified TQTA book Markanı çoxalt (52 chapters, 99 AZN, original cover and live sample) to the shared catalog, franchise resource feature and topic recommendations.

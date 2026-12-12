@@ -53,18 +53,10 @@ export function CostPreview({ ready }: { ready: boolean }) {
           </button>
         </header>
         <div className={s.summary}>
-          <div
-            className={s.ring}
-            style={{
-              background: `conic-gradient(var(--red-ui) ${Math.min(100, share)}%, #e4edf6 0)`,
-            }}
-          >
-            <div>
-              <span>{food('statFoodCost')}</span>
-              <strong data-testid="toolkit-cost-share" aria-live="polite">
-                {formatNumber(share, locale, { maximumFractionDigits: 1 })}%
-              </strong>
-            </div>
+          <div className={s.costMetric}>
+            <span>{food('statFoodCost')}</span>
+            <strong data-testid="toolkit-cost-share" aria-live="polite">{formatNumber(share, locale, { maximumFractionDigits: 1 })}%</strong>
+            <div className={s.costMeter} aria-hidden="true"><i style={{width: `${Math.min(100, share)}%`}} /></div>
           </div>
           <dl>
             {ingredients.map((line, index) => (

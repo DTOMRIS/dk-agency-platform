@@ -4,6 +4,7 @@
  * Exits 0 on success, 1 on failure.
  */
 
+import { pnlScenario, deliveryContribution } from '../lib/toolkit/product-scenarios';
 import { FOOD_COST_EXAMPLE, usableLineCost } from '../lib/toolkit/food-cost';
 import { rescaleToPercent } from '../lib/data/franchiseReadiness';
 import { classifyMenu, menuThresholds } from '../lib/toolkit/menu-matrix';
@@ -50,6 +51,11 @@ eq(classifyMenu(items).map((x) => x.category).join(','), 'star,plowHorse,puzzle,
 eq(menuThresholds([]).popularity, 0, 'empty list');
 // No sales at all → simple average CM
 eq(menuThresholds([{ id: 'x', name: 'x', salesCount: 0, contributionMargin: 4 }, { id: 'y', name: 'y', salesCount: 0, contributionMargin: 6 }]).margin, 5, 'no-sales fallback');
+
+eq(r2(pnlScenario(50000, 15500, 26800, 10, 0, 0).net), 11150, 'sales scenario retains variable and fixed cost behavior');
+eq(pnlScenario(50000, 15500, 26800, 0, 10, 5).net, 10590, 'cost cuts use separate variable and fixed bases');
+eq(r2(deliveryContribution(30, 9, 33, 1.5, 3).net), 6.6, 'delivery remaining includes all illustrative deductions');
+eq(r2(deliveryContribution(30, 3, 33, 1.5, 3).net), 12.6, 'own courier remains a currency cost, not a percentage');
 
 if (failures > 0) {
   console.error(`\n${failures}/${checks} checks failed`);
