@@ -1,3 +1,9 @@
+## 2026-12-12 — TASK-0586: Franchise book and Toolkit Studio
+
+- Added the verified TQTA book Markanı çoxalt (52 chapters, 99 AZN, original cover and live sample) to the shared catalog, franchise resource feature and topic recommendations.
+- Rebuilt /toolkit with an interactive canonical food-cost example, search-first result directory and real Excel previews, preserving four-language routes and existing tool links.
+- Mapped official HubSpot/Restaurant365 reference pages for /tanitim, OCAQ, pricing and KAZAN; see docs/reports/2026-12-12-product-page-reference-map.md. No protected files, new APIs or production writes.
+
 ## 2026-12-12 — TASK-0585: Franchise Studio
 
 - Rebuilt franchise landing around representative restaurant photography and a working royalty/profit panel with a computed chart.

@@ -1,4 +1,28 @@
 {
+  "toolkitStudio": {
+    "title": "Restaurant calculators.",
+    "description": "Calculate the cost per dish, earnings per order and monthly profit.",
+    "sample": "Sample recipe",
+    "dish": "Chicken and rice",
+    "menuPrice": "Menu price",
+    "remaining": "After ingredients",
+    "lower": "Decrease menu price",
+    "raise": "Increase menu price",
+    "openCost": "Cost your own recipe",
+    "featured": {
+      "food-cost": "Find the cost per portion.",
+      "delivery-calc": "See what you keep per order.",
+      "pnl": "Calculate monthly profit."
+    },
+    "members": "Members can download the templates for free. Choose a sample to see what each sheet tracks.",
+    "tabs": {
+      "menfeet-zerer-12-ay": "Profit and loss",
+      "anbar-ve-maya-deyeri": "Inventory",
+      "isci-xerci": "Payroll"
+    },
+    "consultation": "Send your figures and a question. We’ll help you decide which cost to investigate first.",
+    "contact": "Ask a question"
+  },
   "franchiseSaas": {
     "eyebrow": "DK Franchise Platform",
     "nav": {
@@ -8890,6 +8914,10 @@
       "ozRestoranin": {
         "sub": "For business owners · 49 chapters",
         "for": "people planning to open a café or restaurant, new business owners and investors."
+      },
+      "markaniCoxalt": {
+        "sub": "Restaurant series · Book 4",
+        "for": "For brand owners preparing to franchise and entrepreneurs considering a franchise: prototype, systems, brand, contracts and network management."
       }
     },
     "promoTitle": "TQTA books",

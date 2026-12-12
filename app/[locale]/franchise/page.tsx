@@ -86,7 +86,7 @@ export default async function FranchisePillarPage({
 
   const resources = (
     <div key="franchise-resources" className="mx-auto w-[calc(100%_-_clamp(36px,10vw,152px))] max-w-[1240px] space-y-10 py-14" data-testid="franchise-resources">
-      <BooksPromo bookKey="ozRestoranin" />
+      <BooksPromo bookKey="markaniCoxalt" featured />
       {posts.length > 0 && <section aria-labelledby="franchise-blog-title">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 id="franchise-blog-title" className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900"><BookOpen size={22} aria-hidden="true" />{t('blog.title')}</h2>

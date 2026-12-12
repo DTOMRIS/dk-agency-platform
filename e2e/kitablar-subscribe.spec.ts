@@ -8,16 +8,16 @@ test.describe('@smoke Kitablar + abunə qutusu', () => {
     await page.addInitScript(() => window.localStorage.setItem('dk_user_language_set', 'e2e'));
   });
 
-  test('kitablar: 5 kitab, real örtüklər və sifariş (kök + en)', async ({ page }) => {
+  test('kitablar: 6 kitab, real örtüklər və sifariş (kök + en)', async ({ page }) => {
     test.setTimeout(180_000);
     for (const path of ['/kitablar', '/en/kitablar']) {
       const res = await page.goto(path);
       expect(res?.status(), path).toBe(200);
       const list = page.getByTestId('books-list');
-      await expect(list.locator('li'), path).toHaveCount(5);
+      await expect(list.locator('li'), path).toHaveCount(6);
       await expect(list, path).toContainText('59 AZN');
       await expect(list, path).toContainText('99 AZN');
-      await expect(list.locator('img')).toHaveCount(5);
+      await expect(list.locator('img')).toHaveCount(6);
       await expect(list.locator('a[href="https://tqta.az/kitab/rk-101"]')).toHaveCount(1);
       await page.setViewportSize({ width: 390, height: 844 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

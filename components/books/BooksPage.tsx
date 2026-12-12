@@ -55,7 +55,7 @@ export default function BooksPage() {
               </p>
               <p className="mt-4 flex items-baseline gap-3 text-slate-900">
                 {book.price !== null ? <span className="text-[26px] font-black">{book.price} AZN</span> : <a href={`${tqtaBookUrl(book)}#sifaris`} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-slate-900 underline">{t('currentPrice')}</a>}
-                <span className="text-[14px] text-slate-700">{t(book.key === 'ozRestoranin' ? 'chapters' : 'lessons', { count: book.lessons })}</span>
+                <span className="text-[14px] text-slate-700">{t(book.key === 'ozRestoranin' || book.key === 'markaniCoxalt' ? 'chapters' : 'lessons', { count: book.lessons })}</span>
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
