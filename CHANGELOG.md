@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `TASK-0583` design(franchise): üç istifadəçi yolu, real alət nəticələri və giriş şərtləri ilə SaaS təqdimatı; interaktiv iş axını nümunələri, əməliyyat alətləri və ayrıca OCAQ demo müraciəti. Dörd dil, mobil oxunaqlılıq, mövcud xəbərlər/bloq/kitablar saxlanıldı; françayz axınında örtüşən qar/üzən düymələr çıxarıldı. İlk yüklənmədə əlaqə formasından yayınan keçid hidrasiyaya hazır düymələrlə düzəldildi.
+
 - `TASK-0582` design(marketplace): elanlar əvvəl gəlir — kompakt başlıq, masaüstü filtr sütunu və real satıcı məlumatlı siyahı kartları; böyük devir cədvəli üçaddımlı dialoqa çevrildi. Kitablar ana səhifədə və elan başlığında görünür. İlan/form axınında qar və ümumi üzən düymələr göstərilmir; təsdiqlənməmiş «DK təsdiqli» nişanı çıxarıldı.
 
 - `TASK-0581` feat(content): xəbər arxivində françayz filtri və françayz səhifəsində təsdiqlənmiş son xəbərlər; TQTA kitab kataloqu beş kitaba, real üzlüklərə və nümunə fəsillərə yeniləndi. Bloq və uyğun alətlərdən mövzuya görə kitab keçidləri. Qar canlıda mobil/masaüstü yoxlanıldı.

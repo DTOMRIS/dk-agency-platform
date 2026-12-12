@@ -1,5 +1,12 @@
 # DK Agency Platform — Dev Log
 
+## 2026-12-11 — TASK-0583: franchise SaaS experience
+- Official HubSpot/R365 desktop1440/mobile390 inspected by UI/UX specialist; restaurant specialist mapped live capabilities and roadmap. Source report includes roles, royalty/territory/SOP and onboarding gaps without marketing them as live.
+- Existing /franchise now explains owner/buyer/operator journeys, real tool outputs and access, sample workflow toggles, operating links and demo-led OCAQ. Server blog/news/books and structured FAQ remain canonical.
+- Four-language Pattern A; local back navigation, keyboard buttons/FAQ, reduced motion, responsive360/390/768/1440. Franchise paths suppress decorative snow and floating chat overlaps while retaining global navigation and real message form.
+- Browser test caught contact anchor escaping to WhatsApp before hydration. All page contact actions now use hydration-gated buttons and existing openContact event API; OCAQ demo has distinct prefill. Server success/error delivery contract unchanged.
+
+
 ## 2026-10-26 — TASK-0551 (ziyarətçi statistikası)
 
 - Canlıda heç bir sayğac yox idi: Metrica ID təyin olunmayıb, GA yoxdur. Cloudflare Web Analytics seçildi (çərəzsiz → razılıqdan asılı deyil, DNS dəyişmir).
