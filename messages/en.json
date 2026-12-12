@@ -1,4 +1,198 @@
 {
+  "franchiseSaas": {
+    "eyebrow": "DK Franchise Platform",
+    "nav": {
+      "tools": "Explore tools",
+      "home": "Home"
+    },
+    "contactMessage": "Hello, I would like advice on my franchise model and DK tools.",
+    "hero": {
+      "kicker": "From the first decision to the next location",
+      "title": "Grow your business.",
+      "accent": "Test your model first.",
+      "description": "A clearer starting point for franchising a brand, buying a franchise or running a restaurant. Assess readiness, calculate the numbers and find your next step.",
+      "primary": "Check my readiness",
+      "secondary": "Talk to an expert",
+      "note": "Analysis uses the information you provide. Decisions and execution stay in your hands.",
+      "proofs": {
+        "0": "Start with working tools",
+        "1": "Financial scenarios in AZN",
+        "2": "AI support + expert perspective"
+      }
+    },
+    "preview": {
+      "label": "Illustrative workflow",
+      "status": "Tools that complement each other",
+      "title": "Turn an idea into a plan you can test.",
+      "steps": {
+        "0": "Assess your readiness",
+        "1": "Calculate the economics",
+        "2": "Document your standards"
+      },
+      "outputs": {
+        "0": "Strengths and areas to develop",
+        "1": "Investment, royalty and payback",
+        "2": "An initial franchise manual draft"
+      },
+      "footer": "Every stage leads to a working tool.",
+      "floating": "One decision. A clear next step."
+    },
+    "intro": {
+      "eyebrow": "Your goal, your path",
+      "title": "Which decision are you facing today?",
+      "description": "The same starting point does not suit everyone. Choose a workflow for your business stage."
+    },
+    "paths": {
+      "grow": {
+        "label": "For brand owners",
+        "title": "I want to scale my model",
+        "description": "See how ready your business is for franchising and identify what needs standardisation.",
+        "cta": "Open the readiness test"
+      },
+      "buy": {
+        "label": "For investors",
+        "title": "I want to buy a franchise",
+        "description": "Explore brands, calculate an offer’s economics and prepare questions before signing.",
+        "cta": "Explore the franchise radar"
+      },
+      "operate": {
+        "label": "For restaurant operators",
+        "title": "I want clearer daily control",
+        "description": "Connect decisions to the numbers with food cost, profit and team planning tools.",
+        "cta": "Explore operating tools"
+      }
+    },
+    "modules": {
+      "eyebrow": "Tools with a shared purpose",
+      "title": "Grow with a model that is ready.",
+      "description": "From readiness and unit economics to risk questions and operating standards. Each tool has a specific output and its own workflow.",
+      "open": "Open tool",
+      "items": {
+        "readiness": {
+          "access": "Free assessment",
+          "title": "Readiness diagnostic",
+          "description": "Identify the areas that need attention first.",
+          "point1": "A result based on your answers",
+          "point2": "Direction for areas to develop",
+          "output": "Output: readiness indicator and guidance"
+        },
+        "roi": {
+          "access": "Open calculator",
+          "title": "Franchise economics",
+          "description": "Test an offer using your own assumptions.",
+          "point1": "Initial investment and royalty",
+          "point2": "Profit and payback calculations",
+          "output": "Output: a scenario using your numbers"
+        },
+        "buyer": {
+          "access": "Open checklist",
+          "title": "Buyer risk checklist",
+          "description": "Look beyond the brand at the agreement and support on offer.",
+          "point1": "Document and contract questions",
+          "point2": "Territory and operational support",
+          "output": "Output: a due diligence checklist"
+        },
+        "franchbook": {
+          "access": "Usta plan required",
+          "title": "AI franchise manual draft",
+          "description": "Turn business information into an initial manual structure.",
+          "point1": "Brand and operating sections",
+          "point2": "An initial text for expert review",
+          "output": "Output: a document draft to review"
+        }
+      }
+    },
+    "ai": {
+      "eyebrow": "AI for a clearer next step",
+      "title": "Your information. Structure and direction from the tools.",
+      "description": "AI organises your input into an initial output you can work with. Financial calculations run in a separate calculator.",
+      "sampleLabel": "Workflow example · not a real result",
+      "inputLabel": "Your information",
+      "outputLabel": "Type of output to expect",
+      "nextLabel": "Next step",
+      "open": "Start with my information",
+      "items": {
+        "readiness": {
+          "tab": "Readiness analysis",
+          "input": "I have a brand. Which parts of operations should I standardise first?",
+          "output": "An indicator and development directions based on your readiness answers. This is not an audit or franchise approval.",
+          "next": "Complete the test and identify gaps from the result."
+        },
+        "roi": {
+          "tab": "Financial scenario",
+          "input": "How does this model look with an entry fee, setup cost, royalty and revenue?",
+          "output": "The calculator estimates initial investment, annual profit and payback from your assumptions. It does not promise returns.",
+          "next": "Enter your assumptions and compare scenarios."
+        },
+        "franchbook": {
+          "tab": "Manual draft",
+          "input": "I have a brand concept and operating rules. How should I organise them in a manual?",
+          "output": "An initial franchise manual structure and text based on your business information. Legal and operational review is needed before use.",
+          "next": "Use the Usta plan to enter your information and review the draft."
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "A clear way to begin",
+      "title": "You do not have to change everything at once.",
+      "description": "Clarify the decision first, then open the tool you need.",
+      "steps": {
+        "0": {
+          "title": "Choose your goal",
+          "description": "Scale a brand, buy a franchise or run an existing restaurant."
+        },
+        "1": {
+          "title": "Use your own information",
+          "description": "Work with readiness answers and realistic cost assumptions. Gather missing data first."
+        },
+        "2": {
+          "title": "Turn the output into action",
+          "description": "Investigate the questions, update the scenario and bring in the right expert when needed."
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "Before you decide",
+      "title": "Clear answers to key questions.",
+      "items": {
+        "0": {
+          "question": "Is this a franchise sale or a return guarantee?",
+          "answer": "No. The platform offers assessment and planning tools. Brand suitability, commercial terms and the final decision require separate due diligence."
+        },
+        "1": {
+          "question": "Do I need to pay to start?",
+          "answer": "You can start with the readiness test, ROI calculator and buyer checklist. The franchise manual generator requires the Usta plan."
+        },
+        "2": {
+          "question": "How do I start with the tools and OCAQ?",
+          "answer": "Use the assessments and calculators with your own data. AI helps prepare an initial document draft; OCAQ workflow and onboarding are discussed in a demo around your restaurant’s needs."
+        },
+        "3": {
+          "question": "What information should I prepare?",
+          "answer": "Depending on your goal, prepare investment, revenue and cost assumptions, royalty terms, operating standards and brand information. Each tool guides you to the relevant fields."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Your next step",
+      "title": "Make your growth decision with more clarity.",
+      "description": "Start with the readiness test or discuss your business with an expert.",
+      "primary": "Start the readiness test",
+      "secondary": "Request a consultation"
+    },
+    "operations": {
+      "eyebrow": "After the opening",
+      "title": "A growing brand starts with daily control.",
+      "description": "Connect the franchise plan to the numbers in your existing restaurant. Try the open tools and discuss the OCAQ daily control workflow in a demo.",
+      "demo": "Request an OCAQ demo",
+      "kazan": "Consult KAZAN AI",
+      "foodCost": "Calculate food cost",
+      "pnl": "Calculate profit and loss",
+      "staff": "Plan your team",
+      "note": "OCAQ fit, workflow and onboarding are discussed during a demo.",
+      "demoMessage": "Hello, I would like an OCAQ daily-control demo for my restaurant."
+    }
+  },
   "devirWizard": {
     "title": "Before you take over a business",
     "intro": "Compare 6 key risks and the initial budget, step by step.",

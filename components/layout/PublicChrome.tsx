@@ -23,6 +23,7 @@ export default function PublicChrome({ children }: { children: React.ReactNode }
   const pathname = usePathname();
   const path = stripLocalePrefix(pathname);
   const marketplaceFlow = path === '/ilanlar' || path.startsWith('/ilanlar/') || path === '/ilan-ver';
+  const focusedFlow = marketplaceFlow || path === '/franchise' || path.startsWith('/franchise/');
 
   if (isDashboardRoute(pathname)) {
     return <>{children}</>;
@@ -34,14 +35,14 @@ export default function PublicChrome({ children }: { children: React.ReactNode }
       <Header />
       <main className="pb-16 lg:pb-0">{children}</main>
       <Footer />
-      {/* TASK-0529: one floating set on every public page (WhatsApp left, KAZAN AI right); marketplace pages use their own contextual actions — before,
+      {/* TASK-0529: one floating set on every public page (WhatsApp left, KAZAN AI right); marketplace and franchise pages use their own contextual actions — before,
           WhatsApp lived only on the home page. */}
-      {!marketplaceFlow && <WhatsAppButton />}
+      {!focusedFlow && <WhatsAppButton />}
       {/* TASK-0558: WhatsApp buttons open the site message form first — the text reaches Telegram + e-mail. */}
       <MessageFormModal />
-      {!marketplaceFlow && <KazanAIBot />}
+      {!focusedFlow && <KazanAIBot />}
       {/* TASK-0536: proactive one-question bubble above the KAZAN launcher (desktop). */}
-      {!marketplaceFlow && <KazanNudge />}
+      {!focusedFlow && <KazanNudge />}
       <MobileBottomNav />
       <LazyCookiesBanner />
       {/* TASK-0541: remembers where the visitor came from (utm / ad / referring site) for lead sources. */}
@@ -49,7 +50,7 @@ export default function PublicChrome({ children }: { children: React.ReactNode }
       {/* TASK-0551: cookieless visitor counts (countries, pages, referrers) in Cloudflare Web Analytics. */}
       <CloudflareWebAnalytics />
       {/* TASK-0578: crystal snow 28 Nov – 7 Jan, loaded after the page is idle. */}
-      {!marketplaceFlow && <LazyWinterSnow />}
+      {!focusedFlow && <LazyWinterSnow />}
     </>
   );
 }
