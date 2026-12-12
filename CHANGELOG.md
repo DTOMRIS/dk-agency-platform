@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `TASK-0584` design(franchise): Astra3 baxışına əsasən restoran səhnəsi və real test nümunəsi ilə açılış; işləyən royalti ssenarisi seçimi tam hesablayıcıya daşıyır. Mobil elan qiyməti erkən görünür, aylıq göstəricilər sabit sıralanır, şəkilsiz və boş vitrin dürüst göstərilir. Alıcı testində yanlış Françbuk keçidi aradan qaldırıldı; birbaşa test başlanğıcı saxlanmış cavabları qoruyur. Kitab vitrini bir əsas kitab və iki qısa seçimlə yeniləndi.
+
 - `TASK-0583` design(franchise): üç istifadəçi yolu, real alət nəticələri və giriş şərtləri ilə SaaS təqdimatı; interaktiv iş axını nümunələri, əməliyyat alətləri və ayrıca OCAQ demo müraciəti. Dörd dil, mobil oxunaqlılıq, mövcud xəbərlər/bloq/kitablar saxlanıldı; françayz axınında örtüşən qar/üzən düymələr çıxarıldı. İlk yüklənmədə əlaqə formasından yayınan keçid hidrasiyaya hazır düymələrlə düzəldildi.
 
 - `TASK-0582` design(marketplace): elanlar əvvəl gəlir — kompakt başlıq, masaüstü filtr sütunu və real satıcı məlumatlı siyahı kartları; böyük devir cədvəli üçaddımlı dialoqa çevrildi. Kitablar ana səhifədə və elan başlığında görünür. İlan/form axınında qar və ümumi üzən düymələr göstərilmir; təsdiqlənməmiş «DK təsdiqli» nişanı çıxarıldı.

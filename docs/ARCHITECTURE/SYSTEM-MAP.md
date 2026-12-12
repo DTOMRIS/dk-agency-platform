@@ -1,6 +1,6 @@
 # DK Agency — Sistem xəritəsi (avtomatik)
 
-> `node scripts/generate-system-map.mjs` · 2026-12-12 · feat/TASK-0583-franchise-saas · ead3646e
+> `node scripts/generate-system-map.mjs` · 2026-12-12 · feat/TASK-0584-astra-product-experience · 99d4e0d6
 > **Qayda (Doğan 10.10.2026):** səhifəyə toxunmazdan əvvəl bu faylı oxu. Eyni işi görən başqa səhifə / komponent varsa, düzəlişi ORADA və ya ortaq komponentdə et — yeni yamaq yazma. İş bitəndə xəritəni yenidən yarat.
 
 ## Xülasə
@@ -8,7 +8,7 @@
 - Dizayn (həqiqi səhifələr): v2 **102** · köhnə **0** · qarışıq **0** · işarəsiz 21
 - Geri düyməsi yoxdur: **0** səhifə
 - API: **118** route · yoxlanmamış qorumasız: **0** · qəsdən ictimai (səbəbli): 34
-- Sənəd: 72 (+ 418 tapşırıq kartı)
+- Sənəd: 73 (+ 419 tapşırıq kartı)
 
 ## Eyni işi görən yerlər (dublikat riski)
 | İş | Səhifələr | Komponentlər | API |
@@ -63,7 +63,7 @@ Cəmi **10**. Silməzdən əvvəl dinamik import / string ilə çağırış yoxl
 
 ## Ortaq UI variantları (bir olmalıdır)
 - **Logo (DK işarəsi)** (7): `components/auth/AuthShell.tsx`, `components/b2b-panel/B2BSidebar.tsx`, `components/brand/DkMark.tsx`, `components/dashboard/DashboardSidebar.tsx`, `components/layout/Footer.tsx`, `components/layout/Header.tsx`, `app/haberler/[slug]/page.tsx`
-- **Üst bar / header** (6): `components/dashboard/KazanSalesBoard.tsx`, `components/dashboard/supply/SuppliersTab.tsx`, `components/dashboard/ui/Charts.tsx`, `components/layout/Header.tsx`, `components/listings/DevirAssessment.tsx`, `components/listings/ListingsShowcasePage.tsx`
+- **Üst bar / header** (7): `components/dashboard/KazanSalesBoard.tsx`, `components/dashboard/supply/SuppliersTab.tsx`, `components/dashboard/ui/Charts.tsx`, `components/franchise/FranchiseSaasLanding.tsx`, `components/layout/Header.tsx`, `components/listings/DevirAssessment.tsx`, `components/listings/ListingsShowcasePage.tsx`
 - **Geri düyməsi komponenti** (3): `components/inner/InnerParts.tsx`, `components/inner/PageBack.tsx`, `components/panel/PanelBackBar.tsx`
 - **Yan menyu (sidebar)** (2): `components/b2b-panel/B2BSidebar.tsx`, `components/dashboard/DashboardSidebar.tsx`
 
@@ -306,7 +306,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/ADR/README.md` | Architecture Decision Records (ADR) | 2026-10-08 | 37 |
 | `docs/ADR/_TEMPLATE.md` | ADR-NNNN: {Başlıq} | 2026-05-27 | 25 |
 | `docs/API-MAP.md` | API Map — DK Agency Platform | 2026-05-27 | 167 |
-| `docs/ARCHITECTURE/SYSTEM-MAP.md` | DK Agency — Sistem xəritəsi (avtomatik) | 2026-12-11 | 360 |
+| `docs/ARCHITECTURE/SYSTEM-MAP.md` | DK Agency — Sistem xəritəsi (avtomatik) | 2026-12-12 | 362 |
 | `docs/BLOG-CITATION-AUDIT.md` | Blog Atıf (Citation) Auditi — Tiered | 2026-06-06 | 73 |
 | `docs/BRAND-GUIDE.md` | DK Agency -- Marka Qaydalari | 2026-03-24 | 47 |
 | `docs/CHANGELOG.md` | CHANGELOG | 2026-12-06 | 682 |
@@ -316,7 +316,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/DECISIONS.md` | DECISIONS | 2026-05-27 | 6 |
 | `docs/DELIVERY-SYSTEM.md` | Delivery System (No-Regression Mode) | 2026-02-22 | 51 |
 | `docs/DEPLOYMENT.md` | DK Agency Deployment Guide | 2026-09-13 | 132 |
-| `docs/DEVLOG.md` | DK Agency Platform — Dev Log | 2026-11-04 | 1200 |
+| `docs/DEVLOG.md` | DK Agency Platform — Dev Log | 2026-12-12 | 1209 |
 | `docs/ENV-SETUP.md` | Environment Setup | 2026-04-24 | 23 |
 | `docs/FATURA-OCR-MASTERPLAN.md` | FATURA OCR MASTERPLAN — DK Agency | 2026-04-29 | 802 |
 | `docs/HANDOFF-11-IYUN-2026.md` | HANDOFF — 11 İyun 2026 Sessiyası | 2026-06-11 | 129 |
@@ -333,7 +333,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/RUNBOOK.md` | RUNBOOK | 2026-09-13 | 67 |
 | `docs/SKILL-MATRIX.md` | DK Agency Skill Matrix (v1) | 2026-06-07 | 80 |
 | `docs/STATE.md` | STATE | 2026-12-07 | 387 |
-| `docs/SYSTEM-AUDIT.md` | DK Agency — System Audit (CANLI) | 2026-12-11 | 76 |
+| `docs/SYSTEM-AUDIT.md` | DK Agency — System Audit (CANLI) | 2026-12-12 | 76 |
 | `docs/TASK-CARD-TEMPLATE.md` | Task Card Template | 2026-03-26 | 15 |
 | `docs/TECH_DEBT.md` | Tech Debt Registry — DK Agency Platform | 2026-09-29 | 281 |
 | `docs/XEBER-TERCUME-SISTEMI.md` | Xəbər Tərcümə Sistemi — Texniki Sənəd | 2026-03-26 | 142 |
@@ -352,9 +352,10 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/reports/2026-10-11-owner-nory-marginedge.md` | Rəqib araşdırması — Owner.com, Nory, MarginEdge (2026-10-11) | 2026-10-11 | 23 |
 | `docs/reports/2026-10-11-whatsapp-automation.md` | WhatsApp avtomatlaşdırması — araşdırma (2026-10-11, TASK-0540) | 2026-10-11 | 31 |
 | `docs/reports/2026-12-11-devir-business-model.md` | Devir qərar dəstəyi — araşdırma və mərhələli biznes modeli | 2026-12-11 | 72 |
-| `docs/reports/2026-12-11-franchise-saas-benchmark.md` | Franchise SaaS — restaurant operations and product benchmark |  | 95 |
-| `docs/reports/2026-12-11-franchise-ui-ux-review.md` | TASK-0583 — Franchise UI/UX expert review |  | 55 |
+| `docs/reports/2026-12-11-franchise-saas-benchmark.md` | Franchise SaaS — restaurant operations and product benchmark | 2026-12-12 | 95 |
+| `docs/reports/2026-12-11-franchise-ui-ux-review.md` | TASK-0583 — Franchise UI/UX expert review | 2026-12-12 | 55 |
 | `docs/reports/2026-12-11-listing-contact-design.md` | Elan əlaqə axını — dizayn baxışı | 2026-12-11 | 53 |
 | `docs/reports/2026-12-11-live-snow-check.md` | Live snowfall check — 11 December 2026 | 2026-12-11 | 6 |
 | `docs/reports/2026-12-11-marketplace-design-reference.md` | Marketplace design review — TASK-0582 | 2026-12-11 | 14 |
 | `docs/reports/2026-12-11-news-pipeline-health.md` | Xəbər axınının vəziyyəti — 11 dekabr 2026 | 2026-12-11 | 70 |
+| `docs/reports/2026-12-12-astra-design-review.md` | Astra3 \| DK Agency tasarım incelemesi |  | 82 |

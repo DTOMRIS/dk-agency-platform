@@ -12,7 +12,7 @@ for (const width of [360, 390, 768, 1440]) {
     expect(response?.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('a[href="/franchise/hazirliq-testi"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/franchise/hazirliq-testi?start=1"]').first()).toBeVisible();
     await expect(page.getByTestId('franchise-latest-news')).toBeVisible();
     await expect(page.getByTestId('books-promo')).toHaveAttribute('href', /\/kitablar#/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -33,28 +33,30 @@ test('four language routes have translated hero and locale-safe actions', async 
     expect(response?.status()).toBe(200);
     const title = await page.locator('h1').innerText();
     expect(title).not.toMatch(/franchiseSaas\./);
-    await expect(page.locator(`a[href="${prefix}/franchise/hazirliq-testi"]`).first()).toBeVisible();
+    await expect(page.locator(`a[href="${prefix}/franchise/hazirliq-testi?start=1"]`).first()).toBeVisible();
     await expect(page.getByTestId('franchise-latest-news').locator('a').first()).toHaveAttribute('href', `${prefix}/haberler?topic=franchise`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
 
-test('workflow examples switch by keyboard and open the matching real tool', async ({ page }) => {
+test('the financial example really calculates, resets and supports keyboard', async ({ page }) => {
   await page.goto('/franchise');
-  const buttons = page.locator('button[aria-controls="franchise-workflow-preview"]');
-  const preview = page.locator('#franchise-workflow-preview');
-  const routes = ['hazirliq-testi', 'roi-kalkulyatoru', 'francbuk-generatoru'];
-  for (let i = 0; i < 3; i++) {
-    await buttons.nth(i).focus();
-    await expect(async () => {
-      await page.keyboard.press('Enter');
-      await expect(buttons.nth(i)).toHaveAttribute('aria-pressed', 'true');
-    }).toPass();
-    await expect(preview.locator('a')).toHaveAttribute('href', `/franchise/${routes[i]}`);
-    await expect(preview).toContainText('real nəticə deyil');
-    await expect(page.locator('button[aria-controls="franchise-workflow-preview"][aria-pressed="true"]')).toHaveCount(1);
-  }
-  const question = page.locator('summary').first();
+  const royalty = page.getByTestId('franchise-royalty');
+  await expect(page.getByTestId('franchise-profit')).toHaveText('31.200 ₼');
+  await expect(page.getByTestId('franchise-payback')).toContainText('69');
+  await royalty.focus();
+  await expect(async () => {
+    await page.keyboard.press('ArrowRight');
+    await expect(royalty).toHaveValue('6');
+  }).toPass();
+  await expect(page.getByTestId('franchise-profit')).toHaveText('28.800 ₼');
+  await royalty.fill('18');
+  await expect(page.getByTestId('franchise-profit')).toHaveText('0 ₼');
+  await expect(page.getByTestId('franchise-payback')).not.toContainText(/Infinity|NaN/);
+  await page.getByTestId('franchise-reset').click();
+  await expect(royalty).toHaveValue('5');
+  await expect(page.getByTestId('franchise-profit')).toHaveText('31.200 ₼');
+  const question = page.locator('summary').last();
   await question.focus();
   await page.keyboard.press('Enter');
   await expect(question.locator('..')).toHaveAttribute('open', '');
@@ -101,9 +103,9 @@ test('franchise paths keep navigation and avoid overlays with reduced motion', a
   await expect(page).toHaveURL(/#franchise-tools$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/franchise$/);
-  await page.locator('main a[href="/franchise/hazirliq-testi"]').first().click();
-  await expect(page).toHaveURL(/\/franchise\/hazirliq-testi$/);
-  await expect(page.locator('h1')).toBeVisible();
+  await page.locator('main a[href="/franchise/hazirliq-testi?start=1"]').first().click();
+  await expect(page).toHaveURL(/\/franchise\/hazirliq-testi\?start=1$/);
+  await expect(page.getByTestId('tool-inputs')).toBeVisible();
   await page.goBack();
   await expect(page.locator('h1')).toBeVisible();
 });

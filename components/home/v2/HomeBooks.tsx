@@ -24,16 +24,17 @@ export default function HomeBooks() {
         </div>
         <Link href={withLocale(locale, '/kitablar')} data-testid="home-books-all" className="inline-flex min-h-11 items-center rounded-full border border-slate-400 bg-white px-5 py-3 text-sm font-bold text-slate-900">{t('all')} →</Link>
       </div>
-      <ul className="mt-6 grid gap-3 md:grid-cols-3">
-        {PICKS.map(key => {
+      <ul className="mt-6 grid gap-3 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        {PICKS.map((key, index) => {
           const book = TQTA_BOOKS.find(item => item.key === key);
           if (!book) return null;
-          return <li key={book.key} className="flex min-w-0 gap-4 rounded-[22px] border border-[#E4DCCD] bg-white p-4 text-slate-900">
+          return <li key={book.key} className={`flex min-w-0 gap-4 rounded-[22px] border border-[#E4DCCD] bg-white text-slate-900 ${index === 0 ? 'p-5 md:row-span-2 md:items-center md:p-7' : 'p-3'}`}>
             <Link href={`${withLocale(locale, '/kitablar')}#${book.slug}`} className="shrink-0" aria-label={book.title}>
-              <Image src={book.cover} alt={book.title} width={90} height={124} className="h-32 w-[90px] rounded-md object-contain" />
+              <Image src={book.cover} alt={book.title} width={90} height={124} className={`${index === 0 ? 'h-36 w-[100px] md:h-48 md:w-[132px]' : 'h-20 w-[58px]'} rounded-md object-contain`} />
             </Link>
             <div className="flex min-w-0 flex-1 flex-col items-start">
               <p className="text-xs font-semibold text-slate-700">{t(`roles.${book.key}`)}</p>
+              {index === 0 && <h3 className="mt-2 text-base font-bold leading-snug text-slate-900 md:text-xl">{t('featuredQuestion')}</h3>}
               <Link href={`${withLocale(locale, '/kitablar')}#${book.slug}`} className="mt-2 text-base font-bold leading-snug text-slate-900">{book.title}</Link>
               <a href={tqtaBookSampleUrl(book)} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center pt-3 text-xs font-bold text-slate-900 underline">{t('sample')} ↗</a>
             </div>

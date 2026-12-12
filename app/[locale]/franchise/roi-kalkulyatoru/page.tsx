@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { useLocale, useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import RoiCalculator from '@/components/franchise/RoiCalculator';
 import LeadForm from '@/components/franchise/LeadForm';
 import home from '@/components/home/v2/homeV2.module.css';
@@ -16,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ locale?: string }>;
 }): Promise<Metadata> {
   const { locale: raw } = await params;
-  const locale = normalizeLocale(raw);
+  const locale = normalizeLocale(raw ?? await getLocale());
   const t = await getTranslations({ locale, namespace: 'franchiseV2.meta.roi' });
   return {
     title: t('title'),
@@ -26,10 +25,14 @@ export async function generateMetadata({
 }
 
 /** TASK-0531: v2 frame (owner 10.10: «bu da eski model»). Back → /franchise, same header as the toolkit tools. */
-export default function RoiPage() {
-  const t = useTranslations('franchiseRoi');
-  const tb = useTranslations('pageBack');
-  const locale = normalizeLocale(useLocale());
+export default async function RoiPage({ searchParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+  const locale = normalizeLocale(await getLocale());
+  const t = await getTranslations({ locale, namespace: 'franchiseRoi' });
+  const tb = await getTranslations({ locale, namespace: 'pageBack' });
+  const query = await searchParams;
+  const rawRoyalty = query?.royalty;
+  const royalty = typeof rawRoyalty === 'string' && rawRoyalty.trim() !== '' ? Number(rawRoyalty) : NaN;
+  const initialRoyalty = Number.isFinite(royalty) && royalty >= 0 && royalty <= 20 ? royalty : undefined;
   return (
     <div className={`${s.page} ${inter.className}`}>
       <div className={home.wrap}>
@@ -47,7 +50,7 @@ export default function RoiPage() {
             <p className={s.lead}>{t('subtitle')}</p>
           </div>
         </div>
-        <RoiCalculator />
+        <RoiCalculator initialRoyalty={initialRoyalty} />
         <div className="mt-8">
           <LeadForm toolSource="roi_calc" />
         </div>

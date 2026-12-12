@@ -7,152 +7,26 @@
     },
     "contactMessage": "Merhaba, franchise modelim ve DK araçları hakkında görüşmek istiyorum.",
     "hero": {
-      "kicker": "İlk karardan sonraki şubeye",
-      "title": "İşinizi büyütün.",
-      "accent": "Modelinizi sınayarak.",
-      "description": "Franchise vermek, almak veya restoranınızı yönetmek için doğru başlangıç. Hazırlığınızı ölçün, rakamları hesaplayın ve sonraki adımı görün.",
-      "primary": "Hazırlığımı kontrol et",
       "secondary": "Uzmanla görüş",
-      "note": "Analiz, girdiğiniz bilgilere dayanır. Karar ve uygulama sizin kontrolünüzdedir.",
-      "proofs": {
-        "0": "Çalışan araçlarla başlayın",
-        "1": "AZN ile finansal senaryolar",
-        "2": "YZ desteği ve uzman bakışı"
-      }
+      "title": "Restoranınız franchise vermeye",
+      "accent": "hazır mı?",
+      "description": "{count} soruyu yanıtlayın. Yeni şubenizi açmadan önce hangi alanı güçlendirmeniz gerektiğini görün.",
+      "primary": "Ücretsiz teste başla",
+      "illustration": "Mutfakta usta, yeni aşçıya sebzeleri nasıl doğrayacağını gösteriyor.",
+      "weakest": "Testte en zayıf alan",
+      "tip": "DK önerisi",
+      "advice": "Bir yemeğin tarifini yazın. Yeni aşçı bu tarifle aynı porsiyonu hazırlayabiliyor mu?",
+      "seeManual": "Örnek talimatı incele"
     },
-    "preview": {
-      "label": "İş akışı örneği",
-      "status": "Birbirini tamamlayan araçlar",
-      "title": "Fikri sınanabilir bir plana dönüştürün.",
-      "steps": {
-        "0": "Hazırlığı değerlendirin",
-        "1": "Finansal modeli hesaplayın",
-        "2": "Standartları belgeleyin"
-      },
-      "outputs": {
-        "0": "Güçlü yönler ve gelişim alanları",
-        "1": "Yatırım, royalti ve geri ödeme",
-        "2": "İlk operasyon el kitabı taslağı"
-      },
-      "footer": "Her aşamadan çalışan bir araca geçin.",
-      "floating": "Bir karar. Açık bir sonraki adım."
-    },
-    "intro": {
-      "eyebrow": "Sizin hedefiniz, sizin yolunuz",
-      "title": "Bugün hangi kararı vereceksiniz?",
-      "description": "İşinizin aşamasına uygun iş akışını seçin."
-    },
-    "paths": {
-      "grow": {
-        "label": "Marka sahibi için",
-        "title": "Modelimi büyütmek istiyorum",
-        "description": "İşinizin franchise için ne kadar hazır olduğunu görün ve standartlaştırılacak alanları belirleyin.",
-        "cta": "Hazırlık testini aç"
-      },
-      "buy": {
-        "label": "Yatırımcı için",
-        "title": "Franchise almak istiyorum",
-        "description": "Markaları araştırın, teklifin rakamlarını hesaplayın ve sözleşmeden önce soracağınız soruları hazırlayın.",
-        "cta": "Franchise radarını incele"
-      },
-      "operate": {
-        "label": "Restoran yöneticisi için",
-        "title": "İşimi daha net yönetmek istiyorum",
-        "description": "Ürün maliyeti, kâr ve ekip planlama araçlarıyla günlük kararlarınızı rakamlara bağlayın.",
-        "cta": "Yönetim araçlarına geç"
-      }
-    },
-    "modules": {
-      "eyebrow": "Ortak amaç için araçlar",
-      "title": "Hazır bir modelle büyüyün.",
-      "description": "Hazırlıktan şube ekonomisine, risk sorularından operasyon standartlarına kadar. Her aracın somut bir çıktısı ve kendi iş akışı var.",
-      "open": "Aracı aç",
-      "items": {
-        "readiness": {
-          "access": "Ücretsiz test",
-          "title": "Hazırlık değerlendirmesi",
-          "description": "Öncelikle hangi alanların dikkat istediğini belirleyin.",
-          "point1": "Yanıtlarınıza dayanan sonuç",
-          "point2": "Gelişim alanları için yönlendirme",
-          "output": "Çıktı: hazırlık göstergesi ve öneriler"
-        },
-        "roi": {
-          "access": "Açık hesaplayıcı",
-          "title": "Franchise ekonomisi",
-          "description": "Teklifi kendi varsayımlarınızla sınayın.",
-          "point1": "İlk yatırım ve royalti",
-          "point2": "Kâr ve geri ödeme hesabı",
-          "output": "Çıktı: kendi rakamlarınızla senaryo"
-        },
-        "buyer": {
-          "access": "Açık kontrol listesi",
-          "title": "Alıcı için risk haritası",
-          "description": "Markayla birlikte sözleşme ve desteğin kapsamını inceleyin.",
-          "point1": "Belge ve sözleşme soruları",
-          "point2": "Bölge ve operasyon desteği",
-          "output": "Çıktı: inceleme için kontrol listesi"
-        },
-        "franchbook": {
-          "access": "Usta planı gerekir",
-          "title": "YZ ile operasyon kitabı taslağı",
-          "description": "İş bilgilerini ilk el kitabı yapısına dönüştürün.",
-          "point1": "Marka ve operasyon bölümleri",
-          "point2": "Uzman incelemesi için ilk metin",
-          "output": "Çıktı: kontrol edilecek belge taslağı"
-        }
-      }
-    },
-    "ai": {
-      "eyebrow": "YZ ile daha açık sonraki adım",
-      "title": "Bilgi sizden. Yapı ve yön araçlardan.",
-      "description": "YZ, bilgilerinizi düzenleyip üzerinde çalışabileceğiniz ilk çıktıyı oluşturur. Finansal hesaplar ayrı hesaplayıcıda yapılır.",
-      "sampleLabel": "İş akışı örneği · gerçek sonuç değildir",
-      "inputLabel": "Sizin bilginiz",
-      "outputLabel": "Beklenen çıktı türü",
-      "nextLabel": "Sonraki adım",
-      "open": "Kendi bilgilerimle başla",
-      "items": {
-        "readiness": {
-          "tab": "Hazırlık analizi",
-          "input": "Bir markam var. Önce hangi operasyonları standartlaştırmalıyım?",
-          "output": "Hazırlık yanıtlarınıza göre gösterge ve gelişim alanları. Sonuç bir ön değerlendirmedir.",
-          "next": "Testi tamamlayın ve eksikleri belirleyin."
-        },
-        "roi": {
-          "tab": "Finansal senaryo",
-          "input": "Giriş bedeli, kurulum, royalti ve ciro ile bu model nasıl görünüyor?",
-          "output": "Hesaplayıcı, varsayımlarınıza göre ilk yatırımı, yıllık kârı ve geri ödeme süresini hesaplar.",
-          "next": "Varsayımlarınızı girin ve senaryoları karşılaştırın."
-        },
-        "franchbook": {
-          "tab": "El kitabı taslağı",
-          "input": "Marka konseptim ve çalışma kurallarım var. Bunları belgede nasıl düzenleyeyim?",
-          "output": "İş bilgilerinden ilk el kitabı yapısı ve metin taslağı. Kullanımdan önce hukuki ve operasyonel inceleme gerekir.",
-          "next": "Usta planıyla bilgileri girin ve taslağı kontrol edin."
-        }
-      }
-    },
-    "process": {
-      "eyebrow": "Başlamak için açık yol",
-      "title": "Her şeyi bir anda değiştirmeniz gerekmez.",
-      "description": "Önce kararı netleştirin, sonra ihtiyacınız olan aracı açın.",
-      "steps": {
-        "0": {
-          "title": "Hedefinizi seçin",
-          "description": "Markayı büyütmek, franchise almak veya mevcut restoranı yönetmek."
-        },
-        "1": {
-          "title": "Kendi bilgilerinizi kullanın",
-          "description": "Hazırlık yanıtları ve gerçekçi maliyet varsayımlarıyla çalışın. Eksik bilgiyi önce toplayın."
-        },
-        "2": {
-          "title": "Çıktıyı adıma dönüştürün",
-          "description": "Soruları inceleyin, senaryoyu güncelleyin ve gereken alanda uzmanla çalışın."
-        }
-      }
+    "operations": {
+      "kazan": "KAZAN YZ ile görüş",
+      "demo": "OCAQ demosu iste",
+      "demoMessage": "Merhaba, restoranım için OCAQ günlük kontrol demosu istiyorum.",
+      "title": "Şube açıldıktan sonra",
+      "chat": "Ürünün maliyeti mi değişti? Rakamlarınızı KAZAN ile değerlendirin.",
+      "note": "Şubenizde günlük kontrolün nasıl kurulacağını OCAQ demosunda görüşün."
     },
     "faq": {
-      "eyebrow": "Karardan önce",
       "title": "Temel sorulara açık yanıtlar.",
       "items": {
         "0": {
@@ -173,24 +47,40 @@
         }
       }
     },
-    "cta": {
-      "eyebrow": "Sıradaki adım sizin",
-      "title": "Büyüme kararınızı daha net verin.",
-      "description": "Hazırlık testiyle başlayın veya işinizin durumunu uzmanla görüşün.",
-      "primary": "Hazırlık testine başla",
-      "secondary": "Görüşme talep et"
+    "sample": "Örnek veriler yalnızca gösterim amaçlıdır.",
+    "paths": {
+      "buy": "Franchise almak istiyorum",
+      "radar": "Markaları araştır",
+      "checklist": "{count} alanı kontrol et",
+      "roi": "Geri ödemeyi hesapla",
+      "operate": "Restoran işletiyorum",
+      "cost": "Ürün maliyeti",
+      "pnl": "Kâr ve zarar",
+      "staff": "Ekip planı",
+      "all": "Tüm araçlar"
     },
-    "operations": {
-      "eyebrow": "Açılıştan sonraki hayat",
-      "title": "Büyüyen marka günlük kontrolle başlar.",
-      "description": "Franchise planınızı mevcut restoranın rakamlarıyla tamamlayın. Açık araçları deneyin, OCAQ günlük kontrol akışını demoda görüşün.",
-      "demo": "OCAQ demosu iste",
-      "kazan": "KAZAN YZ ile görüş",
-      "foodCost": "Ürün maliyetini hesapla",
-      "pnl": "Kâr ve zararı hesapla",
-      "staff": "Ekibi planla",
-      "note": "OCAQ için uygun süreçler ve kurulum demo görüşmesinde belirlenir.",
-      "demoMessage": "Merhaba, restoranım için OCAQ günlük kontrol demosu istiyorum."
+    "finance": {
+      "eyebrow": "Tek şubenin hesabı",
+      "title": "Royalti kârı nasıl etkiler?",
+      "description": "Royalti, cirodan markaya ödenen paydır. Oranı değiştirerek yıllık kârın ve yatırımın geri dönüş süresinin nasıl değiştiğini görün.",
+      "open": "Ayrıntılı hesaplamaya geç",
+      "reset": "Örneğe dön",
+      "months": "{count} ay"
+    },
+    "manual": {
+      "eyebrow": "Franchise el kitabı",
+      "title": "Her şubede aynı porsiyonu nasıl sunarız?",
+      "body": "Tarifleri, çalışma kurallarını ve ekip görevlerini girin. Yapay zekâ bu bilgilerden {count} bölümlük bir el kitabı taslağı oluşturur. Uygulamadan önce metni ekibiniz ve hukukçunuzla inceleyin.",
+      "access": "Usta planı gerekir",
+      "action": "El kitabı aracını aç",
+      "example": "Örnek el kitabı",
+      "purpose": "Her vardiyada salata porsiyonunu tarife uygun tutmak.",
+      "procedure": "Boş tabağı tartıya koyun, darasını alın ve salatayı tarifteki ağırlığa ulaşana kadar ekleyin.",
+      "controls": "Vardiya sorumlusu ilk porsiyonu reçete kartıyla karşılaştırır.",
+      "template": "Tarih · Vardiya · Ölçülen ağırlık · Sorumlu"
+    },
+    "cta": {
+      "title": "Restoranınızı {count} soruda değerlendirin."
     }
   },
   "devirWizard": {
@@ -244,6 +134,10 @@
     "priceOnRequest": "Fiyat sorunuz",
     "viewListing": "İlanı incele",
     "viewImage": "İlan fotoğrafına bak",
+    "noPhoto": "Fotoğraf yok",
+    "notProvided": "Belirtilmemiş",
+    "emptyCatalog": "Şu anda vitrinde ilan yok",
+    "emptyCatalogBody": "İşletmeniz, mekânınız veya ekipmanınız için ilan verebilirsiniz.",
     "facts": {
       "monthlyRevenue": "Aylık gelir",
       "monthlyNetProfit": "Aylık net kâr",
@@ -252,6 +146,7 @@
     }
   },
   "homeBooks": {
+    "featuredQuestion": "Restoran açmadan önce neleri bilmelisiniz?",
     "eyebrow": "TQTA kitapları",
     "title": "Araçlarla ölçün, kitaplarla öğrenin",
     "body": "Restoran açan, yöneten ve misafirlere hizmet verenler için meslek kitapları.",
