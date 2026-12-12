@@ -1,4 +1,92 @@
 {
+  "franchiseReview": {
+    "boundary": "Bu, cavablarınıza əsaslanan ilkin özünüqiymətləndirmədir. Sənədlər yoxlanılmır; nəticə françayz təsdiqi və ya investisiya tövsiyəsi deyil.",
+    "manualBoundary": "AI sənədinin yaradılması üçün giriş və USTA səviyyəsində icazə tələb olunur. İlkin skeleti istifadədən əvvəl əməliyyat və hüquq mütəxəssisi yoxlamalıdır.",
+    "plan": "Qərara aparan yol",
+    "manualPlan": "Əl kitabının iş planı",
+    "count": "{count} bənd · addım-addım",
+    "steps": [
+      {
+        "title": "Cavablandırın",
+        "body": "Mövcud vəziyyəti öz məlumatlarınızla təsvir edin."
+      },
+      {
+        "title": "Boşluqları görün",
+        "body": "Zəif sahələri və dəqiqləşdiriləcək məlumatları ayırın."
+      },
+      {
+        "title": "Növbəti addımı seçin",
+        "body": "Nəticəni sənəd və mütəxəssis yoxlaması ilə davam etdirin."
+      }
+    ],
+    "privacy": "Davam etmək üçün məlumatlar bu brauzerdə saxlanır. AI hesabatı və ya sənəd üçün serverə göndərilir.",
+    "book": "Markanı çoxalt kitabına bax",
+    "networkError": "Sorğu tamamlanmadı. Məlumatlarınız saxlanıb; bağlantını yoxlayıb yenidən cəhd edin.",
+    "saveError": "Dəyişikliklər serverdə saxlanmadı. Səhifəni bağlamadan yenidən cəhd edin və ya faylı endirin.",
+    "login": "Hesaba daxil ol",
+    "keptProgress": "Girişdən sonra bu alətə qayıdın. Bu brauzerdəki formanın gedişi saxlanır.",
+    "selfAssessment": "İlkin özünüqiymətləndirmə",
+    "unresolved": "Ümumi bal hər riski bağlamır",
+    "unresolvedBody": "Ən aşağı cavab verilən sahələr ayrıca yoxlanılmalıdır. Digər sahələrdə yüksək bal bu boşluğu aradan qaldırmır.",
+    "restart": "Yenidən qiymətləndir",
+    "aiUnavailable": "AI şərhi hazır olmadı. Cavablarınıza əsaslanan nəticə işləyir; sənəd yoxlaması ilə davam edin.",
+    "resultNote": "Bu nəticə verdiyiniz cavabların xülasəsidir. Sənədlərin doğruluğu, gələcək gəlir və müqavilənin uyğunluğu yoxlanılmayıb.",
+    "ownerVerdict": {
+      "not_ready": "Təməl hazırlıq zəifdir",
+      "developing": "Hazırlıq inkişaf mərhələsindədir",
+      "almost": "İlkin hazırlıq göstəricisi ortadan yüksəkdir",
+      "ready": "İlkin hazırlıq balı yüksəkdir"
+    },
+    "buyerVerdict": {
+      "risky": "Aydınlaşdırılmalı sahələr çoxdur",
+      "cautious": "Əlavə yoxlama tələb olunur",
+      "promising": "Cavablarda müsbət göstəricilər var",
+      "strong": "İlkin uyğunluq balı yüksəkdir"
+    },
+    "saveNote": "Saxlama dəyişiklikləri qoruyur; sənədi yoxlanmış və ya təsdiqlənmiş etmir."
+  },
+  "franchiseTools": {
+    "nav": {
+      "title": "Digər alətlər",
+      "readiness": "Hazırlıq testi",
+      "buyer": "Alıcı siyahısı",
+      "roi": "ROI",
+      "radar": "Radar",
+      "franchbook": "Françbuk"
+    },
+    "roi": {
+      "title": "İnvestisiya nə vaxt qayıdar?",
+      "deck": "Nümunədəki illik satış və xərc rəqəmlərini dəyişin. Royalti və reklam haqqından sonra nə qədər mənfəət qaldığını görün.",
+      "annualRoi": "İllik ROI",
+      "payback": "Geri dönüş",
+      "period": "Mənfəət dövrü",
+      "annual": "İllik",
+      "monthly": "Aylıq orta",
+      "monthlyProfit": "Aylıq orta mənfəət (vergidən əvvəl)",
+      "missing": "Geri dönüşü hesablamaq üçün ilkin investisiyanı daxil edin.",
+      "invalid": "Məbləğlər mənfi ola bilməz. Faizlər 0–100 aralığında olmalıdır. İşarələnmiş xanaları yoxlayın.",
+      "amount": "Sıfır və ya müsbət məbləğ daxil edin.",
+      "percentage": "0–100 aralığında faiz daxil edin.",
+      "overflow": "Hesablama üçün rəqəmlər çox böyükdür. Daxil etdiyiniz məbləğləri yoxlayın.",
+      "scope": "Hesablamaya vergi, maliyyələşmə xərcləri və mövsümi dəyişikliklər daxil deyil. Aylıq orta göstərici illik məbləğin 12-yə bölünməsi ilə hesablanır.",
+      "edit": "Rəqəmləri dəyiş"
+    },
+    "radar": {
+      "search": "Marka adına görə axtar",
+      "clear": "Axtarışı təmizlə",
+      "comparison": "ABŞ üzrə investisiya aralığı",
+      "territory": "Məbləğlər ABŞ bazarına aiddir. Azərbaycanda qiymət və fəaliyyət hüququ üçün markadan ayrıca təsdiq alın.",
+      "onlyPublished": "Yalnız ABŞ qiyməti açıqlananlar",
+      "filter": "Sahə üzrə seç",
+      "count": "{count} marka",
+      "reset": "Bütün filtrləri sil",
+      "ask": "Markadan cari təklif alın",
+      "confirmModel": "{model} modelini marka ilə dəqiqləşdirin.",
+      "checked": "Yoxlanılıb",
+      "usSource": "ABŞ mənbəyi",
+      "source": "Mənbəyə bax"
+    }
+  },
   "tanitimPage": {
     "meta": {
       "title": "Restoran üçün rəqəmlər, komanda və OCAQ | DK Agency",
@@ -584,13 +672,13 @@
   },
   "franchiseRadar": {
     "meta": {
-      "title": "Françayz Radarı — Azərbaycana gəlməmiş markalar | DK Agency",
-      "description": "Azərbaycanda hələ olmayan qlobal françayz markaları: investisiya aralığı, mənşə və giriş modeli. Maraqlandığınız markanı seçin."
+      "title": "Françayz Radarı — Markaları mənbə ilə araşdırın",
+      "description": "Markaları rəsmi mənbə, istinad bazarı və yoxlama tarixi ilə araşdırın. Azərbaycan üzrə ərazi hüquqları və investisiya ayrıca təsdiqlənməlidir."
     },
     "hero": {
       "badge": "Françayz Radarı",
-      "title": "Azərbaycana hələ gəlməmiş markalar",
-      "subtitle": "Qlobal françayz markalarının kataloqu — investisiya aralığı, mənşə və giriş modeli ilə. Maraqlandığınız markanı seçin, DK komandası əlaqə saxlasın."
+      "title": "Françayz markalarını araşdırın",
+      "subtitle": "Markaları rəsmi mənbə, istinad bazarı və yoxlama tarixi ilə araşdırın. Azərbaycan üzrə ərazi hüquqları və investisiya ayrıca təsdiqlənməlidir."
     },
     "filters": {
       "all": "Hamısı"
@@ -635,16 +723,16 @@
       "coming_soon": "Yaxında"
     },
     "brandDesc": {
-      "fiveGuys": "«Fresh, never frozen» (təzə, dondurulmamış) modeli ilə premium burger seqmentində işləyir; Azərbaycanda hələ təmsil olunmur.",
-      "wendys": "QSR-də kvadrat burger fərqləndirməsi və güclü drive-thru modeli; Bakının böyüyən fast-food bazarında tanınmış brend boşluğu.",
-      "tacoBell": "Meksika mətbəxi Azərbaycanda az təmsil olunur. Taco Bell qlobal QSR brendi kimi yeni kateqoriya aça bilər.",
-      "shakeShack": "Yalnız ölkə lisenziyası ilə genişlənir — Türkiyədə var, Azərbaycanda hələ yoxdur. Ölkə lisenziyası hələ verilməyib.",
-      "dunkin": "Qəhvə və donut kateqoriyası Bakıda zəif rəqabətlidir. Dunkin-in geniş qiymət aralığı sürətli şəbəkə qurmağa imkan verir.",
-      "baskinRobbins": "31 dadlı dondurma brendi ailə və gənc seqment üçün tanınır; aşağı giriş investisiyası ilə mərkəz lokasyonlarda güclüdür.",
-      "kumon": "Yapon riyaziyyat və oxu metodologiyası; təhsilə yüksək tələbatlı Bakıda aşağı investisiya ilə davamlı abunə gəliri.",
-      "gonulKahvesi": "Türk qəhvə brendi, mədəni yaxınlıq üstünlüyü; investisiya datası dəqiqləşdirilir.",
-      "sevenEleven": "Dünyada 84K+ mağaza ilə ən böyük convenience store şəbəkəsi. Azərbaycanda SPAR kimi marketlər artıq in-store gurme alanları açır — 7-Eleven bu modelə tam uyğundur.",
-      "arbys": "Roast beef QSR lideri, Inspire Brands ailəsi. Türkiyədə artıq fəaliyyətdədir (TAB Gıda). Azərbaycana ən yaxın region master-ları mövcuddur."
+      "fiveGuys": "Restoran konsepti. Yerli giriş modeli, investisiya və ərazi şərtləri marka ilə dəqiqləşdirilməlidir.",
+      "wendys": "Restoran konsepti. Yerli giriş modeli, investisiya və ərazi şərtləri marka ilə dəqiqləşdirilməlidir.",
+      "tacoBell": "Restoran konsepti. Yerli giriş modeli, investisiya və ərazi şərtləri marka ilə dəqiqləşdirilməlidir.",
+      "shakeShack": "Restoran konsepti. Yerli giriş modeli, investisiya və ərazi şərtləri marka ilə dəqiqləşdirilməlidir.",
+      "dunkin": "Qəhvə və kafe konsepti. Yerli giriş modeli və ərazi şərtləri marka ilə dəqiqləşdirilməlidir.",
+      "baskinRobbins": "Dondurma konsepti. Yerli giriş modeli və ərazi şərtləri marka ilə dəqiqləşdirilməlidir.",
+      "kumon": "Təhsil mərkəzi konsepti. Yerli giriş modeli və ərazi şərtləri marka ilə dəqiqləşdirilməlidir.",
+      "gonulKahvesi": "Qəhvə və kafe konsepti. Yerli giriş modeli və ərazi şərtləri marka ilə dəqiqləşdirilməlidir.",
+      "sevenEleven": "Rahatlıq mağazası konsepti. Yerli giriş modeli və ərazi şərtləri marka ilə dəqiqləşdirilməlidir.",
+      "arbys": "Restoran konsepti. Yerli giriş modeli, investisiya və ərazi şərtləri marka ilə dəqiqləşdirilməlidir."
     }
   },
   "b2bPanel": {
@@ -5613,7 +5701,10 @@
       },
       "export": {
         "defaultBrand": "Françbuk",
-        "defaultSector": "Sektor"
+        "defaultSector": "Sektor",
+        "documentTitle": "Françayz əməliyyat əl kitabının skeleti",
+        "sectorLabel": "Sektor",
+        "reviewNote": "AI ilə hazırlanmış ilkin skeletdir. İstifadədən əvvəl insan tərəfindən yoxlanılmalıdır."
       }
     }
   },
@@ -5744,7 +5835,7 @@
     "questions": {
       "0": {
         "cat": "Etibarlılıq",
-        "q": "Markanız neçə müddətdir fəaliyyət göstərir və tanınırlığı nə səviyyədədir?",
+        "q": "Markanız nə qədər müddətdir fəaliyyət göstərir və tanınırlığı hansı səviyyədədir?",
         "options": {
           "0": "Yeni başlamışıq, tanınırlıq məhduddur",
           "1": "1-2 il, yerli tanınırlıq",
@@ -5784,12 +5875,12 @@
       },
       "4": {
         "cat": "Prototip performansı",
-        "q": "Mövcud şöbə(ləriniz)in maliyyə performansı necədir?",
+        "q": "Mövcud filiallarınızın maliyyə nəticələri necədir?",
         "options": {
-          "0": "Hələ karlı deyil",
+          "0": "Hələ mənfəətli deyil",
           "1": "Zərərsizlik həddində",
-          "2": "Sabit karlı",
-          "3": "Yüksək və davamlı karlı"
+          "2": "Sabit mənfəətli",
+          "3": "Yüksək və davamlı mənfəətli"
         }
       },
       "5": {
@@ -5813,13 +5904,13 @@
         }
       },
       "7": {
-        "cat": "Geri-qaytarma (ROI)",
-        "q": "Françayz alan investisiyasını nə qədər müddətə və hansı gəliriliklə qaytarır?",
+        "cat": "İnvestisiyanın geri ödənməsi",
+        "q": "Françayz alanın investisiyasının sadə geri ödəmə müddəti və illik gəlirliliyi hesablanıbmı?",
         "options": {
           "0": "Bilmirik / hesablanmayıb",
           "1": "4 ildən çox",
           "2": "3–4 il",
-          "3": "3 ilə qədər (illik ROI ~%33+)"
+          "3": "3 ilə qədər — sadə illik ROI təxminən 33% və daha çox"
         }
       },
       "8": {
@@ -5976,21 +6067,21 @@
         }
       },
       "7": {
-        "cat": "Böyümə imkanı",
-        "q": "Şəbəkə böyüyürmü, sizin böyümə imkanınız varmı?",
+        "cat": "Şəbəkənin vəziyyəti",
+        "q": "Açılan, bağlanan və şəbəkədən ayrılan filiallar barədə yoxlanıla bilən məlumatınız varmı?",
         "options": {
-          "0": "Xeyr, şəbəkə daralır və ya duruqdur",
-          "1": "Qismən — böyümə var amma yavaşdır",
-          "2": "Bəli — şəbəkə aktiv böyüyür, mənə də imkan var"
+          "0": "Xeyr — məlumat yoxdur və ya səbəblər aydın deyil",
+          "1": "Qismən — bəzi məlumatlar var, amma tam yoxlanılmayıb",
+          "2": "Bəli — dəyişiklikləri və səbəblərini sənədlər və alanlarla söhbətlər əsasında yoxlamışam"
         }
       },
       "8": {
-        "cat": "Françayz verənə güvən",
-        "q": "Françayz verən şirkətə güvənirsinizmi? Müqavilə şərtləri ədalətlidirmi?",
+        "cat": "Müqavilə və ərazi hüququ",
+        "q": "Ərazi, müddət, yenilənmə və çıxış şərtləri yazılı şəkildə aydındırmı? Mövcud və keçmiş françayz alanlarla danışmısınızmı?",
         "options": {
-          "0": "Xeyr, narahatlıqlarım var, müqavilə birtərəflidir",
-          "1": "Qismən — ümumiyyətlə normal amma bəzi maddələr narahat edir",
-          "2": "Bəli — tam güvənirəm, müqavilə ədalətlidir"
+          "0": "Xeyr — şərtlər və ya alanların təcrübəsi aydın deyil",
+          "1": "Qismən — sənədlər var, bəzi maddələr və təcrübələr dəqiqləşməlidir",
+          "2": "Bəli — şərtləri mütəxəssislə və alanların təcrübəsini birbaşa yoxlamışam"
         }
       }
     }

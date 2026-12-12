@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useState, useEffect, useRef, useId } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Loader2, X } from 'lucide-react';
 import { trackFranchiseRadar } from '@/lib/analytics/franchiseEvents';
@@ -14,6 +14,24 @@ type Props = {
 export default function FranchiseLeadModal({ brandSlug, brandName, onClose }: Props) {
   const t = useTranslations('franchiseRadar');
   const locale = useLocale();
+  const dialog = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useEffect(() => {
+    const previous = document.activeElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialog.current?.querySelector<HTMLInputElement>('input')?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); onClose(); return; }
+      if (event.key !== 'Tab') return;
+      const nodes = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), a[href], [tabindex="0"]') ?? []).filter(node => node.offsetParent !== null);
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog.current?.contains(document.activeElement))) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !dialog.current?.contains(document.activeElement))) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = overflow; document.removeEventListener('keydown', onKey); if (previous instanceof HTMLElement) previous.focus(); };
+  }, [onClose]);
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [consent, setConsent] = useState(false);
@@ -53,23 +71,26 @@ export default function FranchiseLeadModal({ brandSlug, brandName, onClose }: Pr
       onClick={onClose}
     >
       <div
+        ref={dialog}
+        data-testid="franchise-radar-dialog"
         role="dialog"
+        aria-labelledby={titleId}
         aria-modal="true"
-        className="relative w-full max-w-md rounded-[22px] border border-[#E4DCCD] bg-white p-6 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.6)]"
+        className="relative max-h-[calc(100dvh-32px)] w-full max-w-md overflow-y-auto rounded-[22px] border border-[#E4DCCD] bg-white p-6 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.6)]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label={t('lead.close')}
-          className="absolute right-4 top-4 rounded-full p-1.5 text-slate-400 transition hover:bg-[#F6F1E9] hover:text-[#0F172A]"
+          className="absolute right-3 top-3 flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-700 transition hover:bg-[#F6F1E9] hover:text-[#0F172A]"
         >
           <X size={20} />
         </button>
 
         {done ? (
           <div className="py-6 text-center">
-            <h3 className="text-[20px] font-black tracking-[-0.02em] text-[#0F172A]">{t('lead.successTitle')}</h3>
+            <h3 id={titleId} className="pr-10 text-[20px] font-black tracking-[-0.02em] text-[#0F172A]">{t('lead.successTitle')}</h3>
             <p className="mt-2 text-sm text-slate-600">{t('lead.success')}</p>
             <button
               type="button"
@@ -81,7 +102,7 @@ export default function FranchiseLeadModal({ brandSlug, brandName, onClose }: Pr
           </div>
         ) : (
           <form onSubmit={submit}>
-            <h3 className="text-[20px] font-black tracking-[-0.02em] text-[#0F172A]">{t('lead.title')}</h3>
+            <h3 id={titleId} className="pr-10 text-[20px] font-black tracking-[-0.02em] text-[#0F172A]">{t('lead.title')}</h3>
             <p className="mt-1 text-sm text-slate-600">
               {t('lead.subtitle')}{' '}
               <span className="font-bold text-[#0F172A]">{brandName}</span>
@@ -89,12 +110,22 @@ export default function FranchiseLeadModal({ brandSlug, brandName, onClose }: Pr
 
             <div className="mt-4 space-y-3">
               <input
+                aria-label={t('lead.namePlaceholder')}
+                autoComplete="name"
+                minLength={2}
+                maxLength={200}
+                required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t('lead.namePlaceholder')}
                 className="min-h-11 w-full rounded-xl border border-[#E4DCCD] bg-white px-3.5 text-[15px] text-[#0F172A] outline-none placeholder:text-slate-400 focus:border-[#D63B54] focus:ring-2 focus:ring-[#D63B54]/15"
               />
               <input
+                aria-label={t('lead.contactPlaceholder')}
+                autoComplete="tel"
+                minLength={3}
+                maxLength={200}
+                required
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
                 placeholder={t('lead.contactPlaceholder')}
@@ -112,7 +143,7 @@ export default function FranchiseLeadModal({ brandSlug, brandName, onClose }: Pr
             </div>
 
             {error ? (
-              <p className="mt-2 text-xs font-semibold text-[#BE2F47]">{error}</p>
+              <p role="alert" className="mt-2 text-xs font-semibold text-[#BE2F47]">{error}</p>
             ) : null}
 
             <button

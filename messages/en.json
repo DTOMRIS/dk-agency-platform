@@ -1,4 +1,92 @@
 {
+  "franchiseReview": {
+    "boundary": "An initial self-assessment based on your answers. Documents are not verified; this is neither franchise approval nor an investment recommendation.",
+    "manualBoundary": "AI generation requires sign-in and USTA-level access. Operational and legal specialists should review the initial outline before use.",
+    "plan": "A path to a decision",
+    "manualPlan": "Your manual work plan",
+    "count": "{count} items · step by step",
+    "steps": [
+      {
+        "title": "Describe the situation",
+        "body": "Use your own information to answer."
+      },
+      {
+        "title": "Identify the gaps",
+        "body": "Separate weaker areas from facts that need confirmation."
+      },
+      {
+        "title": "Choose the next step",
+        "body": "Continue with documentary evidence and specialist review."
+      }
+    ],
+    "privacy": "Progress is saved in this browser. Inputs are sent to the server for an AI report or document.",
+    "book": "Explore Markanı çoxalt",
+    "networkError": "The request did not finish. Your inputs are retained; check your connection and try again.",
+    "saveError": "Changes were not saved to the server. Retry before leaving, or download the file.",
+    "login": "Sign in",
+    "keptProgress": "Return to this tool after signing in. Your form progress stays in this browser.",
+    "selfAssessment": "Initial self-assessment",
+    "unresolved": "An overall score does not resolve every risk",
+    "unresolvedBody": "Areas with the lowest answers require separate checks. High scores elsewhere do not remove these gaps.",
+    "restart": "Assess again",
+    "aiUnavailable": "The AI commentary was unavailable. Your answer-based result still works; continue with document checks.",
+    "resultNote": "This summarizes your answers. Document accuracy, future earnings and contractual suitability have not been verified.",
+    "ownerVerdict": {
+      "not_ready": "Core preparation is weak",
+      "developing": "Preparation is developing",
+      "almost": "Initial preparation is above the midpoint",
+      "ready": "Initial preparation score is high"
+    },
+    "buyerVerdict": {
+      "risky": "Many areas need clarification",
+      "cautious": "Further checks are needed",
+      "promising": "Answers show positive indicators",
+      "strong": "Initial fit score is high"
+    },
+    "saveNote": "Saving keeps your edits; it does not mark the document as reviewed or approved."
+  },
+  "franchiseTools": {
+    "nav": {
+      "title": "Other tools",
+      "readiness": "Readiness",
+      "buyer": "Buyer checklist",
+      "roi": "ROI",
+      "radar": "Radar",
+      "franchbook": "Manual"
+    },
+    "roi": {
+      "title": "When will the investment pay off?",
+      "deck": "Replace the example sales and annual expenses with your own figures to see what remains after royalties and advertising fees.",
+      "annualRoi": "Annual ROI",
+      "payback": "Payback",
+      "period": "Profit period",
+      "annual": "Annual",
+      "monthly": "Monthly average",
+      "monthlyProfit": "Average monthly profit before tax",
+      "missing": "Enter an initial investment to calculate the return and payback period.",
+      "invalid": "Enter nonnegative amounts and percentages from 0 to 100. Check the highlighted fields.",
+      "amount": "Enter zero or a positive amount.",
+      "percentage": "Enter a percentage from 0 to 100.",
+      "overflow": "The result is too large to display. Check the amounts you entered.",
+      "scope": "The calculation excludes taxes, financing costs and seasonal changes. Monthly averages divide annual amounts by 12.",
+      "edit": "Edit figures"
+    },
+    "radar": {
+      "search": "Search by brand name",
+      "clear": "Clear search",
+      "comparison": "US investment ranges",
+      "territory": "These figures apply to the US market. Check pricing and territory rights in Azerbaijan with the brand.",
+      "onlyPublished": "Only brands with US figures",
+      "filter": "Filter by sector",
+      "count": "{count, plural, one {# brand} other {# brands}}",
+      "reset": "Clear all filters",
+      "ask": "Ask the brand for a current quote",
+      "confirmModel": "Confirm the {model} model with the brand.",
+      "checked": "Checked",
+      "usSource": "US source",
+      "source": "View source"
+    }
+  },
   "tanitimPage": {
     "meta": {
       "title": "Restaurant numbers, teams and OCAQ | DK Agency",
@@ -584,13 +672,13 @@
   },
   "franchiseRadar": {
     "meta": {
-      "title": "Franchise Radar — brands not yet in Azerbaijan | DK Agency",
-      "description": "Global franchise brands not yet in Azerbaijan: investment range, origin and entry model. Pick the brand you are interested in."
+      "title": "Franchise Radar — Research brands with sources",
+      "description": "Research brands with official sources, reference markets and check dates. Azerbaijan territory rights and investment require separate confirmation."
     },
     "hero": {
       "badge": "Franchise Radar",
-      "title": "Brands not yet in Azerbaijan",
-      "subtitle": "A catalog of global franchise brands — with investment range, origin and entry model. Pick a brand and the DK team will reach out."
+      "title": "Research franchise brands",
+      "subtitle": "Research brands with official sources, reference markets and check dates. Azerbaijan territory rights and investment require separate confirmation."
     },
     "filters": {
       "all": "All"
@@ -635,16 +723,16 @@
       "coming_soon": "Coming soon"
     },
     "brandDesc": {
-      "fiveGuys": "The premium burger segment is open in Baku. Five Guys’ \"fresh, never frozen\" model is a strong opportunity for the mid-to-upper income customer.",
-      "wendys": "The \"square burger\" differentiation and strong drive-thru model; a recognized-brand gap in Baku’s growing fast-food market.",
-      "tacoBell": "Mexican cuisine is under-represented in Azerbaijan. As a global QSR brand, Taco Bell could open a new category.",
-      "shakeShack": "Expands only via country license — Turkey already has it, Azerbaijan does not. A country-level exclusive opportunity.",
-      "dunkin": "The coffee + donut category is weakly contested in Baku. Dunkin’s wide price range allows building a network quickly.",
-      "baskinRobbins": "The 31-flavor ice-cream brand is known to families and youth; strong in central locations with a low entry investment.",
-      "kumon": "Japanese math and reading methodology; steady subscription revenue at low investment in education-hungry Baku.",
-      "gonulKahvesi": "Turkish coffee brand with a cultural-proximity advantage; investment data to be confirmed.",
-      "sevenEleven": "World's largest convenience store chain with 84K+ locations. Azerbaijan already has SPAR-type markets with in-store gourmet areas — 7-Eleven fits this model perfectly.",
-      "arbys": "Roast beef QSR leader, part of Inspire Brands. Already operating in Turkey (TAB Gıda). Regional master franchisees are the closest entry point for Azerbaijan."
+      "fiveGuys": "Restaurant concept. Confirm local entry model, investment and territory terms with the brand.",
+      "wendys": "Restaurant concept. Confirm local entry model, investment and territory terms with the brand.",
+      "tacoBell": "Restaurant concept. Confirm local entry model, investment and territory terms with the brand.",
+      "shakeShack": "Restaurant concept. Confirm local entry model, investment and territory terms with the brand.",
+      "dunkin": "Coffee and café concept. Confirm local entry model and territory terms with the brand.",
+      "baskinRobbins": "Ice cream concept. Confirm local entry model and territory terms with the brand.",
+      "kumon": "Education-center concept. Confirm local entry model and territory terms with the brand.",
+      "gonulKahvesi": "Coffee and café concept. Confirm local entry model and territory terms with the brand.",
+      "sevenEleven": "Convenience-store concept. Confirm local entry model and territory terms with the brand.",
+      "arbys": "Restaurant concept. Confirm local entry model, investment and territory terms with the brand."
     }
   },
   "b2bPanel": {
@@ -5613,7 +5701,10 @@
       },
       "export": {
         "defaultBrand": "Franchise Manual",
-        "defaultSector": "Sector"
+        "defaultSector": "Sector",
+        "documentTitle": "Franchise operations manual outline",
+        "sectorLabel": "Sector",
+        "reviewNote": "An AI-generated initial outline. Human review is required before use."
       }
     }
   },
@@ -5976,21 +6067,21 @@
         }
       },
       "7": {
-        "cat": "Growth potential",
-        "q": "Is the network growing, and do you have room to grow?",
+        "cat": "Network health",
+        "q": "Do you have verifiable information about openings, closures and franchisees leaving the network?",
         "options": {
-          "0": "No, the network is shrinking or stagnant",
-          "1": "Partially — there is growth but it is slow",
-          "2": "Yes — the network is actively growing and so can I"
+          "0": "No — information is missing or reasons are unclear",
+          "1": "Partly — some information exists but has not been fully checked",
+          "2": "Yes — I checked the changes and reasons using documents and franchisee conversations"
         }
       },
       "8": {
-        "cat": "Franchisor trust",
-        "q": "Do you trust the franchisor? Are the contract terms fair?",
+        "cat": "Contract and territory",
+        "q": "Are territory, term, renewal and exit conditions clear in writing? Have you spoken to current and former franchisees?",
         "options": {
-          "0": "No, I have concerns and the contract is one-sided",
-          "1": "Partially — generally acceptable but some clauses are worrying",
-          "2": "Yes — I fully trust them and the contract is fair"
+          "0": "No — the terms or franchisee experience are unclear",
+          "1": "Partly — documents exist, but some terms and experiences need clarification",
+          "2": "Yes — I reviewed terms with a specialist and checked franchisee experience directly"
         }
       }
     }
