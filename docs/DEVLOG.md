@@ -1,5 +1,14 @@
 # DK Agency Platform — Dev Log
 
+## 2026-12-12 — TASK-0584: Astra product experience
+- Owner approved Astra3 independent review; two gpt-6.3-astra builders implemented franchise and marketplace. Existing DK kitchen illustration is labeled through the illustrative result, never a customer-photo claim.
+- Reduced repeated landing sections; actual readiness sample from canonical question scores, working annual/pre-tax ROI via calcRoi, royalty continuity, manual sample with Usta/review boundary and real contact/demo.
+- Explicit score-quiz Françbuk opt-in for readiness only; buyer never receives owner CTA. Validated localStorage resume loads after hydration before saving; malformed progress cannot skip questions. Directstart?start=1 preserves progress; manual links locale-safe.
+- Marketplace price/city visible early, consistent3monthlyfields and missing labels, no sampleSVG substituted for realphotos acrosscard/modal/directdetail. Publicsold/submitted records excluded consistently. CITY_OPTIONS fixes omitted Qəbələ/Şamaxı/Digər mappings. No listing approvals or productionwrites.
+- Mobile resource summaries compacted; book recommendation moved before resource lists. Homepage features openingbook plus2compactchoices using samecatalog/covers/sampleURLs.
+- Initial browser test exposed pre-hydration range changes not updating scenario. Range now disabled until hydrated, matching existing contact readiness pattern. Full validation evidence in TASK0584 card.
+
+
 ## 2026-12-11 — TASK-0583: franchise SaaS experience
 - Official HubSpot/R365 desktop1440/mobile390 inspected by UI/UX specialist; restaurant specialist mapped live capabilities and roadmap. Source report includes roles, royalty/territory/SOP and onboarding gaps without marketing them as live.
 - Existing /franchise now explains owner/buyer/operator journeys, real tool outputs and access, sample workflow toggles, operating links and demo-led OCAQ. Server blog/news/books and structured FAQ remain canonical.

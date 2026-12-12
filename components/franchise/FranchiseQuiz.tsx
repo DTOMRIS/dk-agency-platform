@@ -6,6 +6,8 @@ import { useTranslations, useLocale } from 'next-intl';
 import LeadForm from './LeadForm';
 import RadarChart from './RadarChart';
 import ToolResetControls from '@/components/toolkit/ToolResetControls';
+import { normalizeLocale, withLocale } from '@/i18n/config';
+import { parseQuizProgress } from '@/lib/franchise/quiz-progress';
 
 /* v2 look (cream / ink / one red accent, rounded-[22px] cards) — shared by the franchise quizzes, the
    Franchbook wizard and the Toolkit hotel / OTA quizzes. Styling only; scoring is untouched. */
@@ -81,10 +83,11 @@ type ScoreQuizConfig = {
    */
   resetControls?: boolean;
   /**
-   * Question index whose «weakest» result shows the Franchbook CTA. Default 5 (franchise readiness);
+   * Question index whose «weakest» result shows the Franchbook CTA. Explicit opt-in only;
    * null = never (the Toolkit quizzes have no `franchbookCta` copy and no Franchbook link).
    */
   franchbookCtaIndex?: number | null;
+  startImmediately?: boolean;
 };
 
 export type WizardField = {
@@ -296,36 +299,29 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
   const locale = useLocale();
   const { questionCount, scoreOptions, storageKey, toolSource, aiReportPath } = config;
 
-  const [initialProgress] = useState(() => {
-    const fallback = { step: -1, answers: new Array<number | null>(questionCount).fill(null) };
-    if (typeof window === 'undefined') return fallback;
-    try {
-      const saved = window.localStorage.getItem(storageKey);
-      if (!saved) return fallback;
-
-      const parsed = JSON.parse(saved) as { step?: number; answers?: unknown };
-      if (!Array.isArray(parsed.answers) || typeof parsed.step !== 'number') return fallback;
-      return {
-        step: parsed.step,
-        answers: parsed.answers.slice(0, questionCount) as (number | null)[],
-      };
-    } catch {
-      return fallback;
-    }
-  });
-  const [step, setStep] = useState(initialProgress.step);
-  const [answers, setAnswers] = useState<(number | null)[]>(initialProgress.answers);
+  const [step, setStep] = useState(config.startImmediately ? 0 : -1);
+  const [answers, setAnswers] = useState<(number | null)[]>(() => new Array<number | null>(questionCount).fill(null));
+  const [progressRestored, setProgressRestored] = useState(false);
   const [aiReport, setAiReport] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
 
   useEffect(() => {
-    if (step >= 0 && step < questionCount) {
-      localStorage.setItem(storageKey, JSON.stringify({ answers, step }));
-    }
-    if (step === questionCount) {
-      localStorage.removeItem(storageKey);
-    }
-  }, [answers, questionCount, step, storageKey]);
+    let saved = null;
+    try { saved = parseQuizProgress(localStorage.getItem(storageKey), questionCount, scoreOptions); } catch { /* Storage may be disabled. */ }
+    startTransition(() => {
+      if (saved) { setStep(saved.step); setAnswers(saved.answers); }
+      else if (config.startImmediately) setStep(current => current === -1 ? 0 : current);
+      setProgressRestored(true);
+    });
+  }, [config.startImmediately, questionCount, scoreOptions, storageKey]);
+
+  useEffect(() => {
+    if (!progressRestored) return;
+    try {
+      if (step >= 0 && step < questionCount) localStorage.setItem(storageKey, JSON.stringify({ answers, step }));
+      if (step === questionCount) localStorage.removeItem(storageKey);
+    } catch { /* The quiz remains usable without persistence. */ }
+  }, [answers, progressRestored, questionCount, step, storageKey]);
 
   const pick = useCallback((optIdx: number) => {
     setAnswers((prev) => {
@@ -388,7 +384,7 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
   const maxOption = scoreOptions[scoreOptions.length - 1] || 100;
   const displayScore = validAnswers.length > 0 ? rescaleToPercent(avgScore, minOption, maxOption) : 0;
   const weakIdx = config.getWeakestIndex(validAnswers);
-  const franchbookIdx = config.franchbookCtaIndex === undefined ? 5 : config.franchbookCtaIndex;
+  const franchbookIdx = config.franchbookCtaIndex ?? null;
 
   // TASK-0517: «Təmizlə» clears every answer and goes back to question 1; «Geri al» restores them.
   // Rendered at the same position in the question and result views so its status survives the switch.
@@ -408,6 +404,8 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
       }}
     />
   ) : null;
+
+  if (!progressRestored) return <div className={CARD} aria-busy="true"><h1 className={H1}>{t('title')}</h1><div className="mt-6 h-24 rounded-xl bg-slate-100" aria-hidden="true" /></div>;
 
   if (step === -1) {
     return (
@@ -431,6 +429,7 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
 
     return (
       <>
+      <h1 className="sr-only">{t('title')}</h1>
       {resetControls}
       <div className={CARD} data-testid="tool-inputs">
         <Progress label={t('stepLabel', { current: step + 1, total: questionCount })} progress={progress} />
@@ -491,6 +490,7 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
 
   return (
     <>
+    <h1 className="sr-only">{t('title')}</h1>
     {resetControls}
     <div className={CARD}>
       <div className="mb-4">
@@ -549,7 +549,7 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
 
       {franchbookIdx !== null && weakIdx === franchbookIdx && (
         <Link
-          href="/franchise/francbuk-generatoru"
+          href={withLocale(normalizeLocale(locale), '/franchise/francbuk-generatoru')}
           className="mb-6 block rounded-2xl bg-[#0F172A] p-4 text-[14.5px] font-bold text-white transition-colors hover:bg-[#1E293B] sm:p-5"
         >
           {t('franchbookCta')}

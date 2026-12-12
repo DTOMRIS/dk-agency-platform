@@ -43,9 +43,15 @@ const INVESTMENT: Field[] = [
   { key: 'workingCapital', unit: '₼' },
 ];
 
-export default function RoiCalculator() {
+export default function RoiCalculator({ initialRoyalty }: { initialRoyalty?: number }) {
   const t = useTranslations('franchiseRoi');
-  const [inputs, setInputs] = useState<RoiInput>({ ...ROI_DEFAULTS });
+  const [inputs, setInputs] = useState<RoiInput>(() => ({
+    ...ROI_DEFAULTS,
+    royaltyPercent:
+      typeof initialRoyalty === 'number' && Number.isFinite(initialRoyalty) && initialRoyalty >= 0 && initialRoyalty <= 20
+        ? initialRoyalty
+        : ROI_DEFAULTS.royaltyPercent,
+  }));
   const [explainOpen, setExplainOpen] = useState(false);
   const result = calcRoi(inputs);
   const set = (key: keyof RoiInput) => (value: number) => setInputs((prev) => ({ ...prev, [key]: value }));

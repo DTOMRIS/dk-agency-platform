@@ -78,24 +78,22 @@ test('desktop publisher card keeps actions in the page and focuses the labeled f
 });
 
 
-test('sold listing shows a closed notice and no enquiry or direct contact actions', async ({ page }) => {
+test('sold listings are excluded from the public showcase and offer no enquiry', async ({ page }) => {
   await page.route('**/api/listings?*', route => route.fulfill({ json: { data: [{ ...fixture, status: 'sold' }] } }));
   await page.goto('/ilanlar');
-  await page.getByRole('button', { name: /Contact UI fixture restaurant/ }).click();
-  await expect(page.getByTestId('listing-contact-closed')).toBeVisible();
+  await expect(page.getByTestId('marketplace-listing')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Hazırda vitrində elan yoxdur' })).toBeVisible();
   await expect(page.getByTestId('listing-lead-form')).toHaveCount(0);
   await expect(page.getByTestId('listing-mobile-contact')).toHaveCount(0);
-  await expect(page.getByTestId('listing-contact-closed').locator('..').locator('a[href^="tel:"],a[href^="https://wa.me/994"]')).toHaveCount(0);
 });
 
-
-test('listing without photos keeps the enquiry flow available with a valid fallback image', async ({ page }) => {
+test('listing without photos keeps enquiry available with an honest no-photo state', async ({ page }) => {
   await page.route('**/api/listings?*', route => route.fulfill({ json: { data: [{ ...fixture, images: [] }] } }));
   await page.goto('/ilanlar');
   await page.getByRole('button', { name: /Contact UI fixture restaurant/ }).click();
   await expect(page.getByTestId('listing-contact-card')).toBeVisible();
   await expect(page.getByTestId('listing-lead-form')).toHaveCount(1);
-  const fallback = page.getByRole('img', { name: fixture.title, exact: true }).last();
-  await expect(fallback).toBeVisible();
-  await expect.poll(() => fallback.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const dialog = page.getByRole('dialog', { name: fixture.title });
+  await expect(dialog.getByText('Şəkil yoxdur', { exact: true })).toBeVisible();
+  await expect(dialog.locator('img')).toHaveCount(0);
 });

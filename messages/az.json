@@ -7,152 +7,26 @@
     },
     "contactMessage": "Salam, françayz modelim və DK alətləri barədə məsləhətləşmək istəyirəm.",
     "hero": {
-      "kicker": "İlk qərardan növbəti filiala",
-      "title": "Biznesinizi böyüdün.",
-      "accent": "Modelinizi yoxlayaraq.",
-      "description": "Françayz vermək, almaq və ya restoranınızı idarə etmək üçün düzgün başlanğıc. Hazırlığınızı ölçün, rəqəmləri hesablayın, növbəti addımı görün.",
-      "primary": "Hazırlığımı yoxlayım",
       "secondary": "Ekspertlə danışım",
-      "note": "Təhlil daxil etdiyiniz məlumatlara əsaslanır. Qərar və icra sizin nəzarətinizdədir.",
-      "proofs": {
-        "0": "Hazır alətlərlə başlayın",
-        "1": "AZN ilə maliyyə ssenarisi",
-        "2": "YZ dəstəyi + ekspert baxışı"
-      }
+      "title": "Restoranınız françayz verməyə",
+      "accent": "hazırdırmı?",
+      "description": "{count} suala cavab verin. Növbəti filialı açmazdan əvvəl hansı sahəni gücləndirməli olduğunuzu görün.",
+      "primary": "Pulsuz testə başla",
+      "illustration": "Mətbəxdə usta yeni aşpaza tərəvəzlərin necə doğrandığını göstərir.",
+      "weakest": "Testdə ən zəif sahə",
+      "tip": "DK tövsiyəsi",
+      "advice": "Bir yeməyin reseptini yazın. Yeni aşpaz bu reseptlə eyni porsiyanı hazırlaya bilirmi?",
+      "seeManual": "Təlimat nümunəsinə bax"
     },
-    "preview": {
-      "label": "İş axını nümunəsi",
-      "status": "Bir-birini tamamlayan alətlər",
-      "title": "İdeyanı yoxlanılan plana çevirin.",
-      "steps": {
-        "0": "Hazırlığı qiymətləndirin",
-        "1": "Maliyyə modelini hesablayın",
-        "2": "Standartları sənədləşdirin"
-      },
-      "outputs": {
-        "0": "Güclü tərəflər və inkişaf sahələri",
-        "1": "İnvestisiya, royalti və geriödəmə",
-        "2": "Françbuk üçün ilkin məzmun"
-      },
-      "footer": "Hər mərhələdən real alətə keçid var.",
-      "floating": "Bir qərar. Aydın növbəti addım."
-    },
-    "intro": {
-      "eyebrow": "Sizin məqsədiniz, sizin yolunuz",
-      "title": "Bu gün hansı qərarın qarşısındasınız?",
-      "description": "Eyni başlanğıc hamıya uyğun deyil. Biznesinizin mərhələsinə uyğun iş axınını seçin."
-    },
-    "paths": {
-      "grow": {
-        "label": "Brend sahibi üçün",
-        "title": "Modelimi böyütmək istəyirəm",
-        "description": "Biznesinizin françayz üçün nə qədər hazır olduğunu görün və standartlaşdırılacaq sahələri müəyyən edin.",
-        "cta": "Hazırlıq testini aç"
-      },
-      "buy": {
-        "label": "İnvestor üçün",
-        "title": "Françayz almaq istəyirəm",
-        "description": "Brendləri araşdırın, təklifin rəqəmlərini hesablayın və müqavilədən əvvəl soruşacağınız sualları hazırlayın.",
-        "cta": "Françayz radarına bax"
-      },
-      "operate": {
-        "label": "Restoran operatoru üçün",
-        "title": "İşimi daha dəqiq idarə edim",
-        "description": "Məhsul xərci, mənfəət və komanda planlaması alətləri ilə gündəlik qərarlarınızı rəqəmlərə bağlayın.",
-        "cta": "İdarəetmə alətlərinə keç"
-      }
-    },
-    "modules": {
-      "eyebrow": "Alətlər bir məqsədə xidmət edir",
-      "title": "Sadəcə böyümək deyil. Hazır olub böyümək.",
-      "description": "Hazırlıqdan iqtisadi modelə, risk suallarından əməliyyat standartlarına qədər. Hər alətin konkret nəticəsi və öz iş axını var.",
-      "open": "Aləti aç",
-      "items": {
-        "readiness": {
-          "access": "Pulsuz test",
-          "title": "Hazırlıq diaqnostikası",
-          "description": "İlk növbədə hansı sahələrin diqqət tələb etdiyini müəyyən edin.",
-          "point1": "Cavablarınıza əsaslanan nəticə",
-          "point2": "İnkişaf sahələri üzrə istiqamət",
-          "output": "Nəticə: hazırlıq göstəricisi və tövsiyələr"
-        },
-        "roi": {
-          "access": "Açıq kalkulyator",
-          "title": "Françayz iqtisadiyyatı",
-          "description": "Təklifin cəlbediciliyini öz fərziyyələrinizlə yoxlayın.",
-          "point1": "İlkin investisiya və royalti",
-          "point2": "Mənfəət və geriödəmə hesabı",
-          "output": "Nəticə: daxil etdiyiniz rəqəmlərlə ssenari"
-        },
-        "buyer": {
-          "access": "Açıq yoxlama siyahısı",
-          "title": "Alıcı üçün risk xəritəsi",
-          "description": "Brend adı ilə yanaşı müqavilənin və dəstəyin mahiyyətinə baxın.",
-          "point1": "Sənəd və müqavilə sualları",
-          "point2": "Ərazi və əməliyyat dəstəyi",
-          "output": "Nəticə: araşdırma üçün yoxlama siyahısı"
-        },
-        "franchbook": {
-          "access": "Usta planı tələb olunur",
-          "title": "YZ ilə françbuk layihəsi",
-          "description": "Biznes məlumatlarını ilkin təlimat strukturuna çevirin.",
-          "point1": "Brend və əməliyyat bölmələri",
-          "point2": "Ekspert baxışı üçün ilkin mətn",
-          "output": "Nəticə: yoxlanılmalı sənəd layihəsi"
-        }
-      }
-    },
-    "ai": {
-      "eyebrow": "YZ ilə daha aydın növbəti addım",
-      "title": "Məlumat sizdən. Struktur və istiqamət alətlərdən.",
-      "description": "YZ məqsədi əvəz etmir: məlumatınızı təşkil edir və işləyə biləcəyiniz ilkin nəticə yaradır. Hesablamalar isə ayrıca kalkulyatorda aparılır.",
-      "sampleLabel": "İş axını nümunəsi · real nəticə deyil",
-      "inputLabel": "Sizin məlumatınız",
-      "outputLabel": "Gözlənilən çıxış növü",
-      "nextLabel": "Növbəti addım",
-      "open": "Öz məlumatımla başla",
-      "items": {
-        "readiness": {
-          "tab": "Hazırlıq təhlili",
-          "input": "Brendim var. Əməliyyatların hansı hissəsini əvvəl standartlaşdırmalıyam?",
-          "output": "Hazırlıq cavablarınıza əsaslanan göstərici və inkişaf istiqamətləri. Nəticə audit və ya françayz təsdiqi deyil.",
-          "next": "Testi tamamlayın, nəticə üzrə boşluqları müəyyən edin."
-        },
-        "roi": {
-          "tab": "Maliyyə ssenarisi",
-          "input": "Giriş haqqı, qurulum, royalti və dövriyyə ilə bu model necə görünür?",
-          "output": "Kalkulyator ilkin investisiyanı, illik mənfəəti və geriödəmə müddətini hesablayır. Bu, gəlir vədi deyil.",
-          "next": "Fərziyyələrinizi daxil edin və ssenariləri müqayisə edin."
-        },
-        "franchbook": {
-          "tab": "Françbuk layihəsi",
-          "input": "Brendimin konsepti və əməliyyat qaydaları var. Onları sənəddə necə təşkil edim?",
-          "output": "Daxil edilən biznes məlumatlarından ilkin françbuk strukturu və mətn layihəsi. Yayımdan əvvəl hüquqi və əməliyyat baxışı tələb edir.",
-          "next": "Usta planı ilə məlumatları daxil edin, layihəni yoxlayın."
-        }
-      }
-    },
-    "process": {
-      "eyebrow": "Başlamaq üçün aydın yol",
-      "title": "Bir dəfəyə hər şeyi dəyişmək lazım deyil.",
-      "description": "Əvvəl qərarı dəqiqləşdirin, sonra ehtiyacınız olan aləti işə salın.",
-      "steps": {
-        "0": {
-          "title": "Məqsədinizi seçin",
-          "description": "Brendi böyütmək, françayz almaq və ya mövcud restoranı idarə etmək."
-        },
-        "1": {
-          "title": "Öz məlumatınızı daxil edin",
-          "description": "Hazırlıq cavabları və real xərc fərziyyələri ilə işləyin. Məlumat yoxdursa, əvvəl onu toplayın."
-        },
-        "2": {
-          "title": "Nəticəni addıma çevirin",
-          "description": "Çıxan sualları yoxlayın, ssenarini yeniləyin və lazım olan sahədə ekspertlə işləyin."
-        }
-      }
+    "operations": {
+      "kazan": "KAZAN YZ ilə məsləhətləş",
+      "demo": "OCAQ demosu istəyirəm",
+      "demoMessage": "Salam, restoranım üçün OCAQ gündəlik nəzarət demosu istəyirəm.",
+      "title": "Filial açıldıqdan sonra",
+      "chat": "Məhsulun maya dəyəri dəyişib? Rəqəmlərinizi KAZAN ilə müzakirə edin.",
+      "note": "Filialda gündəlik nəzarətin necə qurulacağını OCAQ demosunda müzakirə edin."
     },
     "faq": {
-      "eyebrow": "Qərardan əvvəl",
       "title": "Əsas suallara aydın cavablar.",
       "items": {
         "0": {
@@ -173,24 +47,40 @@
         }
       }
     },
-    "cta": {
-      "eyebrow": "Növbəti addım sizindir",
-      "title": "Böyümə qərarınızı daha aydın verin.",
-      "description": "Hazırlıq testindən başlayın və ya biznesinizin vəziyyətini ekspertlə müzakirə edin.",
-      "primary": "Hazırlıq testinə başla",
-      "secondary": "Məsləhətləşmə istəyirəm"
+    "sample": "Nümunə məlumat — yalnız təsvir üçün.",
+    "paths": {
+      "buy": "Françayz almaq istəyirəm",
+      "radar": "Brendləri araşdır",
+      "checklist": "{count} sahəni yoxla",
+      "roi": "Geriödəməni hesabla",
+      "operate": "Restoran idarə edirəm",
+      "cost": "Maya dəyəri",
+      "pnl": "Mənfəət və zərər",
+      "staff": "İşçi planı",
+      "all": "Bütün alətlər"
     },
-    "operations": {
-      "eyebrow": "Açılışdan sonrakı həyat",
-      "title": "Böyüyən brend gündəlik nəzarətdən başlayır.",
-      "description": "Françayz planınızı mövcud restoranın rəqəmləri ilə tamamlayın. Açıq alətləri sınayın, OCAQ gündəlik nəzarət axınını isə demo zamanı müzakirə edin.",
-      "demo": "OCAQ demosu istəyirəm",
-      "kazan": "KAZAN YZ ilə məsləhətləş",
-      "foodCost": "Məhsul xərcini hesabla",
-      "pnl": "Mənfəət və zərəri hesabla",
-      "staff": "Komandanı planlaşdır",
-      "note": "OCAQ üçün uyğun iş axını və qoşulma demo zamanı dəqiqləşdirilir.",
-      "demoMessage": "Salam, restoranım üçün OCAQ gündəlik nəzarət demosu istəyirəm."
+    "finance": {
+      "eyebrow": "Bir filialın hesabı",
+      "title": "Royalti mənfəəti necə dəyişir?",
+      "description": "Royalti dövriyyədən brendə ödənilən paydır. Faizi dəyişin, illik mənfəətə və investisiyanın geriödəmə müddətinə təsirini görün.",
+      "open": "Tam hesablamaya keç",
+      "reset": "Nümunəni bərpa et",
+      "months": "{count} ay"
+    },
+    "manual": {
+      "eyebrow": "Françbuk",
+      "title": "Hər filialda eyni porsiyanı necə verək?",
+      "body": "Resepti, iş qaydalarını və komandanın vəzifələrini daxil edin. Süni intellekt bu məlumatlardan {count} bölməli françbuk layihəsi hazırlayır. Tətbiqdən əvvəl mətni komandanız və hüquqşünasınızla yoxlayın.",
+      "access": "Usta planı tələb olunur",
+      "action": "Françbuk alətini aç",
+      "example": "Françbuk nümunəsi",
+      "purpose": "Hər növbədə salatın porsiyası reseptə uyğun olsun.",
+      "procedure": "Boş qabı tərəziyə qoyun, tərəzini sıfırlayın və salatı reseptdəki çəkiyə qədər əlavə edin.",
+      "controls": "Növbə rəhbəri ilk porsiyanı resept kartı ilə tutuşdurur.",
+      "template": "Tarix · Növbə · Faktiki çəki · Məsul şəxs"
+    },
+    "cta": {
+      "title": "Restoranınızı {count} sualla qiymətləndirin."
     }
   },
   "devirWizard": {
@@ -244,6 +134,10 @@
     "priceOnRequest": "Qiymət sorğu ilə",
     "viewListing": "Elana bax",
     "viewImage": "Elanın şəklinə bax",
+    "noPhoto": "Şəkil yoxdur",
+    "notProvided": "Göstərilməyib",
+    "emptyCatalog": "Hazırda vitrində elan yoxdur",
+    "emptyCatalogBody": "Biznes, məkan və ya avadanlıq təklifinizi elan kimi göndərə bilərsiniz.",
     "facts": {
       "monthlyRevenue": "Aylıq gəlir",
       "monthlyNetProfit": "Aylıq xalis mənfəət",
@@ -252,6 +146,7 @@
     }
   },
   "homeBooks": {
+    "featuredQuestion": "Restoran açmazdan əvvəl nəyi bilməlisiniz?",
     "eyebrow": "TQTA kitabları",
     "title": "İşi alətlə ölçün, kitabla öyrənin",
     "body": "Restoran açan, idarə edən və qonağa xidmət göstərənlər üçün peşə kitabları.",

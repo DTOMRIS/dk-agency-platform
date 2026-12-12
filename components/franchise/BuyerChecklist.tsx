@@ -13,6 +13,7 @@ const config: QuizConfig = {
   reportType: 'FranchiseBuyerReport',
   getVerdict: (avg) => getBuyerVerdict(avg),
   getWeakestIndex: (scores) => getBuyerWeakestIndex(scores),
+  franchbookCtaIndex: null,
 };
 
 export default function BuyerChecklist() {

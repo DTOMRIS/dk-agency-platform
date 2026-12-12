@@ -70,6 +70,5 @@ test('financial facts retain their AZN units when the asking price is USD and bl
   await page.goto('/ilanlar');
   const card = page.getByTestId('marketplace-listing');
   await expect(card).toContainText('45.000 USD');
-  await expect(card.locator('dd')).toHaveCount(1);
-  await expect(card.locator('dd')).toContainText('12.000 AZN');
+  await expect(card.locator('dd')).toHaveText(['12.000 AZN', 'Göstərilməyib', 'Göstərilməyib']);
 });

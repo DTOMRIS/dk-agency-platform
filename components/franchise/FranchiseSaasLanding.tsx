@@ -1,47 +1,118 @@
 'use client';
 
-import { useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import {
   ArrowDown,
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Check,
-  CheckCheck,
   ChevronDown,
-  ClipboardCheck,
-  Layers3,
-  PieChart,
-  Radar,
-  ShieldCheck,
-  Sparkles,
+  ClipboardList,
+  Search,
   Store,
-  Workflow,
 } from 'lucide-react';
 import { normalizeLocale, withLocale } from '@/i18n/config';
-import s from './franchiseSaas.module.css';
 import { openContact } from '@/lib/contact/message-form';
+import { FRANCHBOOK_OUTLINE } from '@/lib/data/franchbookOutline';
+import { BUYER_QUESTION_COUNT } from '@/lib/data/franchiseBuyer';
+import { QUESTION_COUNT, QUESTION_SCORES, getWeakestIndex } from '@/lib/data/franchiseReadiness';
+import FranchiseEconomicsPreview from './FranchiseEconomicsPreview';
+import s from './franchiseSaas.module.css';
 
 const subscribe = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
 
 // Contact is a site form action. Keep it inert until event handling is hydrated.
-function ContactAction({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+function ContactAction({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: ReactNode;
+}) {
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
-  return <button type="button" className={className} disabled={!ready} onClick={() => openContact(href)}>{children}</button>;
+  return (
+    <button type="button" className={className} disabled={!ready} onClick={() => openContact(href)}>
+      {children}
+    </button>
+  );
 }
 
+// A complete illustrative self-assessment, never a customer score or an AI response.
+// Question 6 is documentation in franchiseReadiness. Keep the wording and ranking in sync with the quiz.
+const exampleAnswers = Array.from({ length: QUESTION_COUNT }, (_, i) => (i === 5 ? 0 : 2));
+const weakest = getWeakestIndex(exampleAnswers.map((answer) => QUESTION_SCORES[answer]));
 
-const modules = [
-  { key: 'readiness', icon: ClipboardCheck, href: '/franchise/hazirliq-testi' },
-  { key: 'roi', icon: PieChart, href: '/franchise/roi-kalkulyatoru' },
-  { key: 'buyer', icon: ShieldCheck, href: '/franchise/alici-cheklisti' },
-  { key: 'franchbook', icon: BookOpen, href: '/franchise/francbuk-generatoru' },
-] as const;
-const workflows = [modules[0], modules[1], modules[3]] as const;
+function ReadinessExample() {
+  const t = useTranslations('franchiseSaas');
+  const quiz = useTranslations('franchiseReadiness');
+  return (
+    <figure className={s.example}>
+      <div className={s.kitchen}>
+        <Image
+          src="/images/blog-21.png"
+          alt={t('hero.illustration')}
+          fill
+          sizes="(max-width: 800px) 100vw, (max-width: 1280px) 54vw, 680px"
+          priority
+        />
+      </div>
+      <figcaption className={s.report} data-testid="franchise-sample-result">
+        <p className={s.sampleLabel}>
+          <ClipboardList size={16} aria-hidden="true" />
+          {t('sample')}
+        </p>
+        <div className={s.finding}>
+          <div>
+            <p>{t('hero.weakest')}</p>
+            <strong>{quiz(`questions.${weakest}.cat`)}</strong>
+            <q>{quiz(`questions.${weakest}.options.${exampleAnswers[weakest]}`)}</q>
+          </div>
+          <div>
+            <p>{t('hero.tip')}</p>
+            <span>{t('hero.advice')}</span>
+            <a href="#franchise-manual">
+              {t('hero.seeManual')} <ArrowDown size={15} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
+
+function ManualExample() {
+  const t = useTranslations('franchiseSaas.manual');
+  const book = useTranslations('franchise.franchbook');
+  const section = FRANCHBOOK_OUTLINE.findIndex((item) => item.key === 'quality_control') + 1;
+  return (
+    <article className={s.sheet} data-testid="franchise-manual">
+      <header>
+        <BookOpen size={20} aria-hidden="true" />
+        {t('example')}
+        <span>
+          {section} / {FRANCHBOOK_OUTLINE.length}
+        </span>
+      </header>
+      <h3>{book('sections.quality_control')}</h3>
+      <dl>
+        {(['purpose', 'procedure', 'controls', 'template'] as const).map((key) => (
+          <div key={key}>
+            <dt>{book(`result.${key}`)}</dt>
+            <dd>{t(key)}</dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+  );
+}
 
 export default function FranchiseSaasLanding({
   locale,
@@ -55,308 +126,130 @@ export default function FranchiseSaasLanding({
   demoHref: string;
 }) {
   const t = useTranslations('franchiseSaas');
-  const [active, setActive] = useState(0);
   const lang = normalizeLocale(locale);
   const href = (path: string) => withLocale(lang, path);
-  const workflow = workflows[active];
-  const ActiveIcon = workflow.icon;
-
+  const startHref = href('/franchise/hazirliq-testi?start=1');
   return (
     <div className={s.page}>
       <section className={s.hero} aria-labelledby="franchise-title">
         <div className={s.wrap}>
           <nav className={s.localNav} aria-label={t('eyebrow')}>
             <Link href={href('/')}>
-              <ArrowRight size={14} style={{ transform: 'rotate(180deg)' }} aria-hidden="true" />
+              <ArrowLeft size={15} aria-hidden="true" />
               {t('nav.home')}
             </Link>
-            <span>
-              <Layers3 size={17} aria-hidden="true" />
-              {t('eyebrow')}
-            </span>
             <a href="#franchise-tools">
               {t('nav.tools')}
-              <ArrowDown size={13} aria-hidden="true" />
+              <ArrowDown size={15} aria-hidden="true" />
             </a>
           </nav>
           <div className={s.heroGrid}>
-            <div className={s.heroCopy}>
-              <p className={s.kicker}>
-                <span />
-                {t('hero.kicker')}
-              </p>
+            <div className={s.copy}>
               <h1 id="franchise-title">
                 {t('hero.title')} <span>{t('hero.accent')}</span>
               </h1>
-              <p className={s.lead}>{t('hero.description')}</p>
+              <p>{t('hero.description', { count: QUESTION_COUNT })}</p>
               <div className={s.actions}>
-                <Link className={s.primary} href={href('/franchise/hazirliq-testi')}>
+                <Link className={s.primary} href={startHref} data-testid="franchise-start">
                   {t('hero.primary')}
-                  <ArrowUpRight size={18} aria-hidden="true" />
+                  <ArrowRight size={19} aria-hidden="true" />
                 </Link>
-                <ContactAction className={s.secondary} href={contactHref}>
+                <ContactAction href={contactHref} className={s.secondary}>
                   {t('hero.secondary')}
-                  <ArrowRight size={18} aria-hidden="true" />
+                  <ArrowUpRight size={17} aria-hidden="true" />
                 </ContactAction>
               </div>
-              <p className={s.heroNote}>
-                <ShieldCheck size={16} aria-hidden="true" />
-                {t('hero.note')}
-              </p>
             </div>
-            <div className={s.productFrame}>
-              <div className={s.productTop}>
-                <span className={s.productMark}>
-                  DK
-                  <span />
-                </span>
-                <span>{t('preview.label')}</span>
-                <span className={s.windowDots} aria-hidden="true">
-                  •••
-                </span>
-              </div>
-              <div className={s.productBody}>
-                <div className={s.productHeading}>
-                  <span className={s.kicker}>{t('preview.status')}</span>
-                  <Workflow size={22} aria-hidden="true" />
-                </div>
-                <h2>{t('preview.title')}</h2>
-                <ol className={s.workflowList}>
-                  {[0, 1, 2].map((i) => (
-                    <li key={i}>
-                      <span className={s.stepNumber}>{String(i + 1).padStart(2, '0')}</span>
-                      <div>
-                        <strong>{t(`preview.steps.${i}`)}</strong>
-                        <p>{t(`preview.outputs.${i}`)}</p>
-                      </div>
-                      <CheckCheck size={17} aria-hidden="true" />
-                    </li>
-                  ))}
-                </ol>
-                <div className={s.productFoot}>
-                  <Sparkles size={17} aria-hidden="true" />
-                  <span>{t('preview.footer')}</span>
-                </div>
-              </div>
-              <div className={s.floatingNote}>
-                <span>
-                  <Check size={15} aria-hidden="true" />
-                </span>
-                {t('preview.floating')}
-              </div>
-            </div>
-          </div>
-          <div className={s.heroRail}>
-            {[0, 1, 2].map((i) => (
-              <span key={i}>
-                <Check size={15} aria-hidden="true" />
-                {t(`hero.proofs.${i}`)}
-              </span>
-            ))}
+            <ReadinessExample />
           </div>
         </div>
       </section>
-
-      <section className={`${s.wrap} ${s.section}`} aria-labelledby="franchise-paths-title">
-        <div className={s.sectionHead}>
-          <p className={s.kicker}>{t('intro.eyebrow')}</p>
-          <h2 id="franchise-paths-title">{t('intro.title')}</h2>
-          <p>{t('intro.description')}</p>
-        </div>
-        <div className={s.paths}>
-          {[
-            { key: 'grow', icon: Store, url: '/franchise/hazirliq-testi' },
-            { key: 'buy', icon: Radar, url: '/franchise/radar' },
-            { key: 'operate', icon: Layers3, url: '/toolkit' },
-          ].map((path, i) => {
-            const Icon = path.icon;
-            return (
-              <Link className={s.path} href={href(path.url)} key={path.key}>
-                <div className={s.pathTop}>
-                  <Icon size={24} aria-hidden="true" />
-                  <span>0{i + 1}</span>
-                </div>
-                <p className={s.pathLabel}>{t(`paths.${path.key}.label`)}</p>
-                <h3>{t(`paths.${path.key}.title`)}</h3>
-                <p>{t(`paths.${path.key}.description`)}</p>
-                <span className={s.pathCta}>
-                  {t(`paths.${path.key}.cta`)}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      <section
-        className={s.modulesSection}
-        id="franchise-tools"
-        aria-labelledby="franchise-modules-title"
-      >
-        <div className={`${s.wrap} ${s.modulesLayout}`}>
-          <div className={s.moduleIntro}>
-            <p className={s.kicker}>{t('modules.eyebrow')}</p>
-            <h2 id="franchise-modules-title">{t('modules.title')}</h2>
-            <p>{t('modules.description')}</p>
-            <ContactAction className={s.inlineLink} href={contactHref}>
-              {t('hero.secondary')}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </ContactAction>
-            <div className={s.moduleMotif} aria-hidden="true">
-              <Layers3 size={46} />
-              <span />
-              <Workflow size={46} />
-            </div>
-          </div>
-          <div className={s.moduleGrid}>
-            {modules.map((module) => {
-              const Icon = module.icon;
-              return (
-                <article className={s.moduleCard} key={module.key}>
-                  <div className={s.moduleCardHead}>
-                    <Icon size={26} aria-hidden="true" />
-                    <span>{t(`modules.items.${module.key}.access`)}</span>
-                  </div>
-                  <h3>{t(`modules.items.${module.key}.title`)}</h3>
-                  <p>{t(`modules.items.${module.key}.description`)}</p>
-                  <ul>
-                    {[1, 2].map((i) => (
-                      <li key={i}>
-                        <Check size={16} aria-hidden="true" />
-                        {t(`modules.items.${module.key}.point${i}`)}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className={s.moduleOutput}>{t(`modules.items.${module.key}.output`)}</p>
-                  <Link className={s.inlineLink} href={href(module.href)}>
-                    {t('modules.open')}
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className={`${s.wrap} ${s.operations}`} aria-labelledby="franchise-operations-title">
-        <div>
-          <p className={s.kicker}>{t('operations.eyebrow')}</p>
-          <h2 id="franchise-operations-title">{t('operations.title')}</h2>
-          <p className={s.operationsDescription}>{t('operations.description')}</p>
-          <ContactAction className={s.primary} href={demoHref}>
-            {t('operations.demo')}
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </ContactAction>
-          <p className={s.operationsNote}>{t('operations.note')}</p>
-        </div>
-        <div className={s.operationsLinks}>
-          {[
-            { key: 'foodCost', url: '/toolkit/food-cost', icon: PieChart },
-            { key: 'pnl', url: '/toolkit/pnl', icon: Layers3 },
-            { key: 'staff', url: '/toolkit/personel-planlayici', icon: Store },
-            { key: 'kazan', url: '/kazan-ai', icon: Sparkles },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link key={item.key} href={href(item.url)}>
-                <Icon size={21} aria-hidden="true" />
-                <span>{t(`operations.${item.key}`)}</span>
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className={s.aiSection} aria-labelledby="franchise-ai-title">
+      <section className={s.routes} id="franchise-tools" aria-label={t('nav.tools')}>
         <div className={s.wrap}>
-          <div className={s.aiHeader}>
+          <div>
+            <Search size={23} aria-hidden="true" />
             <div>
-              <p className={s.kicker}>
-                <Sparkles size={16} aria-hidden="true" />
-                {t('ai.eyebrow')}
-              </p>
-              <h2 id="franchise-ai-title">{t('ai.title')}</h2>
-            </div>
-            <p>{t('ai.description')}</p>
-          </div>
-          <div className={s.aiWorkbench}>
-            <div className={s.aiTabs} aria-label={t('ai.eyebrow')}>
-              {workflows.map((item, i) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    type="button"
-                    key={item.key}
-                    aria-pressed={active === i}
-                    aria-controls="franchise-workflow-preview"
-                    className={active === i ? s.activeTab : undefined}
-                    onClick={() => setActive(i)}
-                  >
-                    <Icon size={18} aria-hidden="true" />
-                    {t(`ai.items.${item.key}.tab`)}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </button>
-                );
-              })}
-            </div>
-            <div className={s.aiPreview} id="franchise-workflow-preview" aria-live="polite">
-              <div className={s.aiPreviewHead}>
-                <ActiveIcon size={23} aria-hidden="true" />
-                <span>{t(`ai.items.${workflow.key}.tab`)}</span>
-                <small>{t('ai.sampleLabel')}</small>
+              <h2>{t('paths.buy')}</h2>
+              <div className={s.quickLinks}>
+                <Link href={href('/franchise/radar')}>
+                  {t('paths.radar')}
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </Link>
+                <Link href={href('/franchise/alici-cheklisti')}>
+                  {t('paths.checklist', { count: BUYER_QUESTION_COUNT })}
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </Link>
+                <a href="#franchise-economics">
+                  {t('paths.roi')}
+                  <ArrowDown aria-hidden="true" size={15} />
+                </a>
               </div>
-              <div className={s.aiPreviewGrid}>
-                <div>
-                  <p className={s.previewLabel}>{t('ai.inputLabel')}</p>
-                  <p className={s.inputBubble}>{t(`ai.items.${workflow.key}.input`)}</p>
-                  <p className={s.previewLabel}>{t('ai.nextLabel')}</p>
-                  <p className={s.nextAction}>
-                    <ArrowRight size={16} aria-hidden="true" />
-                    {t(`ai.items.${workflow.key}.next`)}
-                  </p>
-                </div>
-                <div className={s.outputPanel}>
-                  <span>
-                    <Sparkles size={17} aria-hidden="true" />
-                    {t('ai.outputLabel')}
-                  </span>
-                  <p>{t(`ai.items.${workflow.key}.output`)}</p>
-                  <Link className={s.primary} href={href(workflow.href)}>
-                    {t('ai.open')}
-                    <ArrowUpRight size={17} aria-hidden="true" />
-                  </Link>
-                </div>
+            </div>
+          </div>
+          <div>
+            <Store size={23} aria-hidden="true" />
+            <div>
+              <h2>{t('paths.operate')}</h2>
+              <div className={s.quickLinks}>
+                <Link href={href('/toolkit/food-cost')}>
+                  {t('paths.cost')}
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </Link>
+                <Link href={href('/toolkit/pnl')}>
+                  {t('paths.pnl')}
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </Link>
+                <Link href={href('/toolkit/personel-planlayici')}>
+                  {t('paths.staff')}
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </Link>
+                <Link href={href('/toolkit')}>
+                  {t('paths.all')}
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      <section className={`${s.wrap} ${s.section}`} aria-labelledby="franchise-process-title">
-        <div className={s.sectionHead}>
-          <p className={s.kicker}>{t('process.eyebrow')}</p>
-          <h2 id="franchise-process-title">{t('process.title')}</h2>
-          <p>{t('process.description')}</p>
+      <FranchiseEconomicsPreview href={href('/franchise/roi-kalkulyatoru')} />
+      <section className={s.manual} aria-labelledby="manual-title" id="franchise-manual">
+        <div className={s.wrap}>
+          <div>
+            <p className={s.kicker}>{t('manual.eyebrow')}</p>
+            <h2 id="manual-title">{t('manual.title')}</h2>
+            <p className={s.body}>{t('manual.body', { count: FRANCHBOOK_OUTLINE.length })}</p>
+            <p className={s.plan}>{t('manual.access')}</p>
+            <Link href={href('/franchise/francbuk-generatoru')} className={s.primary}>
+              {t('manual.action')}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <ManualExample />
         </div>
-        <ol className={s.process}>
-          {[0, 1, 2].map((i) => (
-            <li key={i}>
-              <span>0{i + 1}</span>
-              <h3>{t(`process.steps.${i}.title`)}</h3>
-              <p>{t(`process.steps.${i}.description`)}</p>
-            </li>
-          ))}
-        </ol>
+      </section>
+      <section className={s.support} aria-labelledby="support-title">
+        <div className={s.wrap}>
+          <h2 id="support-title">{t('operations.title')}</h2>
+          <div>
+            <p>{t('operations.chat')}</p>
+            <Link className={s.secondary} href={href('/kazan-ai')}>
+              {t('operations.kazan')}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+          <div>
+            <p>{t('operations.note')}</p>
+            <ContactAction href={demoHref} className={s.secondary}>
+              {t('operations.demo')}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </ContactAction>
+          </div>
+        </div>
       </section>
       {resources}
       <section className={`${s.wrap} ${s.faq}`} aria-labelledby="franchise-faq-title">
-        <div>
-          <p className={s.kicker}>{t('faq.eyebrow')}</p>
-          <h2 id="franchise-faq-title">{t('faq.title')}</h2>
-        </div>
+        <h2 id="franchise-faq-title">{t('faq.title')}</h2>
         <div>
           {[0, 1, 2, 3].map((i) => (
             <details key={i}>
@@ -369,23 +262,13 @@ export default function FranchiseSaasLanding({
           ))}
         </div>
       </section>
-      <section className={s.finalSection}>
-        <div className={`${s.wrap} ${s.finalCta}`}>
-          <div>
-            <p className={s.kicker}>{t('cta.eyebrow')}</p>
-            <h2>{t('cta.title')}</h2>
-            <p>{t('cta.description')}</p>
-          </div>
-          <div className={s.actions}>
-            <Link className={s.primary} href={href('/franchise/hazirliq-testi')}>
-              {t('cta.primary')}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-            <ContactAction className={s.secondary} href={contactHref}>
-              {t('cta.secondary')}
-              <ArrowRight size={18} aria-hidden="true" />
-            </ContactAction>
-          </div>
+      <section className={s.closing}>
+        <div className={s.wrap}>
+          <h2>{t('cta.title', { count: QUESTION_COUNT })}</h2>
+          <Link className={s.primary} href={startHref}>
+            {t('hero.primary')}
+            <ArrowRight size={19} aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </div>

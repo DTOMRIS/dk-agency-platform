@@ -3,6 +3,8 @@
 import { keepDialogFocus } from '@/lib/ui/dialog-focus';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
+import { isListingPhoto } from '@/lib/listings/listing-photos';
+import { canOptimizeImage } from '@/lib/images/optimizedHosts';
 import { Check, Copy, MapPin, Share2, X } from 'lucide-react';
 import LeadForm from '@/components/listings/LeadForm';
 import ListingContactActions from '@/components/listings/ListingContactActions';
@@ -35,6 +37,7 @@ function renderFieldValue(value: string | number | boolean | undefined, yes: str
 
 export default function ListingModal({ listing, onClose, tone = 'panel' }: ListingModalProps) {
   const t = useTranslations('listingsV2.detail');
+  const tm = useTranslations('marketplace');
   const locale = useLocale();
   const modal = useRef<HTMLDialogElement>(null);
   const modalTitleId = useId();
@@ -67,6 +70,8 @@ export default function ListingModal({ listing, onClose, tone = 'panel' }: Listi
 
   if (!listing) return null;
 
+  const photos = listing.images?.filter(isListingPhoto) ?? [];
+  const photo = photos[activeImage] ?? photos[0];
   const shareLink =
     typeof window === 'undefined'
       ? ''
@@ -101,32 +106,39 @@ export default function ListingModal({ listing, onClose, tone = 'panel' }: Listi
 
         <div className="grid gap-6 p-4 pb-44 md:grid-cols-[1.2fr_0.8fr] md:p-8 md:pb-44 lg:pb-8">
           <div className="space-y-5">
-            <div className={ui.frame}>
-              <div className="relative aspect-[16/10]">
-                <Image
-                  src={listing.images[activeImage]?.url ?? listing.images[0]?.url ?? '/images/listings/placeholder-1.svg'}
-                  alt={listing.images[activeImage]?.alt ?? listing.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 66vw"
-                />
+            {photo ? (
+              <div className={ui.frame}>
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src={photo.url}
+                    unoptimized={!canOptimizeImage(photo.url)}
+                    alt={photo.alt || listing.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 66vw"
+                  />
+                </div>
               </div>
-            </div>
+            ) : (
+              <p className="rounded-xl bg-[#F5F1E9] p-4 text-sm font-medium text-slate-700">{tm('noPhoto')}</p>
+            )}
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {listing.images.map((image, index) => (
-                <button
-                  type="button"
-                  key={image.id}
-                  onClick={() => setActiveImage(index)}
-                  className={`relative overflow-hidden rounded-2xl border ${activeImage === index ? ui.thumbActive : ui.thumb}`}
-                >
-                  <div className="relative aspect-[4/3]">
-                    <Image src={image.url} alt={image.alt} fill className="object-cover" sizes="160px" />
-                  </div>
-                </button>
-              ))}
-            </div>
+            {photos.length > 1 && (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {photos.map((image, index) => (
+                  <button
+                    type="button"
+                    key={image.id}
+                    onClick={() => setActiveImage(index)}
+                    className={`relative overflow-hidden rounded-2xl border text-slate-900 ${activeImage === index ? ui.thumbActive : ui.thumb}`}
+                  >
+                    <div className="relative aspect-[4/3]">
+                      <Image src={image.url} unoptimized={!canOptimizeImage(image.url)} alt={image.alt || listing.title} fill className="object-cover" sizes="160px" />
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
 
             <div className={ui.infoCard}>
               <div className="mb-4 flex flex-wrap items-center gap-3">

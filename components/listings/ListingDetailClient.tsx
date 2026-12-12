@@ -11,6 +11,8 @@ import { getFieldsForType } from '@/lib/data/listingFieldConfig';
 import { type MockListing } from '@/lib/data/mockListings';
 import type { Locale } from '@/i18n/config';
 import { AZ_NUMBER_LOCALE } from '@/lib/i18n/format';
+import { canOptimizeImage } from '@/lib/images/optimizedHosts';
+import { isListingPhoto } from '@/lib/listings/listing-photos';
 import home from '@/components/home/v2/homeV2.module.css';
 import { Crumbs } from '@/components/inner/InnerParts';
 import s from '@/components/inner/inner.module.css';
@@ -57,12 +59,15 @@ export function buildWhatsappShareText(listing: MockListing, lead: string, canon
 
 export default function ListingDetailClient({ listing, copy, locale, canonicalUrl }: Props) {
   const tBack = useTranslations('pageBack');
+  const tm = useTranslations('marketplace');
   const contactFormId = `listing-contact-${useId()}`;
   const [activeImage, setActiveImage] = useState(0);
   const [toast, setToast] = useState('');
   const category = getCategoryById(listing.type);
   const typeFields = useMemo(() => getFieldsForType(listing.type), [listing.type]);
 
+  const photos = listing.images?.filter(isListingPhoto) ?? [];
+  const photo = photos[activeImage] ?? photos[0];
   const prefix = locale === 'az' ? '' : `/${locale}`;
   const shareLink = canonicalUrl;
 
@@ -85,32 +90,37 @@ export default function ListingDetailClient({ listing, copy, locale, canonicalUr
         <div className="mt-6 grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:gap-8">
           <div className="min-w-0 space-y-5">
             {/* Hero image */}
-            <div className="overflow-hidden rounded-[22px] border border-[#E4DCCD] bg-white">
-              <div className="relative aspect-[16/10]">
-                <Image
-                  src={listing.images[activeImage]?.url ?? listing.images[0]?.url ?? '/images/listings/placeholder-1.svg'}
-                  alt={listing.images[activeImage]?.alt ?? listing.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 66vw"
-                  priority
-                />
+            {photo ? (
+              <div className="overflow-hidden rounded-[22px] border border-[#E4DCCD] bg-white">
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src={photo.url}
+                    unoptimized={!canOptimizeImage(photo.url)}
+                    alt={photo.alt || listing.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 66vw"
+                    priority
+                  />
+                </div>
               </div>
-            </div>
+            ) : (
+              <p className="rounded-xl bg-[#F5F1E9] p-4 text-sm font-medium text-slate-700">{tm('noPhoto')}</p>
+            )}
 
             {/* Thumbnail strip */}
-            {listing.images.length > 1 && (
+            {photos.length > 1 && (
               <div className="grid grid-cols-4 gap-3">
-                {listing.images.map((image, index) => (
+                {photos.map((image, index) => (
                   <button
                     type="button"
                     key={image.id}
                     onClick={() => setActiveImage(index)}
-                    aria-pressed={activeImage === index}
-                    className={`relative overflow-hidden rounded-2xl border bg-white ${activeImage === index ? 'border-[#0F172A] ring-2 ring-[#F4B8C3]' : 'border-[#E4DCCD]'}`}
+                    aria-pressed={photo === image}
+                    className={`relative overflow-hidden rounded-2xl border bg-white text-slate-900 ${photo === image ? 'border-[#0F172A] ring-2 ring-[#F4B8C3]' : 'border-[#E4DCCD]'}`}
                   >
                     <div className="relative aspect-[4/3]">
-                      <Image src={image.url} alt={image.alt} fill className="object-cover" sizes="160px" />
+                      <Image src={image.url} unoptimized={!canOptimizeImage(image.url)} alt={image.alt || listing.title} fill className="object-cover" sizes="160px" />
                     </div>
                   </button>
                 ))}
