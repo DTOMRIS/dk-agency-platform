@@ -44,11 +44,11 @@ test('the financial example really calculates, resets and supports keyboard', as
   const royalty = page.getByTestId('franchise-royalty');
   await expect(page.getByTestId('franchise-profit')).toHaveText('31.200 ₼');
   await expect(page.getByTestId('franchise-payback')).toContainText('69');
+  await expect(royalty).toBeEnabled();
   await royalty.focus();
-  await expect(async () => {
-    await page.keyboard.press('ArrowRight');
-    await expect(royalty).toHaveValue('6');
-  }).toPass();
+  await expect(royalty).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(royalty).toHaveValue('6');
   await expect(page.getByTestId('franchise-profit')).toHaveText('28.800 ₼');
   await royalty.fill('18');
   await expect(page.getByTestId('franchise-profit')).toHaveText('0 ₼');

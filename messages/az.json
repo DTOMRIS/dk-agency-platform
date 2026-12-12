@@ -8,15 +8,12 @@
     "contactMessage": "Salam, françayz modelim və DK alətləri barədə məsləhətləşmək istəyirəm.",
     "hero": {
       "secondary": "Ekspertlə danışım",
-      "title": "Restoranınız françayz verməyə",
-      "accent": "hazırdırmı?",
-      "description": "{count} suala cavab verin. Növbəti filialı açmazdan əvvəl hansı sahəni gücləndirməli olduğunuzu görün.",
-      "primary": "Pulsuz testə başla",
-      "illustration": "Mətbəxdə usta yeni aşpaza tərəvəzlərin necə doğrandığını göstərir.",
+      "title": "Restorandan françayz şəbəkəsinə.",
+      "description": "Brendinizin hazırlığını {count} sualla yoxlayın, yeni filialın mənfəətini hesablayın və iş qaydalarını yazın.",
+      "primary": "Pulsuz yoxla",
+      "illustration": "Restoran sahibi açıq mətbəxdə xidmətə nəzarət edir. Təmsili vizual.",
       "weakest": "Testdə ən zəif sahə",
-      "tip": "DK tövsiyəsi",
-      "advice": "Bir yeməyin reseptini yazın. Yeni aşpaz bu reseptlə eyni porsiyanı hazırlaya bilirmi?",
-      "seeManual": "Təlimat nümunəsinə bax"
+      "caption": "Təmsili vizual"
     },
     "operations": {
       "kazan": "KAZAN YZ ilə məsləhətləş",
@@ -27,7 +24,7 @@
       "note": "Filialda gündəlik nəzarətin necə qurulacağını OCAQ demosunda müzakirə edin."
     },
     "faq": {
-      "title": "Əsas suallara aydın cavablar.",
+      "title": "Tez-tez verilən suallar",
       "items": {
         "0": {
           "question": "Bu, françayz satışı və ya gəlir zəmanətidir?",
@@ -50,37 +47,95 @@
     "sample": "Nümunə məlumat — yalnız təsvir üçün.",
     "paths": {
       "buy": "Françayz almaq istəyirəm",
-      "radar": "Brendləri araşdır",
+      "radar": "Brendlər",
       "checklist": "{count} sahəni yoxla",
-      "roi": "Geriödəməni hesabla",
+      "roi": "Geriödəmə",
       "operate": "Restoran idarə edirəm",
       "cost": "Maya dəyəri",
       "pnl": "Mənfəət və zərər",
       "staff": "İşçi planı",
-      "all": "Bütün alətlər"
+      "all": "Bütün alətlər",
+      "grow": "Brendimi böyüdürəm",
+      "test": "Hazırlıq testi · {count} sual"
     },
     "finance": {
-      "eyebrow": "Bir filialın hesabı",
-      "title": "Royalti mənfəəti necə dəyişir?",
+      "title": "Bir filialın hesabı",
       "description": "Royalti dövriyyədən brendə ödənilən paydır. Faizi dəyişin, illik mənfəətə və investisiyanın geriödəmə müddətinə təsirini görün.",
-      "open": "Tam hesablamaya keç",
+      "open": "Kalkulyatoru aç",
       "reset": "Nümunəni bərpa et",
-      "months": "{count} ay"
+      "months": "{count} ay",
+      "payback": "Geriödəmə",
+      "assumptions": "Fərziyyələr"
     },
     "manual": {
       "eyebrow": "Françbuk",
-      "title": "Hər filialda eyni porsiyanı necə verək?",
-      "body": "Resepti, iş qaydalarını və komandanın vəzifələrini daxil edin. Süni intellekt bu məlumatlardan {count} bölməli françbuk layihəsi hazırlayır. Tətbiqdən əvvəl mətni komandanız və hüquqşünasınızla yoxlayın.",
+      "title": "Hər filialda eyni xidmət standartı.",
       "access": "Usta planı tələb olunur",
       "action": "Françbuk alətini aç",
       "example": "Françbuk nümunəsi",
-      "purpose": "Hər növbədə salatın porsiyası reseptə uyğun olsun.",
-      "procedure": "Boş qabı tərəziyə qoyun, tərəzini sıfırlayın və salatı reseptdəki çəkiyə qədər əlavə edin.",
-      "controls": "Növbə rəhbəri ilk porsiyanı resept kartı ilə tutuşdurur.",
-      "template": "Tarix · Növbə · Faktiki çəki · Məsul şəxs"
+      "quality_control": {
+        "purpose": "Hər növbədə salatın porsiyası reseptə uyğun olsun.",
+        "procedure": "Boş qabı tərəziyə qoyun, tərəzini sıfırlayın və salatı reseptdəki çəkiyə qədər əlavə edin.",
+        "controls": "Növbə rəhbəri ilk porsiyanı resept kartı ilə tutuşdurur.",
+        "template": "Tarix · Növbə · Faktiki çəki · Məsul şəxs"
+      },
+      "education_training": {
+        "purpose": "Yeni aşpaz salatı reseptə uyğun hazırlaya bilsin.",
+        "procedure": "Aşpaza resept kartını göstərin. Növbəti porsiyanı onun hazırlamasını istəyin.",
+        "controls": "Növbə rəhbəri çəkini və təqdimatı nümunə ilə tutuşdurur.",
+        "template": "Tarix · Əməkdaş · Tapşırıq · Rəy"
+      },
+      "opening": {
+        "purpose": "İlk qonaq gələnə qədər komanda xidmətə hazır olsun.",
+        "procedure": "Növbə rəhbəri masaları, menyunu və sifariş qəbulunu komanda ilə yoxlayır.",
+        "controls": "Sınaq sifarişini mətbəxə ötürün və düzgün çatdığını yoxlayın.",
+        "template": "Tarix · Tapşırıq · Məsul şəxs · Qeyd"
+      },
+      "benefits": {
+        "0": "Reseptləri, komandanın vəzifələrini və açılış qaydalarını daxil edin.",
+        "1": "Süni intellekt bu məlumatlardan {count} bölməli Françbuk layihəsi hazırlayır.",
+        "2": "Mətni redaktə edib yükləyin. Tətbiqdən əvvəl komandanız və hüquqşünasınızla yoxlayın."
+      }
     },
     "cta": {
       "title": "Restoranınızı {count} sualla qiymətləndirin."
+    },
+    "assessment": {
+      "audience": "Nümunə hesabatı seçin",
+      "owner": {
+        "label": "Brend sahibi",
+        "title": "Yeni filialdan əvvəl nəyə diqqət etməli?",
+        "result": "{count} suallıq hazırlıq testi",
+        "action": "Pulsuz testə başla",
+        "benefits": {
+          "0": "Brendinizi, maliyyə imkanlarınızı və komandanızı {count} sualla qiymətləndirin.",
+          "1": "Hesabatda ən zəif sahəni və ona verdiyiniz cavabı görün.",
+          "2": "İş qaydaları yazılmayıbsa, bir reseptdən başlayın. Yeni aşpaz onu eyni qaydada hazırlaya bilirmi?"
+        }
+      },
+      "buyer": {
+        "label": "Françayz alıcısı",
+        "title": "Təklifin şərtlərini müqayisə edin.",
+        "result": "{count} sahə üzrə yoxlama",
+        "action": "Yoxlama siyahısını aç",
+        "benefits": {
+          "0": "İnvestisiyadan təlimə qədər {count} sahəni yoxlayın.",
+          "1": "Verdiyiniz cavablara görə hansı mövzuda əlavə məlumat lazım olduğunu görün.",
+          "2": "Təlimin müddətini və sonrakı dəstəyi brend sahibindən yazılı istəyin."
+        }
+      }
+    },
+    "food": {
+      "label": "Maya dəyəri",
+      "title": "Hər porsiyanın xərcini bilin.",
+      "action": "Maya dəyərini hesabla",
+      "lower": "Qiyməti azalt",
+      "raise": "Qiyməti artır",
+      "benefits": {
+        "0": "Ərzağın alış qiymətini və reseptdəki miqdarını daxil edin.",
+        "1": "Təmizləmə itkisini nəzərə alaraq bir porsiyanın xərcini hesablayın.",
+        "2": "Menyu qiymətini dəyişin və ərzaq xərcinin satış qiymətindəki payını görün."
+      }
     }
   },
   "devirWizard": {

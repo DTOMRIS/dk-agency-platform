@@ -4,7 +4,8 @@
  * Exits 0 on success, 1 on failure.
  */
 
-import { usableLineCost } from '../lib/toolkit/food-cost';
+import { FOOD_COST_EXAMPLE, usableLineCost } from '../lib/toolkit/food-cost';
+import { rescaleToPercent } from '../lib/data/franchiseReadiness';
 import { classifyMenu, menuThresholds } from '../lib/toolkit/menu-matrix';
 
 let failures = 0;
@@ -24,6 +25,16 @@ eq(r2(usableLineCost({ quantity: 0.25, trimLoss: 0, pricePerUnit: 9.5 })), 2.38,
 eq(usableLineCost({ quantity: 1, trimLoss: 100, pricePerUnit: 10 }), null, 'trim 100% invalid');
 eq(usableLineCost({ quantity: 1, trimLoss: 150, pricePerUnit: 10 }), null, 'trim >100% invalid');
 eq(usableLineCost({ quantity: 1, trimLoss: -5, pricePerUnit: 10 }), null, 'trim negative invalid');
+
+// The landing example and actual food-cost tool share one unchanged recipe.
+const exampleCost = FOOD_COST_EXAMPLE.ingredients.reduce((sum, ingredient) => sum + (usableLineCost(ingredient) ?? 0), 0);
+eq(Math.abs(exampleCost - 3.535) < 1e-12, true, 'shared example unrounded portion cost');
+eq(FOOD_COST_EXAMPLE.menuPrice, 18, 'shared menu example price');
+eq(r2(exampleCost / FOOD_COST_EXAMPLE.menuPrice * 100), 19.64, 'shared example food cost');
+eq(rescaleToPercent(25, 25, 100), 0, 'readiness minimum is zero display');
+eq(rescaleToPercent(100, 25, 100), 100, 'readiness maximum is full display');
+eq(rescaleToPercent(50, 0, 100), 50, 'buyer scale preserved');
+eq(rescaleToPercent(200, 25, 100), 100, 'display bounded');
 
 // Menu matrix: sales 100/40/30/30 → popularity threshold 0.7 × 50 = 35 → the 40-item is popular
 const items = [
