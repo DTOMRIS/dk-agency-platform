@@ -8,6 +8,7 @@ import RadarChart from './RadarChart';
 import ToolResetControls from '@/components/toolkit/ToolResetControls';
 import { normalizeLocale, withLocale } from '@/i18n/config';
 import { parseQuizProgress } from '@/lib/franchise/quiz-progress';
+import { rescaleToPercent } from '@/lib/data/franchiseReadiness';
 
 /* v2 look (cream / ink / one red accent, rounded-[22px] cards) — shared by the franchise quizzes, the
    Franchbook wizard and the Toolkit hotel / OTA quizzes. Styling only; scoring is untouched. */
@@ -576,12 +577,6 @@ function ScoreQuiz({ config }: { config: ScoreQuizConfig }) {
     </div>
     </>
   );
-}
-
-/** TASK-0538: (x − min) / (max − min) on a 0–100 scale. */
-function rescaleToPercent(value: number, min: number, max: number): number {
-  if (max <= min) return 0;
-  return Math.round(Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100)));
 }
 
 export default function FranchiseQuiz({ config }: { config: QuizConfig }) {

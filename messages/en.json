@@ -8,15 +8,12 @@
     "contactMessage": "Hello, I would like advice on my franchise model and DK tools.",
     "hero": {
       "secondary": "Talk to an expert",
-      "title": "Is your restaurant ready",
-      "accent": "to franchise?",
-      "description": "Answer {count} questions to see what needs work before you open another location.",
-      "primary": "Start the free test",
-      "illustration": "A chef shows a new cook how to slice vegetables.",
+      "title": "From one restaurant to a franchise.",
+      "description": "Check your brand’s readiness in {count} questions, estimate profit at your next location and document how your team works.",
+      "primary": "Start for free",
+      "illustration": "An owner oversees service in an open restaurant kitchen. Illustrative scene.",
       "weakest": "Weakest area in the test",
-      "tip": "DK tip",
-      "advice": "Write down one recipe. Can a new cook follow it and serve the same portion?",
-      "seeManual": "See a sample procedure"
+      "caption": "Illustrative scene"
     },
     "operations": {
       "kazan": "Consult KAZAN AI",
@@ -27,7 +24,7 @@
       "note": "Request an OCAQ demo to discuss daily checks for your location."
     },
     "faq": {
-      "title": "Clear answers to key questions.",
+      "title": "Frequently asked questions",
       "items": {
         "0": {
           "question": "Is this a franchise sale or a return guarantee?",
@@ -52,35 +49,93 @@
       "buy": "I want to buy a franchise",
       "radar": "Explore brands",
       "checklist": "Check {count} areas",
-      "roi": "Estimate payback",
+      "roi": "Payback",
       "operate": "I run a restaurant",
       "cost": "Food cost",
       "pnl": "Profit and loss",
       "staff": "Staffing",
-      "all": "All tools"
+      "all": "All tools",
+      "grow": "I’m growing my brand",
+      "test": "Readiness · {count} questions"
     },
     "finance": {
-      "eyebrow": "One location",
-      "title": "How do royalties affect profit?",
+      "title": "One location’s finances",
       "description": "A royalty is the share of sales paid to the brand. Change the rate to see how it affects annual profit and the time it takes to recover your investment.",
-      "open": "Open full calculator",
+      "open": "Open calculator",
       "reset": "Reset example",
-      "months": "{count, plural, one {# month} other {# months}}"
+      "months": "{count, plural, one {# month} other {# months}}",
+      "payback": "Payback",
+      "assumptions": "Assumptions"
     },
     "manual": {
       "eyebrow": "Franchise manual",
-      "title": "How do you serve the same portion at every location?",
-      "body": "Enter your recipes, procedures and team responsibilities. AI uses them to draft a {count}-section manual. Review it with your team and legal adviser before putting it into practice.",
+      "title": "The same service at every location.",
       "access": "Requires the Usta plan",
       "action": "Open the manual builder",
       "example": "Sample manual",
-      "purpose": "Keep salad portions consistent across shifts.",
-      "procedure": "Place the empty bowl on the scale, zero it and add salad to the weight on the recipe card.",
-      "controls": "The shift lead checks the first portion against the recipe card.",
-      "template": "Date · Shift · Actual weight · Checked by"
+      "quality_control": {
+        "purpose": "Keep salad portions consistent across shifts.",
+        "procedure": "Place the empty bowl on the scale, zero it and add salad to the weight on the recipe card.",
+        "controls": "The shift lead checks the first portion against the recipe card.",
+        "template": "Date · Shift · Actual weight · Checked by"
+      },
+      "education_training": {
+        "purpose": "A new cook can prepare the salad to the agreed recipe.",
+        "procedure": "Demonstrate the recipe card and ask the cook to prepare the next portion.",
+        "controls": "The shift lead compares the weight and presentation with the sample.",
+        "template": "Date · Team member · Task · Feedback"
+      },
+      "opening": {
+        "purpose": "Get the team ready for service before the first guest arrives.",
+        "procedure": "Review table setup, menu availability and order taking with the team.",
+        "controls": "Send a test order and confirm it reaches the kitchen correctly.",
+        "template": "Date · Task · Assigned to · Notes"
+      },
+      "benefits": {
+        "0": "Describe your recipes, team responsibilities and opening procedures.",
+        "1": "AI uses your inputs to draft a {count}-section franchise manual.",
+        "2": "Edit and download the draft. Review it with your team and legal adviser before use."
+      }
     },
     "cta": {
       "title": "Assess your restaurant in {count} questions."
+    },
+    "assessment": {
+      "audience": "Choose a sample report",
+      "owner": {
+        "label": "Brand owner",
+        "title": "Know what needs work before you expand.",
+        "result": "{count}-question readiness check",
+        "action": "Start the free assessment",
+        "benefits": {
+          "0": "Answer {count} questions about your brand, finances and team.",
+          "1": "See which area scored lowest and the answer behind it.",
+          "2": "If procedures are missing, write down a recipe. Can a new cook reproduce the dish?"
+        }
+      },
+      "buyer": {
+        "label": "Franchise buyer",
+        "title": "Compare the terms of a franchise offer.",
+        "result": "{count}-area buyer checklist",
+        "action": "Open the buyer checklist",
+        "benefits": {
+          "0": "Check {count} areas, from investment to training.",
+          "1": "Identify the questions you still need to ask based on your answers.",
+          "2": "Ask the brand for the training schedule and ongoing support terms in writing."
+        }
+      }
+    },
+    "food": {
+      "label": "Food cost",
+      "title": "See what each portion costs.",
+      "action": "Calculate food cost",
+      "lower": "Decrease price",
+      "raise": "Increase price",
+      "benefits": {
+        "0": "Enter ingredient prices and recipe quantities.",
+        "1": "Account for trimming losses when working out the cost per portion.",
+        "2": "Change the menu price to see how much of each sale goes to ingredients."
+      }
     }
   },
   "devirWizard": {

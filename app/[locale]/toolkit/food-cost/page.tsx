@@ -18,7 +18,7 @@ import {
   FOOD_COST_DEFAULT_TARGET_PCT,
   FOOD_COST_SECTOR_BANDS,
 } from '@/lib/toolkit/benchmarks';
-import { usableLineCost } from '@/lib/toolkit/food-cost';
+import { FOOD_COST_EXAMPLE, usableLineCost } from '@/lib/toolkit/food-cost';
 
 const UNITS = ['kq', 'qr', 'litr', 'ml', 'ədəd'];
 /** TASK-0518: stored unit values stay stable (az codes); only the label is translated (`toolkit.foodCost.units.*`). */
@@ -53,7 +53,7 @@ interface Ingredient { id: string; name: string; quantity: number; unit: string;
 interface FoodCostState { ingredients: Ingredient[]; menuPrice: number; portions: number; targetFoodCost: number; }
 
 /** Example recipe (nümunə): 250 g chicken fillet, 30 ml olive oil, 150 g basmati rice, sold at 18 ₼. */
-const EXAMPLE_PRICE = 18;
+const EXAMPLE_PRICE: number = FOOD_COST_EXAMPLE.menuPrice;
 
 export default function FoodCostCalculator() {
   const t = useTranslations('toolkit.foodCost');
@@ -62,9 +62,9 @@ export default function FoodCostCalculator() {
   const tt = useTranslations('innerV2.toolkit.tools');
   const unitLabel = (u: string) => (UNIT_LABEL_KEY[u] ? t(`units.${UNIT_LABEL_KEY[u]}`) : u);
   const exampleIngredients = (): Ingredient[] => [
-    { id: '1', name: t('defaultIng1Name'), quantity: 0.25, unit: 'kq', pricePerUnit: 9.5, trimLoss: 5 },
-    { id: '2', name: t('defaultIng2Name'), quantity: 0.03, unit: 'litr', pricePerUnit: 12, trimLoss: 0 },
-    { id: '3', name: t('defaultIng3Name'), quantity: 0.15, unit: 'kq', pricePerUnit: 4.5, trimLoss: 0 },
+    { id: '1', name: t('defaultIng1Name'), ...FOOD_COST_EXAMPLE.ingredients[0] },
+    { id: '2', name: t('defaultIng2Name'), ...FOOD_COST_EXAMPLE.ingredients[1] },
+    { id: '3', name: t('defaultIng3Name'), ...FOOD_COST_EXAMPLE.ingredients[2] },
   ];
   const [ingredients, setIngredients] = useState<Ingredient[]>(exampleIngredients);
   const [menuPrice, setMenuPrice] = useState(EXAMPLE_PRICE);

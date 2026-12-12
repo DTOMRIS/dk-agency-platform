@@ -1,3 +1,10 @@
+## 2026-12-12 — TASK-0585: Franchise Studio
+
+- Rebuilt franchise landing around representative restaurant photography and a working royalty/profit panel with a computed chart.
+- Added alternating layered assessment, Françbuk and food-cost product chapters, native controls and reduced-motion-aware entrances; preserved real news/books and existing consultation flows.
+- Shared canonical food-cost example and readiness scaling without changing business formulas. Four locales; no protected files, new APIs, dependencies or production data changes.
+- Verification and generated-image provenance: docs/tasks/TASK-0585.md and docs/reports/2026-12-12-franchise-studio-design.md.
+
 # Changelog - DK Agency Platform
 
 ## [Unreleased]

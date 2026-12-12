@@ -23,3 +23,9 @@ export function getWeakestIndex(scores: number[]): number {
   scores.forEach((v, i) => { if (v < minVal) { minVal = v; minIdx = i; } });
   return minIdx;
 }
+
+/** Shared display normalization for readiness and buyer examples/results. */
+export function rescaleToPercent(value: number, min: number, max: number): number {
+  if (max <= min) return 0;
+  return Math.round(Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100)));
+}

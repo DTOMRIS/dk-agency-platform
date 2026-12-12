@@ -8,15 +8,12 @@
     "contactMessage": "Merhaba, franchise modelim ve DK araçları hakkında görüşmek istiyorum.",
     "hero": {
       "secondary": "Uzmanla görüş",
-      "title": "Restoranınız franchise vermeye",
-      "accent": "hazır mı?",
-      "description": "{count} soruyu yanıtlayın. Yeni şubenizi açmadan önce hangi alanı güçlendirmeniz gerektiğini görün.",
-      "primary": "Ücretsiz teste başla",
-      "illustration": "Mutfakta usta, yeni aşçıya sebzeleri nasıl doğrayacağını gösteriyor.",
+      "title": "Restorandan franchise ağına.",
+      "description": "Markanızın hazırlığını {count} soruda ölçün, yeni şubenin kârını hesaplayın ve çalışma kurallarınızı yazın.",
+      "primary": "Ücretsiz başla",
+      "illustration": "Açık mutfaklı bir restoranda işletme sahibi servisi izliyor. Temsili görsel.",
       "weakest": "Testte en zayıf alan",
-      "tip": "DK önerisi",
-      "advice": "Bir yemeğin tarifini yazın. Yeni aşçı bu tarifle aynı porsiyonu hazırlayabiliyor mu?",
-      "seeManual": "Örnek talimatı incele"
+      "caption": "Temsili görsel"
     },
     "operations": {
       "kazan": "KAZAN YZ ile görüş",
@@ -27,7 +24,7 @@
       "note": "Şubenizde günlük kontrolün nasıl kurulacağını OCAQ demosunda görüşün."
     },
     "faq": {
-      "title": "Temel sorulara açık yanıtlar.",
+      "title": "Sık sorulan sorular",
       "items": {
         "0": {
           "question": "Bu, franchise satışı veya gelir garantisi mi?",
@@ -50,37 +47,95 @@
     "sample": "Örnek veriler yalnızca gösterim amaçlıdır.",
     "paths": {
       "buy": "Franchise almak istiyorum",
-      "radar": "Markaları araştır",
+      "radar": "Markalar",
       "checklist": "{count} alanı kontrol et",
-      "roi": "Geri ödemeyi hesapla",
+      "roi": "Geri ödeme",
       "operate": "Restoran işletiyorum",
       "cost": "Ürün maliyeti",
       "pnl": "Kâr ve zarar",
       "staff": "Ekip planı",
-      "all": "Tüm araçlar"
+      "all": "Tüm araçlar",
+      "grow": "Markamı büyütüyorum",
+      "test": "Hazırlık testi · {count} soru"
     },
     "finance": {
-      "eyebrow": "Tek şubenin hesabı",
-      "title": "Royalti kârı nasıl etkiler?",
+      "title": "Tek şubenin hesabı",
       "description": "Royalti, cirodan markaya ödenen paydır. Oranı değiştirerek yıllık kârın ve yatırımın geri dönüş süresinin nasıl değiştiğini görün.",
-      "open": "Ayrıntılı hesaplamaya geç",
+      "open": "Hesaplayıcıyı aç",
       "reset": "Örneğe dön",
-      "months": "{count} ay"
+      "months": "{count} ay",
+      "payback": "Geri ödeme",
+      "assumptions": "Varsayımlar"
     },
     "manual": {
       "eyebrow": "Franchise el kitabı",
-      "title": "Her şubede aynı porsiyonu nasıl sunarız?",
-      "body": "Tarifleri, çalışma kurallarını ve ekip görevlerini girin. Yapay zekâ bu bilgilerden {count} bölümlük bir el kitabı taslağı oluşturur. Uygulamadan önce metni ekibiniz ve hukukçunuzla inceleyin.",
+      "title": "Her şubede aynı hizmet standardı.",
       "access": "Usta planı gerekir",
       "action": "El kitabı aracını aç",
       "example": "Örnek el kitabı",
-      "purpose": "Her vardiyada salata porsiyonunu tarife uygun tutmak.",
-      "procedure": "Boş tabağı tartıya koyun, darasını alın ve salatayı tarifteki ağırlığa ulaşana kadar ekleyin.",
-      "controls": "Vardiya sorumlusu ilk porsiyonu reçete kartıyla karşılaştırır.",
-      "template": "Tarih · Vardiya · Ölçülen ağırlık · Sorumlu"
+      "quality_control": {
+        "purpose": "Her vardiyada salata porsiyonunu tarife uygun tutmak.",
+        "procedure": "Boş tabağı tartıya koyun, darasını alın ve salatayı tarifteki ağırlığa ulaşana kadar ekleyin.",
+        "controls": "Vardiya sorumlusu ilk porsiyonu reçete kartıyla karşılaştırır.",
+        "template": "Tarih · Vardiya · Ölçülen ağırlık · Sorumlu"
+      },
+      "education_training": {
+        "purpose": "Yeni aşçı salatayı reçeteye uygun hazırlayabilsin.",
+        "procedure": "Reçete kartını gösterin. Bir sonraki porsiyonu aşçının hazırlamasını isteyin.",
+        "controls": "Vardiya sorumlusu ağırlığı ve sunumu örnekle karşılaştırır.",
+        "template": "Tarih · Çalışan · Görev · Geri bildirim"
+      },
+      "opening": {
+        "purpose": "İlk misafir gelmeden ekip servise hazır olsun.",
+        "procedure": "Masa düzenini, menüdeki ürünleri ve sipariş alımını ekiple kontrol edin.",
+        "controls": "Deneme siparişinin mutfağa doğru ulaştığını kontrol edin.",
+        "template": "Tarih · Görev · Sorumlu · Not"
+      },
+      "benefits": {
+        "0": "Tariflerinizi, ekibin görevlerini ve açılış kurallarını girin.",
+        "1": "Yapay zekâ bu bilgilerle {count} bölümlük bir el kitabı taslağı oluşturur.",
+        "2": "Taslağı düzenleyip indirin. Kullanmadan önce ekibiniz ve hukukçunuzla inceleyin."
+      }
     },
     "cta": {
       "title": "Restoranınızı {count} soruda değerlendirin."
+    },
+    "assessment": {
+      "audience": "Örnek raporu seçin",
+      "owner": {
+        "label": "Marka sahibi",
+        "title": "Yeni şubeden önce eksikleri görün.",
+        "result": "{count} soruluk hazırlık testi",
+        "action": "Ücretsiz teste başla",
+        "benefits": {
+          "0": "Markanızı, finansmanınızı ve ekibinizi {count} soruda değerlendirin.",
+          "1": "En düşük puanı alan konuyu ve verdiğiniz yanıtı raporda görün.",
+          "2": "İşleyiş henüz yazılı değilse bir tarifle başlayın. Yeni bir aşçı aynı yemeği hazırlayabiliyor mu?"
+        }
+      },
+      "buyer": {
+        "label": "Franchise alıcısı",
+        "title": "Teklifin koşullarını karşılaştırın.",
+        "result": "{count} alanlık kontrol listesi",
+        "action": "Kontrol listesini aç",
+        "benefits": {
+          "0": "Yatırımdan eğitime kadar {count} alanı kontrol edin.",
+          "1": "Yanıtlarınıza göre hangi konuda ek bilgi gerektiğini görün.",
+          "2": "Eğitim süresini ve devam eden desteğin kapsamını markadan yazılı isteyin."
+        }
+      }
+    },
+    "food": {
+      "label": "Ürün maliyeti",
+      "title": "Her porsiyonun maliyetini bilin.",
+      "action": "Porsiyon maliyetini hesapla",
+      "lower": "Fiyatı düşür",
+      "raise": "Fiyatı artır",
+      "benefits": {
+        "0": "Malzemelerin alış fiyatını ve tarifteki miktarları girin.",
+        "1": "Ayıklama firesini hesaba katarak porsiyon maliyetini bulun.",
+        "2": "Menü fiyatını değiştirip malzemelerin satış fiyatındaki payını görün."
+      }
     }
   },
   "devirWizard": {
