@@ -27,5 +27,5 @@ test('franchise hub links to approved topic news and the relevant book', async (
   const news = page.getByTestId('franchise-latest-news');
   await expect(news).toBeVisible();
   await expect(news.getByRole('link', { name: /Bütün françayz xəbərləri/ })).toHaveAttribute('href', '/haberler?topic=franchise');
-  await expect(page.getByTestId('books-promo')).toHaveAttribute('href', /oz-kafeni-ve-restoranini-ac/);
+  await expect(page.getByTestId('books-promo')).toHaveAttribute('href', /markani-coxalt/);
 });

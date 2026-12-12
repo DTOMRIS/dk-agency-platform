@@ -1,4 +1,28 @@
 {
+  "toolkitStudio": {
+    "title": "Restoran hesaplama araçları.",
+    "description": "Porsiyon maliyetini, siparişten kalan tutarı ve aylık kârınızı hesaplayın.",
+    "sample": "Örnek tarif",
+    "dish": "Tavuklu pilav",
+    "menuPrice": "Menü fiyatı",
+    "remaining": "Malzeme gideri sonrası",
+    "lower": "Menü fiyatını düşür",
+    "raise": "Menü fiyatını artır",
+    "openCost": "Kendi tarifini hesapla",
+    "featured": {
+      "food-cost": "Porsiyon maliyetini bulun.",
+      "delivery-calc": "Siparişten ne kaldığını görün.",
+      "pnl": "Aylık kârı hesaplayın."
+    },
+    "members": "Üyeler şablonları ücretsiz indirebilir. Bir örnek seçip tabloda neleri takip edebileceğinizi görün.",
+    "tabs": {
+      "menfeet-zerer-12-ay": "Kâr ve zarar",
+      "anbar-ve-maya-deyeri": "Stok",
+      "isci-xerci": "Personel"
+    },
+    "consultation": "Rakamlarınızı ve sorunuzu gönderin. Önce hangi gideri inceleyeceğinize birlikte bakalım.",
+    "contact": "Sorunuzu yazın"
+  },
   "franchiseSaas": {
     "eyebrow": "DK Franchise Platformu",
     "nav": {
@@ -8890,6 +8914,10 @@
       "ozRestoranin": {
         "sub": "İşletme sahipleri için · 49 bölüm",
         "for": "kafe veya restoran açmak isteyenler, yeni işletme sahipleri ve yatırımcılar."
+      },
+      "markaniCoxalt": {
+        "sub": "Restoran serisi · Kitap 4",
+        "for": "Franchise vermek isteyen marka sahipleri ve franchise almak isteyen girişimciler için: prototip, sistem, marka, sözleşme ve ağ yönetimi."
       }
     },
     "promoTitle": "TQTA kitapları",

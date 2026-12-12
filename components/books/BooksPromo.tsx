@@ -4,14 +4,29 @@
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { BookOpen } from 'lucide-react';
+import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { recommendedBook, TQTA_BOOKS, type TqtaBookKey } from '@/lib/books/tqta-books';
 import { normalizeLocale, withLocale } from '@/i18n/config';
 
-export default function BooksPromo({ context = '', bookKey }: { context?: string; bookKey?: TqtaBookKey }) {
+export default function BooksPromo({ context = '', bookKey, featured = false }: { context?: string; bookKey?: TqtaBookKey; featured?: boolean }) {
   const book = bookKey ? TQTA_BOOKS.find(item => item.key === bookKey) : recommendedBook(context);
   const t = useTranslations('booksPage');
   const locale = normalizeLocale(useLocale());
+  if (featured && book) return (
+    <section data-testid="franchise-book-feature" className="grid items-center gap-8 rounded-[28px] border border-[#E4DCCD] bg-[#F6F1E9] p-6 text-slate-900 sm:grid-cols-[180px_1fr] sm:p-10">
+      <div className="mx-auto w-36 rounded-xl bg-[#E7DCD0] px-3 py-4 shadow-[0_18px_38px_-22px_#0F172A66] sm:w-44">
+        <Image src={book.cover} alt={book.title} width={180} height={240} className="h-auto w-full object-contain" />
+      </div>
+      <div>
+        <p className="text-xs font-bold uppercase tracking-widest text-[#BE2F47]">{t(`items.${book.key}.sub`)}</p>
+        <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{book.title}</h2>
+        <p className="mt-4 max-w-xl text-base leading-7 text-slate-700">{t(`items.${book.key}.for`)}</p>
+        <Link href={`${withLocale(locale, '/kitablar')}#${book.slug}`} data-testid="books-promo" className="mt-5 inline-flex min-h-11 items-center gap-3 rounded-xl border border-[#BE2F47] bg-white px-5 py-3 text-sm font-bold text-slate-900">
+          {t('promoCta')}<ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
   return (
     <Link
       href={`${withLocale(locale, '/kitablar')}${book ? `#${book.slug}` : ''}`}

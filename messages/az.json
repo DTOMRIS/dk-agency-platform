@@ -1,4 +1,28 @@
 {
+  "toolkitStudio": {
+    "title": "Restoranınız üçün hesablayıcılar.",
+    "description": "Porsiyanın maya dəyərini, sifarişdən qalan məbləği və aylıq mənfəəti hesablayın.",
+    "sample": "Nümunə resept",
+    "dish": "Toyuqlu düyü",
+    "menuPrice": "Menyu qiyməti",
+    "remaining": "Ərzaq xərcindən sonra",
+    "lower": "Menyu qiymətini azalt",
+    "raise": "Menyu qiymətini artır",
+    "openCost": "Öz reseptini hesabla",
+    "featured": {
+      "food-cost": "Bir porsiyanın xərcini tapın.",
+      "delivery-calc": "Sifarişdən nə qədər qaldığını görün.",
+      "pnl": "Ayın mənfəətini hesablayın."
+    },
+    "members": "Üzvlər şablonları pulsuz yükləyə bilər. Nümunəni seçin və cədvəldə nələri izləyə biləcəyinizə baxın.",
+    "tabs": {
+      "menfeet-zerer-12-ay": "Mənfəət və zərər",
+      "anbar-ve-maya-deyeri": "Anbar",
+      "isci-xerci": "Əmək haqqı"
+    },
+    "consultation": "Rəqəmlərinizi və sualınızı göndərin. Birlikdə hansı xərci araşdırmağa dəyəcəyini müəyyən edək.",
+    "contact": "Sualınızı yazın"
+  },
   "franchiseSaas": {
     "eyebrow": "DK Françayz Platforması",
     "nav": {
@@ -8890,6 +8914,10 @@
       "ozRestoranin": {
         "sub": "Sahibkar üçün · 49 fəsil",
         "for": "kafe və ya restoran açmaq istəyənlər, yeni müəssisə sahibləri və investorlar."
+      },
+      "markaniCoxalt": {
+        "sub": "Restoran seriyası · Kitab 4",
+        "for": "Françayz vermək istəyən marka sahibləri və françayz almaq istəyən sahibkarlar üçün: prototip, sistem, marka, müqavilə və şəbəkə idarəetməsi."
       }
     },
     "promoTitle": "TQTA kitabları",
