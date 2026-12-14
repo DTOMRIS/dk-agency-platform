@@ -3,10 +3,10 @@
 Auto-generated. Do not edit manually.
 
 ## Snapshot
-- GeneratedAt: 2026-12-07T16:40:50.119Z
+- GeneratedAt: 2026-12-14T21:59:06.211Z
 - BuildStatus: main CI (ci.yml)
 
-## Routes (256)
+## Routes (260)
 - /
 - /(dev)/heromotif
 - /[locale]
@@ -16,6 +16,7 @@ Auto-generated. Do not edit manually.
 - /[locale]/auth/login
 - /[locale]/auth/register
 - /[locale]/b2b-panel
+- /[locale]/b2b-panel/bildirimler
 - /[locale]/b2b-panel/faturalar
 - /[locale]/b2b-panel/ilanlarim
 - /[locale]/b2b-panel/ilanlarim/[id]
@@ -23,6 +24,7 @@ Auto-generated. Do not edit manually.
 - /[locale]/b2b-panel/marketinq-ocagi
 - /[locale]/b2b-panel/marketinq-ocagi/[slug]
 - /[locale]/b2b-panel/mesajlar
+- /[locale]/b2b-panel/teklifler
 - /[locale]/b2b-panel/toolkit
 - /[locale]/b2b-panel/yeni-ilan
 - /[locale]/blog
@@ -102,6 +104,7 @@ Auto-generated. Do not edit manually.
 - /[locale]/sektor
 - /[locale]/sektor/[slug]
 - /[locale]/settings
+- /[locale]/tanitim
 - /[locale]/terefdashlar
 - /[locale]/terms
 - /[locale]/toolkit
@@ -237,6 +240,7 @@ Auto-generated. Do not edit manually.
 - /sektor
 - /sektor/[slug]
 - /settings
+- /tanitim
 - /terefdashlar
 - /terms
 - /toolkit
