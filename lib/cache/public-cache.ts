@@ -23,8 +23,17 @@ import { revalidateTag } from 'next/cache';
  */
 export const PUBLIC_CACHE_SECONDS = 86_400;
 
+/**
+ * TASK-0590: news lists (lists, showcase, headline, stats, published-slug set) live 1 h; news detail and related
+ * news never expire by time (`revalidate: false`) and are cleared only by their own tags — see invalidateNewsCaches.
+ */
+export const NEWS_LIST_CACHE_SECONDS = 3_600;
+
 export const PUBLIC_CACHE_TAGS = {
+  /** News lists + the published-slug set (1 h). Cleared on every change to a published article. */
   news: 'public-news',
+  /** Related-news sidebars (no TTL). Cleared only when an article leaves the site or its card changes. */
+  newsRelated: 'public-news-related',
   listings: 'public-listings',
   ads: 'public-ads',
 } as const;
@@ -44,9 +53,41 @@ export type PublicCacheTag = (typeof PUBLIC_CACHE_TAGS)[keyof typeof PUBLIC_CACH
  * entry simply expires after PUBLIC_CACHE_SECONDS.
  */
 export function invalidatePublicCache(tag: PublicCacheTag): void {
+  expireTag(tag);
+}
+
+function expireTag(tag: string): void {
   try {
     revalidateTag(tag, { expire: 0 });
   } catch {
     // no Next.js request context — TTL covers it
   }
+}
+
+/** Next.js caps a tag at 256 chars; slugs are shorter, the cut only keeps a freak value from throwing. */
+const MAX_TAG_LENGTH = 256;
+
+/** TASK-0590: one tag per article detail (all locales), so approving one article no longer clears ~3000 entries. */
+export function newsArticleCacheTag(slug: string): string {
+  return `public-news-article:${slug}`.slice(0, MAX_TAG_LENGTH);
+}
+
+/**
+ * TASK-0590: expire the news caches a write touched.
+ * - `slugs`: detail entries of these articles (old and new slug when a slug changes).
+ * - `lists` (default true): lists / showcase / headline / stats / published-slug set. Skip only when the article is
+ *   not and was not published (collection, AI drafts) — those must not wake the DB for every visitor.
+ * - `related` (default false): related-news sidebars. Only when an article leaves the site (reject, unpublish,
+ *   delete) or the fields its card shows change. A newly approved article reaches existing sidebars at the next
+ *   such clear or deploy — a sidebar missing the newest story is harmless, re-reading every sidebar per approval is not.
+ */
+export function invalidateNewsCaches(
+  slugs: ReadonlyArray<string | null | undefined>,
+  options: { lists?: boolean; related?: boolean } = {}
+): void {
+  for (const slug of new Set(slugs)) {
+    if (slug) expireTag(newsArticleCacheTag(slug));
+  }
+  if (options.lists !== false) invalidatePublicCache(PUBLIC_CACHE_TAGS.news);
+  if (options.related) invalidatePublicCache(PUBLIC_CACHE_TAGS.newsRelated);
 }

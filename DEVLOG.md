@@ -1,5 +1,13 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-15 — TASK-0590: xəbər keşi hər xəbərə ayrı
+- Sahib (Neon 14.12): reklam sorğuları keşdən sonra itdi, xəbər sorğuları dəqiqədə ~4 qaldı; botlar hər dəfə başqa xəbər açır.
+- Brifdəki «10 dəqiqəlik keş» köhnə idi: TASK-0574 onu 24 saat etmişdi. Əsl səbəb tək teq: hər təsdiq/redaktə/avto-tərcümə (hətta `fetched` yaradılması) bütün xəbər keşini silirdi — 746 xəbər × 4 dil, gündə ~7 dəfə.
+- Cron skriptləri Next-dən kənar deyil (`curl /api/cron/...`), toplama/sintez keşə toxunmur → `/api/revalidate` lazım olmadı (sahib planı bununla təsdiqlədi).
+- Detal: sonsuz + slug teqi; related: sonsuz, yalnız rədd/silmə/kart sahəsi dəyişəndə; siyahılar 1 saat; olmayan slug — keşlənmiş slug siyahısından, DB-yə getmədən.
+- Neon test branch-ında `pg_stat_statements` ilə ölçüldü: ilk ziyarətdə detal sorğusu 2 dəfə gedirdi (metadata `(slug,'az')`, səhifə `(slug,'az',false)` → React `cache` fərqli açar) — düzəldildi, 1 dəfə. Təkrar ziyarət və 404: 0 sorğu. Redaktə / rədd / təsdiq növbəti sorğuda görünür.
+- `next build` `.next/cache/fetch-cache`-i silmir: Hostinger eyni qovluqda build edirsə keş deploy-dan sağ çıxa bilər — canlıda ölçüləcək.
+
 ## 2026-12-06 — TASK-0579: qar boz görünürdü
 - Sahib canlıda ekran şəkli ilə: «kar gri», dənələr «OCAQ» yazısının üstünə düşür.
 - Səbəb: `rgba(110,152,180,0.9)` 4,2 px kontur ağ nüvədən qalın idi → boz. İndi `#a9d8f5` 3,6 px + `shadowBlur 4` mavi parıltı, ağ nüvə 2,2 px.

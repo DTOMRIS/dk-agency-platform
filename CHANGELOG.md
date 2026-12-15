@@ -1,3 +1,9 @@
+## 2026-12-15 — TASK-0590: News detail cache by article (Neon)
+
+- News detail and related sidebars no longer expire by time; each article has its own cache tag, so approving one story no longer drops the whole news cache (~3000 entries, ~7 times a day). Lists, showcase, headline and stats: 1 h.
+- Unknown slugs answer 404 from a cached published-slug list (1 h) without a DB query. Draft writes (collection, AI drafts, translation of drafts) no longer clear public caches. A first article visit runs the detail query once instead of twice.
+- Measured on a Neon test branch: repeated detail / 404 requests 0 queries; edit, reject and approve show on the next request. No protected files, APIs, dependencies or production writes. Details: docs/tasks/TASK-0590.md.
+
 ## 2026-12-12 — TASK-0589: Franchise subpage audit and studio
 
 - Rebuilt Radar, readiness, buyer checklist, ROI and Françbuk in a shared mobile product frame; main franchise design retained.
