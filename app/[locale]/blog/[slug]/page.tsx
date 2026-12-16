@@ -43,7 +43,7 @@ import { normalizeLocale, withLocale } from '@/i18n/config';
 import { BLOG_CATEGORY_MESSAGE, normalizeBlogCategory } from '@/lib/blog/category-groups';
 import { extractToc, headingSlug } from '@/lib/blog/toc';
 import { BLOG_TOOL_MAP, getToolMeta } from '@/lib/toolkit/tool-directory';
-import { TELEGRAM_HANDLE, TELEGRAM_URL, whatsappHref } from '@/lib/contact-channels';
+import { TELEGRAM_HANDLE, TELEGRAM_URL, whatsappHref, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 import home from '@/components/home/v2/homeV2.module.css';
 import { inter } from '@/components/home/v2/font';
 import SubscribeBox from '@/components/marketing/SubscribeBox';
@@ -407,6 +407,7 @@ export default async function BlogDetailPage({
                   <a
                     href={whatsappHref(t('ctaWhatsappMessage', { title: article.title }))}
                     data-testid="blog-cta-whatsapp"
+                    rel={WHATSAPP_LINK_REL}
                     className={`${home.btn} ${home.btnRed}`}
                   >
                     <Icon name="chat" />

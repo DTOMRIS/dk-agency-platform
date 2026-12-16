@@ -14,7 +14,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ArrowRight, Flame, Handshake, Megaphone } from 'lucide-react';
 import { normalizeLocale, withLocale } from '@/i18n/config';
 import { getToolMeta } from '@/lib/toolkit/tool-directory';
-import { whatsappHref } from '@/lib/contact-channels';
+import { whatsappHref, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 
 type Product = 'ocaq' | 'marketing' | 'service';
 
@@ -50,7 +50,7 @@ export default function ToolPitch({ toolId, className = '' }: { toolId: string; 
       <p className="mt-1.5 text-[15px] font-black leading-snug text-[#0F172A]">{t(`${product}.title`)}</p>
       <p className="mt-1 text-[13.5px] leading-6 text-slate-600">{t(`${product}.body`)}</p>
       {external ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+        <a href={href} target="_blank" rel={WHATSAPP_LINK_REL} className={cls}>
           {t(`${product}.cta`)} <ArrowRight size={15} aria-hidden="true" />
         </a>
       ) : product === 'ocaq' ? (

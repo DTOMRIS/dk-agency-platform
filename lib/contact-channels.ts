@@ -12,3 +12,10 @@ export const TELEGRAM_URL = `https://t.me/${TELEGRAM_HANDLE}`;
 export function whatsappHref(text: string): string {
   return `/api/leads/whatsapp?text=${encodeURIComponent(text)}`;
 }
+
+/**
+ * TASK-0591: `rel` for every link to the counting redirect. `nofollow` — crawlers should not follow it (and the
+ * path is disallowed in robots.txt via `/api/`). No `noreferrer`: it is our own URL, and the route counts only
+ * clicks that come from our pages; wa.me still gets only the origin (Referrer-Policy strict-origin-when-cross-origin).
+ */
+export const WHATSAPP_LINK_REL = 'nofollow noopener';

@@ -19,6 +19,7 @@ import {
   FOOD_COST_SECTOR_BANDS,
 } from '@/lib/toolkit/benchmarks';
 import { FOOD_COST_EXAMPLE, usableLineCost } from '@/lib/toolkit/food-cost';
+import { WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 
 const UNITS = ['kq', 'qr', 'litr', 'ml', 'ədəd'];
 /** TASK-0518: stored unit values stay stable (az codes); only the label is translated (`toolkit.foodCost.units.*`). */
@@ -259,7 +260,7 @@ export default function FoodCostCalculator() {
         <a className={`${home.btn} ${s.btnWa} ${s.btnBlock}`} href={shareHref} target="_blank" rel="noopener noreferrer" data-testid="fc-wa"><Icon name="chat" />{tv('sendWa')}</a>
         <div className={s.row2}>
           <button type="button" className={`${home.btn} ${home.btnGhost} ${home.btnSm}`} onClick={() => window.print()} data-testid="fc-pdf"><Icon name="file" />{tv('pdf')}</button>
-          <a className={`${home.btn} ${home.btnDark} ${home.btnSm}`} href={talkHref} target="_blank" rel="noopener noreferrer" data-testid="fc-talk">{tv('talk')}</a>
+          <a className={`${home.btn} ${home.btnDark} ${home.btnSm}`} href={talkHref} target="_blank" rel={WHATSAPP_LINK_REL} data-testid="fc-talk">{tv('talk')}</a>
         </div>
       </div>
       <p className={s.rsFoot}>{tv('privacy')}</p>

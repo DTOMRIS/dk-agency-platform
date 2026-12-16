@@ -13,6 +13,7 @@ import { useTranslations } from 'next-intl';
 import styles from './homeV2.module.css';
 import { inter } from './font';
 import { Icon, Reveal, useReducedMotion, whatsappHref, type IconName } from './shared';
+import { WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 
 /** Sample KPIs on the phone: steps already taken before the two pending cards. */
 const DONE_BASE = 12;
@@ -99,7 +100,7 @@ export default function HeroPhone() {
                 className={`${styles.btn} ${styles.btnRed}`}
                 href={diagHref}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={WHATSAPP_LINK_REL}
               >
                 {t('ctaDiag')}
               </a>

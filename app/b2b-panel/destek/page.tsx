@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Bot, ChevronRight, LifeBuoy, MessageCircle, Send } from 'lucide-react';
 
-import { TELEGRAM_URL, WHATSAPP_NUMBER } from '@/lib/contact-channels';
+import { TELEGRAM_URL, WHATSAPP_NUMBER, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 
 // TASK-0507: əvvəl "Bu bölmə hazırlanır" idi. Kanallar SST-dən (lib/contact-channels.ts) —
 // nömrə/handle burada təkrar yazılmır. WhatsApp mövcud /api/leads/whatsapp yönləndirməsindən keçir.
@@ -81,7 +81,7 @@ export default function SupportPage() {
             return (
               <li key={c.title}>
                 {c.external ? (
-                  <a href={c.href} target="_blank" rel="noopener noreferrer" className={cls}>
+                  <a href={c.href} target="_blank" rel={c.href.startsWith('/api/leads/whatsapp') ? WHATSAPP_LINK_REL : 'noopener noreferrer'} className={cls}>
                     {inner}
                   </a>
                 ) : (

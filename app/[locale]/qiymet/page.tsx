@@ -4,7 +4,7 @@ import { useLocale } from 'next-intl';
 import { Check, Crown, Flame, GraduationCap, MessageCircle } from 'lucide-react';
 import { normalizeLocale, type Locale } from '@/i18n/config';
 import PageBack from '@/components/inner/PageBack';
-import { whatsappHref } from '@/lib/contact-channels';
+import { whatsappHref, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 import home from '@/components/home/v2/homeV2.module.css';
 import s from '@/components/inner/inner.module.css';
 
@@ -351,7 +351,7 @@ export default function PricingPage() {
               <a
                 href={tier.key === 'sagird' ? '/uzvluk' : wa}
                 target={tier.key === 'sagird' ? undefined : '_blank'}
-                rel={tier.key === 'sagird' ? undefined : 'noreferrer'}
+                rel={tier.key === 'sagird' ? undefined : WHATSAPP_LINK_REL}
                 className={`mt-8 block rounded-full px-5 py-3.5 text-center text-sm font-bold transition ${
                   tier.highlight
                     ? 'bg-dk-red-strong text-white hover:bg-dk-red-deep'
@@ -377,7 +377,7 @@ export default function PricingPage() {
             <a
               href={wa}
               target="_blank"
-              rel="noreferrer"
+              rel={WHATSAPP_LINK_REL}
               className="inline-flex items-center gap-2 rounded-full bg-dk-red-strong px-6 py-3 text-sm font-bold text-white transition hover:bg-dk-red-deep"
             >
               <MessageCircle className="h-4 w-4" />

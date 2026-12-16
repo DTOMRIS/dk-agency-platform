@@ -39,6 +39,8 @@
 
 ## [Unreleased]
 
+- `TASK-0591` fix(leads): WhatsApp yönləndirməsi yalnız saytımızdakı real klikləri sayır (`Sec-Fetch-Site: same-origin`, köhnə brauzerdə öz Referer-imiz); adi brauzer UA-sı ilə gələn botlar (30 gündə 1934 «klik», 635-i gecə) artıq `leads`-ə yazılmır və DB-ni oyatmır, yönləndirmə hamı üçün eynidir. Bot UA siyahısı genişləndi (headless, preview…). WhatsApp linkləri `rel="nofollow noopener"`.
+
 - `TASK-0584` design(franchise): Astra3 baxışına əsasən restoran səhnəsi və real test nümunəsi ilə açılış; işləyən royalti ssenarisi seçimi tam hesablayıcıya daşıyır. Mobil elan qiyməti erkən görünür, aylıq göstəricilər sabit sıralanır, şəkilsiz və boş vitrin dürüst göstərilir. Alıcı testində yanlış Françbuk keçidi aradan qaldırıldı; birbaşa test başlanğıcı saxlanmış cavabları qoruyur. Kitab vitrini bir əsas kitab və iki qısa seçimlə yeniləndi.
 
 - `TASK-0583` design(franchise): üç istifadəçi yolu, real alət nəticələri və giriş şərtləri ilə SaaS təqdimatı; interaktiv iş axını nümunələri, əməliyyat alətləri və ayrıca OCAQ demo müraciəti. Dörd dil, mobil oxunaqlılıq, mövcud xəbərlər/bloq/kitablar saxlanıldı; françayz axınında örtüşən qar/üzən düymələr çıxarıldı. İlk yüklənmədə əlaqə formasından yayınan keçid hidrasiyaya hazır düymələrlə düzəldildi.

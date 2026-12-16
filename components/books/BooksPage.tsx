@@ -12,7 +12,7 @@ import home from '@/components/home/v2/homeV2.module.css';
 import { inter } from '@/components/home/v2/font';
 import { Crumbs } from '@/components/inner/InnerParts';
 import s from '@/components/inner/inner.module.css';
-import { whatsappHref } from '@/lib/contact-channels';
+import { whatsappHref, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 import { TQTA_BOOKS, tqtaBookUrl, tqtaBookSampleUrl } from '@/lib/books/tqta-books';
 
 export default function BooksPage() {
@@ -60,6 +60,7 @@ export default function BooksPage() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href={whatsappHref(t('orderMessage', { title: book.title }))}
+                  rel={WHATSAPP_LINK_REL}
                   data-testid={`book-order-${book.slug}`}
                   className="inline-flex min-h-11 items-center rounded-full border border-[#BE2F47] bg-[#FFF1F3] px-5 py-3 text-sm font-bold text-slate-900"
                 >

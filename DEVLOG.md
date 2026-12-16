@@ -1,5 +1,12 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-16 — TASK-0591: WhatsApp yönləndirməsində saxta lead
+- Sahib (Neon 15→16.12): `wa_redirect` bütün gecə saatda 3–5. Neon (yalnız oxu): 30 gündə 1934 sətir, 635-i Bakı 00–07; 16.11-dən həftədə ~450; 99% masaüstü, hər UA-da IP başına bir sətir.
+- UA filtri (TASK-0530) onsuz da vardı — botlar adi Chrome/Edge/Firefox UA göndərir. robots.txt `/api/`-ni artıq bağlayırdı.
+- Referer yoxlaması tək başına olmazdı: linklərin çoxu `noreferrer` idi, insan klikləri də Referer-siz gəlirdi. Ayıran `Sec-Fetch-Site`: öz səhifəmizdən klik → `same-origin`, birbaşa sorğu → `none`/yox.
+- `isOwnSiteClick` + genişlənmiş UA regex; sayılmayan sorğu yalnız 307 alır. Linklər `nofollow noopener` (Header.tsx qorunur — toxunulmadı). Saxta sətirlər silinmədi.
+- Yoxlama: `e2e/wa-redirect-bot.test.ts` 16/16; eslint dəyişən fayllarda 0; tsc 22 xəta — hamısı toxunulmamış fayllarda (köhnə). Tam build, dev server və dk-validator işlədilmədi (R1: ağır əmr yox; dev = prod Neon).
+
 ## 2026-12-15 — TASK-0590: xəbər keşi hər xəbərə ayrı
 - Sahib (Neon 14.12): reklam sorğuları keşdən sonra itdi, xəbər sorğuları dəqiqədə ~4 qaldı; botlar hər dəfə başqa xəbər açır.
 - Brifdəki «10 dəqiqəlik keş» köhnə idi: TASK-0574 onu 24 saat etmişdi. Əsl səbəb tək teq: hər təsdiq/redaktə/avto-tərcümə (hətta `fetched` yaradılması) bütün xəbər keşini silirdi — 746 xəbər × 4 dil, gündə ~7 dəfə.

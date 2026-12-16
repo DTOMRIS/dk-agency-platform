@@ -8,7 +8,7 @@ import { formatNumber } from '@/lib/i18n/format';
 import { parseDecimal } from '@/lib/toolkit/parse-decimal';
 import DecimalInput from '@/components/toolkit/DecimalInput';
 import ToolResetControls from '@/components/toolkit/ToolResetControls';
-import { whatsappHref } from '@/lib/contact-channels';
+import { whatsappHref, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 import { useFranchiseReady } from './useFranchiseReady';
 import s from './franchiseTools.module.css';
 
@@ -295,7 +295,7 @@ export default function RoiCalculator({ initialRoyalty }: { initialRoyalty?: num
             className={s.primary}
             href={whatsappHref(t('cta.wa', { roi, payback, investment: money(result.investment) }))}
             target="_blank"
-            rel="noopener noreferrer"
+            rel={WHATSAPP_LINK_REL}
           >
             <MessageCircle size={17} aria-hidden="true" />
             {t('cta.button')}

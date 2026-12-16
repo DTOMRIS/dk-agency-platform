@@ -13,6 +13,7 @@ import { Flame, Calculator, LayoutDashboard, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { normalizeLocale, withLocale } from '@/i18n/config';
+import { WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 
 const cards = [
   { key: 'kazan', Icon: Flame, href: '/kazan-ai' },
@@ -91,7 +92,7 @@ export function PlatformCards() {
                 <a
                   href={ocaqHref}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={WHATSAPP_LINK_REL}
                   aria-label={t(`${key}.cta` as `${CardKey}.cta`)}
                   className="inline-flex items-center gap-1 font-semibold text-[#E94560] group/cta"
                 >
