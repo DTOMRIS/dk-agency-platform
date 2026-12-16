@@ -18,6 +18,7 @@ import v2 from './v2/homeV2.module.css';
 import { inter } from './v2/font';
 import { Icon, Reveal, useReducedMotion, type IconName } from './v2/shared';
 import styles from './ReceiptHero.module.css';
+import { WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 
 const SEGMENTS = ['restoran', 'kafe', 'otel', 'franchise', 'acilis'] as const;
 type Segment = (typeof SEGMENTS)[number];
@@ -276,7 +277,7 @@ export function ReceiptHero() {
                 <a
                   href={`/api/leads/whatsapp?text=${encodeURIComponent(t('whatsappText'))}`}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={WHATSAPP_LINK_REL}
                   className={styles.wa}
                 >
                   <Icon name="chat" />

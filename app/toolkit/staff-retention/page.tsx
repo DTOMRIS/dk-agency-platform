@@ -22,7 +22,7 @@ import { getToolkitInsight } from '@/app/actions/toolkit-insight';
 import { formatNumber } from '@/lib/i18n/format';
 import DecimalInput from '@/components/toolkit/DecimalInput';
 import ToolResetControls from '@/components/toolkit/ToolResetControls';
-import { whatsappHref } from '@/lib/contact-channels';
+import { whatsappHref, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 
 /** Example values — «Nümunəni yüklə». */
 const EXAMPLE = {
@@ -202,7 +202,7 @@ export default function StaffRetentionPage() {
           <a
             href={whatsappHref(t('cta.wa', { annual: formatCurrency(stats.annualLoss, locale), leavers: v.yearlyLeavers, staff: v.employeeCount }))}
             target="_blank"
-            rel="noopener noreferrer"
+            rel={WHATSAPP_LINK_REL}
             className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-dk-red-strong px-4 text-[13.5px] font-bold text-white transition-colors hover:bg-dk-red-deep"
           >
             <MessageCircle size={15} aria-hidden="true" />

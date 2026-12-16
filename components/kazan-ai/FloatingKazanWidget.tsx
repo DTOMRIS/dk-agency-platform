@@ -17,7 +17,7 @@ import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import KazanContactAction from "@/components/kazan-ai/KazanContactAction";
 import { openContact } from "@/lib/contact/message-form";
-import { whatsappHref as siteWhatsappHref } from "@/lib/contact-channels";
+import { whatsappHref as siteWhatsappHref, WHATSAPP_LINK_REL } from "@/lib/contact-channels";
 import { buildWhatsappLink } from '@/lib/utils/whatsapp';
 
 // TASK-0531: the markdown renderer loads only when a reply is drawn (not on every page view).
@@ -235,7 +235,7 @@ export default function FloatingKazanWidget() {
         <a
           href={whatsappHref}
           target="_blank"
-          rel="noreferrer"
+          rel={WHATSAPP_LINK_REL}
           onClick={(event) => {
             if (requireLeadForAction(event)) return;
             void patchLead({ whatsappHandoff: true });

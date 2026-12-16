@@ -15,6 +15,7 @@ import { normalizeLocale, withLocale } from '@/i18n/config';
 import styles from './homeV2.module.css';
 import { inter } from './font';
 import { Icon, Reveal, whatsappHref, type IconName } from './shared';
+import { WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 
 const CARDS: ReadonlyArray<{
   key: 'kazan' | 'toolkit' | 'ocaq';
@@ -75,7 +76,7 @@ export default function QuickAccess() {
                   key={card.key}
                   href={ocaqHref}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={WHATSAPP_LINK_REL}
                   className={styles.qaCard}
                 >
                   {body}

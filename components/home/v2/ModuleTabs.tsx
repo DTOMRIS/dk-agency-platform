@@ -16,6 +16,7 @@ import { normalizeLocale, withLocale } from '@/i18n/config';
 import styles from './homeV2.module.css';
 import { inter } from './font';
 import { Icon, Reveal, useReducedMotion, whatsappHref } from './shared';
+import { WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 
 type ModuleId = 'foodcost' | 'delivery' | 'ocaq' | 'menu' | 'kazan';
 
@@ -304,7 +305,7 @@ function Panel({ def, hidden, href }: { def: ModuleDef; hidden: boolean; href: s
           ))}
         </ol>
         {external ? (
-          <a className={ctaClass} href={href} target="_blank" rel="noopener noreferrer">
+          <a className={ctaClass} href={href} target="_blank" rel={WHATSAPP_LINK_REL}>
             {tm(def.ctaKey)}
           </a>
         ) : (

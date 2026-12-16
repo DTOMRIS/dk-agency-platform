@@ -16,7 +16,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { whatsappHref } from '@/lib/contact-channels';
+import { whatsappHref, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 
 export default function WhatsAppButton() {
   const t = useTranslations('whatsappFloat');
@@ -42,7 +42,7 @@ export default function WhatsAppButton() {
       <a
         href={whatsappHref(t('text'))}
         target="_blank"
-        rel="noopener noreferrer"
+        rel={WHATSAPP_LINK_REL}
         aria-label={t('aria')}
         data-testid="whatsapp-float"
         className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[var(--dk-social-whatsapp)] text-white shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dk-ink)] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:scale-100"

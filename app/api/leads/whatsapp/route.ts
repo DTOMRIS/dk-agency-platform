@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { createHash, randomInt } from 'node:crypto';
 import { WHATSAPP_NUMBER } from '@/lib/contact-channels';
-import { isBotUserAgent } from '@/lib/leads/ref-code';
+import { isBotUserAgent, isOwnSiteClick } from '@/lib/leads/ref-code';
 import { checkRateLimit, getClientIp, RATE_LIMITS } from '@/lib/utils/rate-limit';
 import { db } from '@/lib/db';
 import { leads } from '@/lib/db/schema';
@@ -68,8 +68,13 @@ export function GET(req: NextRequest) {
   url.searchParams.set('text', message);
 
   // public-ok: a plain link on every page; the redirect always works. TASK-0530: bots and more than
-  // 20 clicks/hour from one IP are not counted and do not ping the owner.
-  const counted = !isBotUserAgent(req.headers.get('user-agent')) && checkRateLimit(`lead-click:${getClientIp(req)}`, RATE_LIMITS.leadClick).success;
+  // 20 clicks/hour from one IP are not counted and do not ping the owner. TASK-0591: only a click on one of
+  // our own pages is counted — crawlers that request the URL directly get the redirect and nothing is written
+  // (no `leads` row, so the database is not woken at night).
+  const counted =
+    !isBotUserAgent(req.headers.get('user-agent')) &&
+    isOwnSiteClick(req.headers) &&
+    checkRateLimit(`lead-click:${getClientIp(req)}`, RATE_LIMITS.leadClick).success;
   if (counted) {
     const leadAttr = readAttribution(req);
     after(() => logClick(req, message, leadAttr));

@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { whatsappHref as contactHref } from '@/lib/contact-channels';
+import { whatsappHref as contactHref, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 import { captureContext } from '@/lib/contact/capture';
 import {
   isSiteWhatsappHref,
@@ -193,7 +193,7 @@ export default function MessageFormModal() {
               {t('successTitle')}
             </h2>
             <p className="mt-2 text-[15px] text-slate-700">{t('successBody')}</p>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" {...{ [MESSAGE_FORM_SKIP_ATTR]: '' }}
+            <a href={whatsappHref} target="_blank" rel={WHATSAPP_LINK_REL} {...{ [MESSAGE_FORM_SKIP_ATTR]: '' }}
               className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl border border-emerald-700 px-5 font-semibold text-emerald-800">{t('whatsappLink')}</a>
             <button
               type="button"
@@ -305,7 +305,7 @@ export default function MessageFormModal() {
               <a
                 href={whatsappHref}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={WHATSAPP_LINK_REL}
                 {...{ [MESSAGE_FORM_SKIP_ATTR]: '' }}
                 data-testid="message-form-whatsapp"
                 onClick={() => setOpen(false)}
