@@ -39,6 +39,8 @@
 
 ## [Unreleased]
 
+- `TASK-0592` perf(cache): xəbər keşi deploy-dan sağ çıxır — `unstable_cache` qeydləri build qovluğundan kənarda (`~/dk-next-cache/v1`, sxem versiyası qovluq adında, 200 MB limit, yazıla bilmirsə standart keş); tag silmə (admin redaktə/təsdiq/silmə) diskdə də saxlanır, restart/deploy köhnə məlumatı qaytarmır. «Digər xəbərlər» ayrıca sorğu/keş olmadan yayımlanmış xəbər indeksindən seçilir; yalnız yayımlanmış xəbərlər (əvvəl 404 verən `translated` da gəlirdi).
+
 - `TASK-0591` fix(leads): WhatsApp yönləndirməsi yalnız saytımızdakı real klikləri sayır (`Sec-Fetch-Site: same-origin`, köhnə brauzerdə öz Referer-imiz); adi brauzer UA-sı ilə gələn botlar (30 gündə 1934 «klik», 635-i gecə) artıq `leads`-ə yazılmır və DB-ni oyatmır, yönləndirmə hamı üçün eynidir. Bot UA siyahısı genişləndi (headless, preview…). WhatsApp linkləri `rel="nofollow noopener"`.
 
 - `TASK-0584` design(franchise): Astra3 baxışına əsasən restoran səhnəsi və real test nümunəsi ilə açılış; işləyən royalti ssenarisi seçimi tam hesablayıcıya daşıyır. Mobil elan qiyməti erkən görünür, aylıq göstəricilər sabit sıralanır, şəkilsiz və boş vitrin dürüst göstərilir. Alıcı testində yanlış Françbuk keçidi aradan qaldırıldı; birbaşa test başlanğıcı saxlanmış cavabları qoruyur. Kitab vitrini bir əsas kitab və iki qısa seçimlə yeniləndi.

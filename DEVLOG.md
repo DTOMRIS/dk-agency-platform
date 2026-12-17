@@ -1,5 +1,12 @@
 # DEVLOG — DK Agency Platform
 
+## 2026-12-17 — TASK-0592: keş deploy-dan sağ çıxır + «digər xəbərlər» sorğusuz
+- Sahib: A + C, tək PR; B (isitmə) yox, D sonra.
+- C: slug seti → yayım indeksi (bir sorğu, 1 saat, `public-news`; Neon 17.12: 771 sətir, ~505 KB). Related yaddaşda süzülür (`lib/news/related.ts`); köhnə sorğu 8 sətir × 4 dilin tam mətnini çəkirdi. `public-news-related` teqi silindi. Yan təsir: yalnız `approved` — əvvəl `translated` da gəlirdi, onların səhifəsi 404-dür.
+- A: `lib/cache/next-cache-handler.cjs` (yalnız production). Next 16-da tag silmə yalnız proses yaddaşındadır (`tags-manifest.external.js`) — qalıcı keşdə bu, restart-dan sonra silinmiş məlumatın geri gəlməsi deməkdir, ona görə `tags.json` diskdə. Next handler-i hər sorğu üçün yenidən qurur → vəziyyət modul səviyyəsində. Səhifə/ISR növləri Next-in öz FileSystemCache-inə ötürülür.
+- İlk build sındı: Turbopack handler-i Edge route-a da (`api/franchise/result-card`) qoyur, `node:fs` orada yoxdur → Edge-də Node modulları yüklənmir.
+- Yoxlama: handler testi 18/18 (hər addım ayrı proses + ayrı `hbuilds/versions/x`, Next-in əsl IncrementalCache-i), related 5/5, eslint 0 xəta, tsc 22 (köhnə, toxunulmamış sətirlər). Tam build bir dəfə (`.env`-siz) + `next start`: 200/404 düzgün, xarici qovluqda 12 qeyd, restart-dan sonra yeni yazı yox. dk-validator / Playwright işlədilmədi.
+
 ## 2026-12-16 — TASK-0591: WhatsApp yönləndirməsində saxta lead
 - Sahib (Neon 15→16.12): `wa_redirect` bütün gecə saatda 3–5. Neon (yalnız oxu): 30 gündə 1934 sətir, 635-i Bakı 00–07; 16.11-dən həftədə ~450; 99% masaüstü, hər UA-da IP başına bir sətir.
 - UA filtri (TASK-0530) onsuz da vardı — botlar adi Chrome/Edge/Firefox UA göndərir. robots.txt `/api/`-ni artıq bağlayırdı.

@@ -64,3 +64,10 @@ DEYİL və `__drizzle_migrations` cədvəli boş olarsa təkrar tətbiq olunmağ
 (idempotent yaz) → PR → merge → deploy → `npm run db:migrate` → restart.
 
 ---
+
+## 7) Keş (TASK-0592) — xəbər/elan məlumatı köhnə görünür və ya keş şübhəsi
+- Məlumat keşi build qovluğundan kənardadır: Hostinger-də `~/dk-next-cache/v1/` (`fetch/*.json` + `tags.json`). Deploy onu silmir.
+- Admin paneldən redaktə/təsdiq/silmə teqi dərhal silir (diskdə də). Birbaşa SQL ilə dəyişiklik keşə düşmür — admin paneldən saxla.
+- Təcili: env `DK_NEXT_CACHE_DISABLE=1` + restart → standart Next keşi (kod dəyişmədən). Tam təmizləmə: `~/dk-next-cache/v1` qovluğunu sil + restart.
+- Keşlənən dəyərin forması dəyişəndə `lib/cache/next-cache-handler.cjs` → `CACHE_SCHEMA_V` artır (köhnə qovluq start-dan 30 s sonra silinir).
+
