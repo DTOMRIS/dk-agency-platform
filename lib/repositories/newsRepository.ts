@@ -1,7 +1,8 @@
 import { FRANCHISE_NEWS_PATTERN, normalizeNewsTopic, type NewsTopicKey } from '@/lib/news/topics';
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
-import { and, desc, eq, inArray, isNotNull, ne, or, sql } from 'drizzle-orm';
+import { pickRelatedNews } from '@/lib/news/related';
+import { and, desc, eq, inArray, isNotNull, or, sql } from 'drizzle-orm';
 import { db, dbAvailable } from '@/lib/db';
 import { newsArticles, newsSources } from '@/lib/db/schema';
 import { defaultNewsSources } from '@/lib/data/newsSources';
@@ -188,7 +189,7 @@ export async function setNewsArticlesStatus(
     .where(inArray(newsArticles.id, ids))
     .returning({ id: newsArticles.id, slug: newsArticles.slug });
   if (rows.length > 0) {
-    invalidateNewsCaches(rows.map((r) => r.slug), { related: status !== 'approved' });
+    invalidateNewsCaches(rows.map((r) => r.slug));
   }
   return rows.map((r) => r.id);
 }
@@ -217,7 +218,7 @@ export async function deleteNewsArticles(ids: number[], options: { includeApprov
     .delete(newsArticles)
     .where(inArray(newsArticles.id, targets))
     .returning({ id: newsArticles.id, slug: newsArticles.slug });
-  if (rows.length > 0) invalidateNewsCaches(rows.map((r) => r.slug), { related: true });
+  if (rows.length > 0) invalidateNewsCaches(rows.map((r) => r.slug));
   return { deleted: rows.map((r) => r.id), protectedIds };
 }
 
@@ -237,19 +238,10 @@ export async function updateNewsArticleReviewState(
     })
     .where(eq(newsArticles.id, id))
     .returning({ slug: newsArticles.slug });
-  invalidateNewsCaches(rows.map((r) => r.slug), {
-    related: input.status !== undefined && input.status !== 'approved',
-  });
+  invalidateNewsCaches(rows.map((r) => r.slug));
 
   return { success: true, source: 'db' as const };
 }
-
-/** TASK-0590: fields a related-news card shows; changing one clears the related sidebars. */
-const RELATED_CARD_FIELDS: ReadonlySet<string> = new Set([
-  'slug', 'category', 'imageUrl', 'publishedAt',
-  'titleAz', 'titleRu', 'titleEn', 'titleTr',
-  'summaryAz', 'summaryRu', 'summaryEn', 'summaryTr',
-]);
 
 export async function updateNewsArticleAdmin(
   id: number,
@@ -312,11 +304,7 @@ export async function updateNewsArticleAdmin(
     .set(setData)
     .where(eq(newsArticles.id, id))
     .returning({ slug: newsArticles.slug });
-  invalidateNewsCaches([...before.map((r) => r.slug), ...rows.map((r) => r.slug)], {
-    related:
-      (input.status !== undefined && input.status !== 'approved') ||
-      Object.keys(setData).some((key) => RELATED_CARD_FIELDS.has(key)),
-  });
+  invalidateNewsCaches([...before.map((r) => r.slug), ...rows.map((r) => r.slug)]);
 
   return { success: true, source: 'db' as const };
 }
@@ -330,7 +318,7 @@ export async function deleteNewsArticle(id: number) {
     .delete(newsArticles)
     .where(eq(newsArticles.id, id))
     .returning({ slug: newsArticles.slug });
-  invalidateNewsCaches(rows.map((r) => r.slug), { related: true });
+  invalidateNewsCaches(rows.map((r) => r.slug));
   return { success: true, source: 'db' as const };
 }
 
@@ -507,8 +495,9 @@ export async function updateTranslatedNewsArticle(
     })
     .where(eq(newsArticles.id, id))
     .returning({ slug: newsArticles.slug });
-  // TASK-0590: a «translated» row is not on the site — only its own detail entry is expired (no list / sidebar
-  // refresh, so RSS translation never wakes the DB for visitors). It reaches related sidebars at their next clear.
+  // TASK-0590: a «translated» row is not on the site — only its own detail entry is expired (no list refresh, so
+  // RSS translation never wakes the DB for visitors). TASK-0592: related news shows only published rows, so a
+  // translated draft no longer appears in sidebars at all.
   invalidateNewsCaches(rows.map((r) => r.slug), { lists: false });
 
   return { success: true, source: 'db' as const };
@@ -831,57 +820,6 @@ async function queryNewsArticleBySlug(slug: string, locale?: string, preview = f
   };
 }
 
-/** Conditions for related articles — includes both approved and translated for fuller sidebar */
-function getRelatedNewsConditions(category?: NewsCategoryKey) {
-  const conditions = [
-    inArray(newsArticles.status, ['approved', 'translated']),
-    isNotNull(newsArticles.slug),
-    ...getTranslatedNewsConditions(),
-  ];
-
-  if (category && category !== 'all') {
-    conditions.push(eq(newsArticles.category, category));
-  }
-
-  return conditions;
-}
-
-async function queryRelatedApprovedNewsArticles(
-  articleId: number,
-  category: Exclude<NewsCategoryKey, 'all'>,
-  locale?: string
-) {
-  const loc = sanitizeLocale(locale);
-
-  if (!dbAvailable || !db) return [];
-
-  // First try same category (approved + translated)
-  const sameCategory = await db
-    .select(buildPublicArticleSelect())
-    .from(newsArticles)
-    .leftJoin(newsSources, eq(newsSources.id, newsArticles.sourceId))
-    .where(and(...getRelatedNewsConditions(category), ne(newsArticles.id, articleId)))
-    .orderBy(desc(newsArticles.publishedAt), desc(newsArticles.createdAt))
-    .limit(8);
-
-  // If not enough, fill with other categories
-  if (sameCategory.length < 8) {
-    const existingIds = [articleId, ...sameCategory.map((r) => r.id)];
-    const fill = await db
-      .select(buildPublicArticleSelect())
-      .from(newsArticles)
-      .leftJoin(newsSources, eq(newsSources.id, newsArticles.sourceId))
-      .where(
-        and(...getRelatedNewsConditions(), ...existingIds.map((eid) => ne(newsArticles.id, eid)))
-      )
-      .orderBy(desc(newsArticles.publishedAt))
-      .limit(8 - sameCategory.length);
-    sameCategory.push(...fill);
-  }
-
-  return sameCategory.map((row) => mapPublicArticle(row, loc));
-}
-
 type NewsCategoryDb = typeof newsArticles.$inferInsert.category;
 type NewsStatusDb = typeof newsArticles.$inferInsert.status;
 
@@ -1156,7 +1094,7 @@ export async function getTrendNewsArticles(limit = 10, locale?: string) {
 // TASK-0590 (Neon 14.12: bots open a different article each time, ~4 news queries a minute, DB awake 24/7):
 // - lists / showcase / headline / stats / published-slug set: 1 h, tag `public-news`;
 // - article detail: no TTL, own tag per slug — approving one story no longer drops ~3000 detail entries;
-// - related sidebars: no TTL, tag `public-news-related`;
+// - related sidebars (TASK-0592): no query and no entry of their own — filtered in memory from the published index;
 // - unknown slugs are answered from the published-slug set, so bots probing old links never reach the DB.
 // Which write clears what: invalidateNewsCaches (lib/cache/public-cache.ts).
 // ===========================================================================
@@ -1210,20 +1148,94 @@ export async function getMansetNewsArticles(limit = 6, locale?: string) {
   return cachedMansetNewsArticles(limit, sanitizeLocale(locale));
 }
 
-async function queryPublishedNewsSlugs(): Promise<string[]> {
-  if (!dbAvailable || !db) return [];
-  const rows = await db
-    .select({ slug: newsArticles.slug })
-    .from(newsArticles)
-    .where(and(...getPublicNewsConditions()));
-  return rows.flatMap((r) => (r.slug ? [r.slug] : []));
+/**
+ * TASK-0592: one row per published article — the slug set (404s without a DB query) and everything a related-news
+ * card shows (title in 4 locales, category, image, source, date). ~750 rows, no summaries or bodies.
+ * Ordered newest first, so related news only filters it.
+ */
+interface PublishedNewsIndexRow {
+  id: number;
+  slug: string;
+  category: Exclude<NewsCategoryKey, 'all'>;
+  title: string;
+  titleAz: string | null;
+  titleRu: string | null;
+  titleEn: string | null;
+  titleTr: string | null;
+  imageUrl: string | null;
+  sourceName: string | null;
+  /** ISO string — unstable_cache stores JSON. */
+  publishedAt: string | null;
 }
 
-/** Slugs of every published article (~750, a few tens of KB). Same conditions as the detail query. */
-const cachedPublishedNewsSlugs = unstable_cache(queryPublishedNewsSlugs, ['public-news:slugs'], NEWS_CACHE);
+async function queryPublishedNewsIndex(): Promise<PublishedNewsIndexRow[]> {
+  if (!dbAvailable || !db) return [];
+  const rows = await db
+    .select({
+      id: newsArticles.id,
+      slug: newsArticles.slug,
+      category: newsArticles.category,
+      title: newsArticles.title,
+      titleAz: newsArticles.titleAz,
+      titleRu: newsArticles.titleRu,
+      titleEn: newsArticles.titleEn,
+      titleTr: newsArticles.titleTr,
+      imageUrl: newsArticles.imageUrl,
+      sourceName: newsSources.name,
+      publishedAt: newsArticles.publishedAt,
+    })
+    .from(newsArticles)
+    .leftJoin(newsSources, eq(newsSources.id, newsArticles.sourceId))
+    .where(and(...getPublicNewsConditions()))
+    .orderBy(sql`${newsArticles.publishedAt} desc nulls last`, desc(newsArticles.createdAt));
+  return rows.flatMap((r) =>
+    r.slug
+      ? [{
+          ...r,
+          slug: r.slug,
+          category: r.category as Exclude<NewsCategoryKey, 'all'>,
+          publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
+        }]
+      : []
+  );
+}
 
-/** One Set per request (generateMetadata + page share it). */
-const getPublishedNewsSlugSet = cache(async () => new Set(await cachedPublishedNewsSlugs()));
+/** `-v2`: the entry used to hold only slugs (`public-news:slugs`); a new key never reads the old shape. */
+const cachedPublishedNewsIndex = unstable_cache(queryPublishedNewsIndex, ['public-news:index-v2'], NEWS_CACHE);
+
+/** One index + slug set per request (generateMetadata, page and related news share it). */
+const getPublishedNewsIndex = cache(async () => {
+  const rows = await cachedPublishedNewsIndex();
+  return { rows, slugs: new Set(rows.map((r) => r.slug)) };
+});
+
+/** A related card needs no summary or body; they stay empty (the sidebar never shows them). */
+function relatedCardFromIndex(row: PublishedNewsIndexRow, locale: ContentLocale): PublicNewsArticle {
+  const byLocale: Record<ContentLocale, string | null> = {
+    az: row.titleAz,
+    ru: row.titleRu,
+    en: row.titleEn,
+    tr: row.titleTr,
+  };
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: byLocale[locale]?.trim() || row.titleAz || row.title,
+    summary: '',
+    content: '',
+    category: row.category,
+    imageUrl: row.imageUrl,
+    author: null,
+    sourceName: row.sourceName,
+    externalUrl: '',
+    isManual: false,
+    publishedAt: row.publishedAt ?? new Date().toISOString(),
+    isEditorPick: false,
+    isManset: false,
+    isTop: false,
+    isGundem: false,
+  };
+}
 
 /** Detail entry with its own tag; the tag must be known per slug, so the wrapper is built per call. */
 function cachedNewsArticleBySlug(slug: string, locale: ContentLocale) {
@@ -1249,21 +1261,17 @@ export async function getNewsArticleBySlug(slug: string, locale?: string, previe
  * With the normalised two-argument key both share one call, so a first visit runs the detail query once, not twice.
  */
 const getPublicNewsArticleBySlug = cache(async (slug: string, locale: ContentLocale) => {
-  if (!(await getPublishedNewsSlugSet()).has(slug)) return null;
+  if (!(await getPublishedNewsIndex()).slugs.has(slug)) return null;
   return cachedNewsArticleBySlug(slug, locale);
 });
 
-const cachedRelatedApprovedNewsArticles = unstable_cache(
-  (articleId: number, category: Exclude<NewsCategoryKey, 'all'>, locale: ContentLocale) =>
-    queryRelatedApprovedNewsArticles(articleId, category, locale),
-  ['public-news:related'],
-  { revalidate: false, tags: [PUBLIC_CACHE_TAGS.newsRelated] }
-);
-
+/** TASK-0592: no query and no cache entry of its own — filtered from the published index (1 h, tag `public-news`). */
 export async function getRelatedApprovedNewsArticles(
   articleId: number,
   category: Exclude<NewsCategoryKey, 'all'>,
   locale?: string
 ) {
-  return cachedRelatedApprovedNewsArticles(articleId, category, sanitizeLocale(locale));
+  const loc = sanitizeLocale(locale);
+  const { rows } = await getPublishedNewsIndex();
+  return pickRelatedNews(rows, articleId, category).map((row) => relatedCardFromIndex(row, loc));
 }

@@ -1,11 +1,18 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
 import { withSentryConfig } from '@sentry/nextjs';
+import path from 'node:path';
 import { OPTIMIZED_REMOTE_HOSTS } from './lib/images/optimizedHosts';
 
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
+  // TASK-0592: the data cache (unstable_cache) lives outside the build folder (~/dk-next-cache) so a Hostinger
+  // deploy (new hbuilds/versions/<n>/) no longer starts with an empty cache. Production only; falls back to the
+  // standard cache by itself if the folder is not writable. See lib/cache/next-cache-handler.cjs.
+  ...(process.env.NODE_ENV === 'production'
+    ? { cacheHandler: path.join(process.cwd(), 'lib/cache/next-cache-handler.cjs') }
+    : {}),
   typescript: {
     ignoreBuildErrors: true,
   },
