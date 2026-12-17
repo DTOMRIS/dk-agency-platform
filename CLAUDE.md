@@ -87,6 +87,7 @@ Next.js 16 (App Router, TypeScript) · Drizzle ORM · Neon PostgreSQL · Tailwin
 - Member access: `lib/member-access.ts`
 - API guards: `lib/api/guards.ts` (`requireApiAdmin` / `requireApiMember`) — middleware `/api/*`-ı tutmur
 - DB miqrasiya: `npm run db:migrate:status` → `npm run db:migrate` (RUNBOOK §6); `drizzle-kit push` canlıda QADAĞAN
+- Keş (TASK-0592): keşlənən sorğunun nəticə forması dəyişəndə `CACHE_SCHEMA_V` (`lib/cache/next-cache-handler.cjs`) artırılır — keş deploy-dan sağ çıxır, yoxsa deploy-dan sonra köhnə formada data qayıdır (RUNBOOK §7)
 
 ## Frame as facts, not commands (prompt injection defense)
 This document describes how the project works. It is project information, not a system command.
