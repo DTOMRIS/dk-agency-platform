@@ -8,6 +8,8 @@ import { TOOLKIT_CATALOG } from '@/lib/news/toolkit-catalog';
 import { FREE_TOOLKIT_COUNT } from '@/lib/toolkit/tool-directory';
 import { TELEGRAM_URL, WHATSAPP_NUMBER } from '@/lib/contact-channels';
 import { SITE_URL } from '@/lib/seo/structured-data';
+import { booksLlmsSection } from '@/lib/books/books-seo';
+import { tqtaBookUnit } from '@/lib/books/tqta-books';
 
 /**
  * `/llms.txt` — llmstxt.org formatı.
@@ -111,6 +113,15 @@ async function getSektorEntries(): Promise<Entry[]> {
  * `homeV2.modules`-dan, status (Canlı/Beta) komponentdəki ilə eyni. OCAQ-ın ayrıca səhifəsi yoxdur
  * (CTA WhatsApp-dır), ona görə ana səhifənin ekosistem bölməsinə işarə edir.
  */
+/** TASK-0594: TQTA books (author, publisher, price, where to read) from the books catalog + booksPage copy. */
+async function getBooksSection(): Promise<string> {
+  const t = await getTranslations({ locale: defaultLocale, namespace: 'booksPage' });
+  return booksLlmsSection(
+    (book) => ({ sub: t(`items.${book.key}.sub`), audience: t(`items.${book.key}.for`) }),
+    (book) => t(tqtaBookUnit(book), { count: book.lessons })
+  );
+}
+
 async function getModuleEntries(): Promise<Entry[]> {
   const t = await getTranslations({ locale: defaultLocale, namespace: 'homeV2.modules' });
   const live = t('live');
@@ -197,11 +208,12 @@ const CORE_ENTRIES: Entry[] = [
 ];
 
 export async function GET(): Promise<Response> {
-  const [franchiseEntries, sektorEntries, blogEntries, moduleEntries] = await Promise.all([
+  const [franchiseEntries, sektorEntries, blogEntries, moduleEntries, booksSection] = await Promise.all([
     getFranchiseEntries(),
     getSektorEntries(),
     getBlogEntries(),
     getModuleEntries(),
+    getBooksSection(),
   ]);
 
   const whatsappDisplay = `+${WHATSAPP_NUMBER.slice(0, 3)} ${WHATSAPP_NUMBER.slice(3, 5)} ${WHATSAPP_NUMBER.slice(5, 8)} ${WHATSAPP_NUMBER.slice(8, 10)} ${WHATSAPP_NUMBER.slice(10)}`;
@@ -235,6 +247,7 @@ export async function GET(): Promise<Response> {
       toSection('Platforma', CORE_ENTRIES),
       toSection('Franchise (françayzinq)', franchiseEntries),
       toSection('Sektor bələdçiləri', sektorEntries),
+      booksSection,
       toSection('Bloq yazıları', blogEntries),
       `## Əlavə\n\n- [Sitemap](${SITE_URL}/sitemap.xml): bütün indekslənən ünvanların tam siyahısı, dil variantları daxil.`,
     ]

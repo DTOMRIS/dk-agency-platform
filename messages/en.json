@@ -9171,7 +9171,7 @@
         "for": "waiters, commis and people starting on the floor."
       },
       "ozRestoranin": {
-        "sub": "For business owners · 49 chapters",
+        "sub": "For business owners · 50 chapters",
         "for": "people planning to open a café or restaurant, new business owners and investors."
       },
       "markaniCoxalt": {
@@ -9189,6 +9189,19 @@
     "courseCta": "View TQTA courses",
     "teamTitle": "For the whole team",
     "teamBody": "TQTA offers team packages for 10 and 25 people for restaurants and hotels. Confirm the included books and current prices with TQTA.",
-    "teamCta": "View team packages"
+    "teamCta": "View team packages",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "q1": "Who wrote the books?",
+      "a1": "All the books are written by Doğan Tomris and published and sold by TQTA (tqta.az).",
+      "q2": "Is it a printed book?",
+      "a2": "No. The book is read online on tqta.az on phone, tablet and computer, and every lesson has a self-check test.",
+      "q3": "How do I pay?",
+      "a3": "In cash or by bank transfer. You order on WhatsApp and confirm the payment details when ordering.",
+      "q4": "Can I look inside before buying?",
+      "a4": "Yes. Every book has a free sample lesson on tqta.az: use the sample lesson button on its card.",
+      "q5": "Do I pay again for a new edition?",
+      "a5": "No. Once you buy a book, you get all later editions free."
+    }
   }
 }

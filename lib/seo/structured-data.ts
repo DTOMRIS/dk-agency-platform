@@ -8,7 +8,7 @@
 import { normalizeLocale } from '@/i18n/config';
 import { TELEGRAM_URL, WHATSAPP_NUMBER } from '@/lib/contact-channels';
 
-type JsonLd = Record<string, unknown>;
+export type JsonLd = Record<string, unknown>;
 
 export const SITE_URL = 'https://dkagency.com.tr';
 const ORG_NAME = 'DK Agency';

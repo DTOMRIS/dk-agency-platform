@@ -1,3 +1,9 @@
+## 2026-12-18 — TASK-0594: Books page for search and answer engines
+
+- /kitablar had only a title and description: no canonical, no JSON-LD, and no entry in llms.txt.
+- Author and publisher are taken from the tqta.az book pages («Müəllif: Doğan Tomris · Nəşriyyat: TQTA»). No ISBN or year is published there, so none is invented.
+- Book + Offer appear only where the price is fixed; promotion prices (no year) stay a link to tqta.az. The FAQ is visible on the page and mirrored in FAQPage.
+
 ## 2026-12-18 — TASK-0593: Blog reads from the data cache
 
 - Night 17→18.12: Neon still ~900 CU-s/h; after news caching the app queries were mostly blog (detail, guru boxes, counts, slug redirects). The blog repository had no cache.
