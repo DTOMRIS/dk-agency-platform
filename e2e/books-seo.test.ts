@@ -44,9 +44,9 @@ function main() {
     'az has no prefix'
   );
 
-  // 2. Catalog facts re-checked on tqta.az 2026-12-18.
+  // 2. Catalog facts re-checked on tqta.az 2026-12-19 (Bölmə 0 added 6 chapters: 56).
   const oz = TQTA_BOOKS.find((b) => b.key === 'ozRestoranin');
-  assert.equal(oz?.lessons, 50);
+  assert.equal(oz?.lessons, 56);
   assert.equal(tqtaBookUnit(oz!), 'chapters');
 
   // 3. llms.txt block: one line per book, page anchor, author/publisher line.
@@ -67,7 +67,7 @@ function main() {
     const page = messages.booksPage;
     assert.ok(page.faqTitle, `${locale} faqTitle`);
     for (const book of TQTA_BOOKS) {
-      // A count written into the subtitle must match the catalog (it said 49 while tqta.az says 50).
+      // A count written into the subtitle must match the catalog (it once said 49 while tqta.az said 50).
       for (const m of String(page.items?.[book.key]?.sub ?? '').matchAll(/\b(\d{2,3})\b/g)) {
         assert.equal(Number(m[1]), book.lessons, `${locale} ${book.key} subtitle count`);
       }

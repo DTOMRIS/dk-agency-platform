@@ -1,5 +1,6 @@
 /** TASK-0581: catalog checked at https://tqta.az/kitablar on 2026-12-11; TASK-0594 re-checked 2026-12-18 (author,
- * publisher, «Öz kafeni» 50 fəsil).
+ * publisher, «Öz kafeni» 50 fəsil); TASK-0595 2026-12-19: «Öz kafeni» 56 fəsil after Bölmə 0 (6 new chapters)
+ * was published — book, source and tqta.az agree.
  * Management promotions say “31 yanvara qədər” without a year: link to live pricing,
  * rather than inventing an expiry or freezing a temporary offer. Reading stays on TQTA.
  */
@@ -9,7 +10,7 @@ export type TqtaBook = { key: TqtaBookKey; title: string; slug: string; lessons:
   price: number | null; referencePrice?: number; sample: string; cover: string };
 export const TQTA_BOOKS: readonly TqtaBook[] = [
   { key: 'markaniCoxalt', title: 'Markanı çoxalt', slug: 'markani-coxalt', lessons: 52, forOwners: true, price: 99, sample: 'fr-101', cover: '/images/books/markani-coxalt.webp' },
-  { key: 'ozRestoranin', title: 'Öz kafeni və restoranını aç', slug: 'oz-kafeni-ve-restoranini-ac', lessons: 50, forOwners: true, price: 99, sample: 'rk-101', cover: '/images/books/oz-kafeni-ve-restoranini-ac.webp' },
+  { key: 'ozRestoranin', title: 'Öz kafeni və restoranını aç', slug: 'oz-kafeni-ve-restoranini-ac', lessons: 56, forOwners: true, price: 99, sample: 'rk-101', cover: '/images/books/oz-kafeni-ve-restoranini-ac.webp' },
   { key: 'novbeLiderliyi', title: 'Növbə liderliyi', slug: 'novbe-liderliyi', lessons: 22, forOwners: true, price: null, referencePrice: 59, sample: 'nl-01', cover: '/images/books/novbe-liderliyi.webp' },
   { key: 'restoranIdareetmesi', title: 'Restoran idarəetməsi', slug: 'restoran-idareetmesi', lessons: 44, forOwners: true, price: null, referencePrice: 59, sample: 'rm-01', cover: '/images/books/restoran-idareetmesi.webp' },
   { key: 'barista', title: 'Barista', slug: 'barista', lessons: 62, forOwners: false, price: 59, sample: 'ba-001', cover: '/images/books/barista.webp' },
