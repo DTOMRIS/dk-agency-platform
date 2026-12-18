@@ -1,3 +1,9 @@
+## 2026-12-18 — TASK-0593: Blog reads from the data cache
+
+- Night 17→18.12: Neon still ~900 CU-s/h; after news caching the app queries were mostly blog (detail, guru boxes, counts, slug redirects). The blog repository had no cache.
+- Public blog reads now use `unstable_cache` (24 h, tag `public-blog`); all six blog writers clear it. One tag is enough: writes are rare and all go through `lib/db/blog-repository.ts`.
+- The manual static-sync script cannot clear the tag (outside Next): its change shows within 24 h (RUNBOOK §7).
+
 ## 2026-12-12 — TASK-0589: Franchise subpage audit and studio
 
 - Rebuilt Radar, readiness, buyer checklist, ROI and Françbuk in a shared mobile product frame; main franchise design retained.
