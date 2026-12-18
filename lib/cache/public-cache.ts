@@ -35,6 +35,8 @@ export const PUBLIC_CACHE_TAGS = {
   news: 'public-news',
   listings: 'public-listings',
   ads: 'public-ads',
+  /** TASK-0593: every public blog read (lists, counts, detail, slug redirects). Cleared by every blog write. */
+  blog: 'public-blog',
 } as const;
 
 /**

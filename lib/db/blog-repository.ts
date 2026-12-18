@@ -9,6 +9,22 @@ import {
 } from '@/lib/data/blogArticles';
 import { type ContentLocale, localizedField, sanitizeLocale } from '@/lib/utils/locale-fields';
 import { translateText } from '@/lib/ai/translate';
+import { unstable_cache } from 'next/cache';
+import { PUBLIC_CACHE_SECONDS, PUBLIC_CACHE_TAGS, invalidatePublicCache } from '@/lib/cache/public-cache';
+
+/**
+ * TASK-0593: public blog reads are served from the data cache (24 h, tag `public-blog`). Bots crawl blog posts
+ * around the clock and every visit went to Neon (detail + guru boxes, list counts, slug redirect), which kept the
+ * compute awake at night once the news reads were cached (TASK-0590/0592). Blog writes are rare (admin only) and
+ * all of them go through this file, so one tag cleared on every write is enough. Admin reads (drafts, raw rows)
+ * never use the cache. Cached values are JSON: DbBlogPost holds strings, numbers and booleans only.
+ */
+const BLOG_CACHE = { revalidate: PUBLIC_CACHE_SECONDS, tags: [PUBLIC_CACHE_TAGS.blog] };
+
+/** Expire every cached public blog read. Call after any write to blog_posts, guru_boxes or slug_redirects. */
+export function invalidateBlogCache(): void {
+  invalidatePublicCache(PUBLIC_CACHE_TAGS.blog);
+}
 
 /** Generate all slug variants to try — handles dirty slugs, ? suffix, URL encoding */
 function getSlugsToTry(slug: string): string[] {
@@ -153,9 +169,23 @@ function mapDbArticle(
   };
 }
 
+const cachedPublishedBlogPosts = unstable_cache(
+  (category: string | null, limit: number | null, offset: number | null, loc: ContentLocale) =>
+    queryBlogPosts({ category, status: 'published', limit, offset }, loc),
+  ['public-blog:list-v1'],
+  BLOG_CACHE
+);
+
 export async function getBlogPostsFromDb(filters: BlogListFilters = {}, locale?: string) {
   const loc = sanitizeLocale(locale);
+  if (dbAvailable && db && filters.status === 'published') {
+    const num = (v: number | null | undefined) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+    return cachedPublishedBlogPosts(filters.category || null, num(filters.limit), num(filters.offset), loc);
+  }
+  return queryBlogPosts(filters, loc);
+}
 
+async function queryBlogPosts(filters: BlogListFilters, loc: ContentLocale) {
   if (!dbAvailable || !db) {
     const staticArticles = getAllBlogArticles().map(mapStaticArticle);
     const filtered = staticArticles.filter((article) => {
@@ -206,13 +236,25 @@ export async function getBlogPostsFromDb(filters: BlogListFilters = {}, locale?:
   };
 }
 
-export async function getBlogPostDetail(slug: string, locale?: string) {
+const cachedBlogPostDetail = unstable_cache(
+  (slug: string, loc: ContentLocale) => queryBlogPostDetail(slug, loc),
+  ['public-blog:detail-v1'],
+  BLOG_CACHE
+);
+
+export async function getBlogPostDetail(slug: string, locale?: string): Promise<DbBlogPost | null> {
   const loc = sanitizeLocale(locale);
 
   if (!dbAvailable || !db) {
     const article = getBlogArticleBySlug(slug);
     return article ? mapStaticArticle(article) : null;
   }
+  return cachedBlogPostDetail(slug, loc);
+}
+
+/** Published post + guru boxes. A missing slug is cached as null too, so bots probing old URLs stay off the DB. */
+async function queryBlogPostDetail(slug: string, loc: ContentLocale): Promise<DbBlogPost | null> {
+  if (!db) return null;
 
   const slugsToTry = getSlugsToTry(slug);
   // TASK-0577: public detail = published only. A draft (owner review) was readable by anyone with its URL;
@@ -361,6 +403,7 @@ export async function createBlogPostInDb(input: {
     });
   }
 
+  invalidateBlogCache();
   return { slug: post.slug, source: 'db' as const };
 }
 
@@ -433,6 +476,7 @@ export async function updateBlogPostInDb(
     });
   }
 
+  invalidateBlogCache();
   return { slug: input.slug, source: 'db' as const };
 }
 
@@ -450,6 +494,7 @@ export async function archiveBlogPostInDb(slug: string) {
     })
     .where(or(...slugsToTry.map((s) => eq(blogPosts.slug, s))));
 
+  invalidateBlogCache();
   return true;
 }
 
@@ -813,6 +858,7 @@ export async function migrateBlogStructure(apply: boolean): Promise<MigrationRes
     }
   }
 
+  if (apply) invalidateBlogCache();
   return result;
 }
 
@@ -966,6 +1012,8 @@ export async function autoTranslateBlogPost(
       console.error(`[translate] ${row.slug} INCOMPLETE — failed: ${failedFields.join(', ')}`);
     }
 
+    // Runs inside after() for admin jobs; if Next has no request scope there, the 24 h TTL covers it.
+    invalidateBlogCache();
     return result;
   } catch (e) {
     const msg = String(e).slice(0, 300);
@@ -999,6 +1047,7 @@ export async function bulkUpdateBlogStatus(ids: number[], action: BulkBlogAction
   if (action === 'delete') {
     await db.delete(guruBoxes).where(inArray(guruBoxes.blogPostId, ids));
     const result = await db.delete(blogPosts).where(inArray(blogPosts.id, ids));
+    invalidateBlogCache();
     return result.rowCount ?? ids.length;
   }
 
@@ -1011,12 +1060,24 @@ export async function bulkUpdateBlogStatus(ids: number[], action: BulkBlogAction
     .update(blogPosts)
     .set({ status: statusMap[action], updatedAt: new Date() })
     .where(inArray(blogPosts.id, ids));
+  invalidateBlogCache();
   return result.rowCount ?? ids.length;
 }
+
+const cachedSlugRedirect = unstable_cache(
+  (oldSlug: string) => querySlugRedirect(oldSlug),
+  ['public-blog:redirect-v1'],
+  BLOG_CACHE
+);
 
 /** Look up slug redirect — returns new slug if old slug has a redirect */
 export async function getSlugRedirect(oldSlug: string): Promise<string | null> {
   if (!dbAvailable || !db) return null;
+  return cachedSlugRedirect(oldSlug);
+}
+
+async function querySlugRedirect(oldSlug: string): Promise<string | null> {
+  if (!db) return null;
   try {
     const [row] = await db
       .select({ newSlug: slugRedirects.newSlug })
