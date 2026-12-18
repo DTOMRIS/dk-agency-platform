@@ -13,7 +13,7 @@ import { inter } from '@/components/home/v2/font';
 import { Crumbs } from '@/components/inner/InnerParts';
 import s from '@/components/inner/inner.module.css';
 import { whatsappHref, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
-import { TQTA_BOOKS, tqtaBookUrl, tqtaBookSampleUrl } from '@/lib/books/tqta-books';
+import { BOOKS_FAQ_KEYS, TQTA_BOOKS, tqtaBookUnit, tqtaBookUrl, tqtaBookSampleUrl } from '@/lib/books/tqta-books';
 
 export default function BooksPage() {
   const t = useTranslations('booksPage');
@@ -55,7 +55,7 @@ export default function BooksPage() {
               </p>
               <p className="mt-4 flex items-baseline gap-3 text-slate-900">
                 {book.price !== null ? <span className="text-[26px] font-black">{book.price} AZN</span> : <a href={`${tqtaBookUrl(book)}#sifaris`} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-slate-900 underline">{t('currentPrice')}</a>}
-                <span className="text-[14px] text-slate-700">{t(book.key === 'ozRestoranin' || book.key === 'markaniCoxalt' ? 'chapters' : 'lessons', { count: book.lessons })}</span>
+                <span className="text-[14px] text-slate-700">{t(tqtaBookUnit(book), { count: book.lessons })}</span>
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
@@ -92,6 +92,17 @@ export default function BooksPage() {
             ))}
           </ol>
           <p className="mt-5 text-[14px] leading-6 text-slate-700">{t('note')}</p>
+        </section>
+        <section className="mt-10 rounded-[22px] border border-[#E4DCCD] bg-white p-6 sm:p-7" aria-labelledby="books-faq-title" data-testid="books-faq">
+          <h2 id="books-faq-title" className={s.h2}>{t('faqTitle')}</h2>
+          <dl className="mt-4 divide-y divide-[#EFE8DC]">
+            {BOOKS_FAQ_KEYS.map((n) => (
+              <div key={n} className="py-4">
+                <dt className="text-[15.5px] font-bold text-slate-900">{t(`faq.q${n}`)}</dt>
+                <dd className="mt-1 text-[14px] leading-6 text-slate-700">{t(`faq.a${n}`)}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </div>
     </div>

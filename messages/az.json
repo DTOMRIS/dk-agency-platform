@@ -9171,7 +9171,7 @@
         "for": "ofisiant, komi və zalda işə başlayanlar."
       },
       "ozRestoranin": {
-        "sub": "Sahibkar üçün · 49 fəsil",
+        "sub": "Sahibkar üçün · 50 fəsil",
         "for": "kafe və ya restoran açmaq istəyənlər, yeni müəssisə sahibləri və investorlar."
       },
       "markaniCoxalt": {
@@ -9189,6 +9189,19 @@
     "courseCta": "TQTA kurslarına baxın",
     "teamTitle": "Bütün komanda üçün",
     "teamBody": "TQTA restoran və otellər üçün 10 və 25 nəfərlik komanda paketləri təqdim edir. Paketə daxil olan kitabları və cari qiyməti TQTA ilə dəqiqləşdirin.",
-    "teamCta": "Komanda paketlərinə baxın"
+    "teamCta": "Komanda paketlərinə baxın",
+    "faqTitle": "Tez-tez verilən suallar",
+    "faq": {
+      "q1": "Kitabları kim yazıb?",
+      "a1": "Bütün kitabların müəllifi Doğan Tomrisdir, nəşriyyat və satıcı TQTA-dır (tqta.az).",
+      "q2": "Kitab kağız nüsxədirmi?",
+      "a2": "Xeyr. Kitab tqta.az-da onlayn oxunur: telefon, planşet və kompüterdə açılır, hər dərsdə özünüyoxlama testi var.",
+      "q3": "Necə ödəyim?",
+      "a3": "Nağd və ya bank köçürməsi ilə. Sifarişi WhatsApp-da verirsiniz, ödəniş məlumatlarını sifariş zamanı dəqiqləşdirirsiniz.",
+      "q4": "Almadan əvvəl baxa bilərəmmi?",
+      "a4": "Bəli. Hər kitabın pulsuz nümunə dərsi tqta.az-da açıqdır — kartdakı «Nümunə dərs» düyməsinə basın.",
+      "q5": "Yeni nəşr çıxanda yenidən ödəməliyəm?",
+      "a5": "Xeyr. Kitabı bir dəfə alan sonrakı nəşrləri pulsuz alır."
+    }
   }
 }

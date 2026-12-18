@@ -9171,7 +9171,7 @@
         "for": "garson, komi ve salonda işe başlayanlar."
       },
       "ozRestoranin": {
-        "sub": "İşletme sahipleri için · 49 bölüm",
+        "sub": "İşletme sahipleri için · 50 bölüm",
         "for": "kafe veya restoran açmak isteyenler, yeni işletme sahipleri ve yatırımcılar."
       },
       "markaniCoxalt": {
@@ -9189,6 +9189,19 @@
     "courseCta": "TQTA kurslarına bakın",
     "teamTitle": "Bütün ekip için",
     "teamBody": "TQTA restoran ve oteller için 10 ve 25 kişilik ekip paketleri sunar. Dahil olan kitapları ve güncel fiyatı TQTA ile doğrulayın.",
-    "teamCta": "Ekip paketlerine bakın"
+    "teamCta": "Ekip paketlerine bakın",
+    "faqTitle": "Sık sorulan sorular",
+    "faq": {
+      "q1": "Kitapları kim yazdı?",
+      "a1": "Bütün kitapların yazarı Doğan Tomris, yayıncısı ve satıcısı TQTA’dır (tqta.az).",
+      "q2": "Kitap basılı mı?",
+      "a2": "Hayır. Kitap tqta.az’da çevrimiçi okunur: telefonda, tablette ve bilgisayarda açılır; her derste öz değerlendirme testi var.",
+      "q3": "Nasıl öderim?",
+      "a3": "Nakit veya banka havalesi ile. Siparişi WhatsApp’tan verirsiniz, ödeme bilgilerini sipariş sırasında doğrularsınız.",
+      "q4": "Almadan önce bakabilir miyim?",
+      "a4": "Evet. Her kitabın ücretsiz örnek dersi tqta.az’da açık: karttaki örnek ders düğmesine basın.",
+      "q5": "Yeni baskı çıkınca yeniden ödemem gerekir mi?",
+      "a5": "Hayır. Kitabı bir kez alan sonraki baskıları ücretsiz alır."
+    }
   }
 }

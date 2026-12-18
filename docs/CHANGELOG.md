@@ -56,6 +56,14 @@ Butun ehemiyyetli deyisiklikler bu faylda qeyd olunur.
 - `TASK-0593` perf(blog): public blog reads (list, counts, detail + guru boxes, slug redirects) come from the data cache (24 h, tag `public-blog`); every blog write clears it. Bots crawling blog posts kept Neon awake at night after news was cached. Admin reads stay direct. `e2e/blog-cache.test.ts`.
 
 ### Added
+- `TASK-0594` feat(books): /kitablar for search and answer engines. Changes:
+  - JSON-LD: ItemList of Book (author Doğan Tomris, publisher/seller TQTA, EBook, AZN Offer only for a fixed price), FAQPage, breadcrumb;
+  - canonical/hreflang and OG cover;
+  - a visible 5-question FAQ in 4 languages;
+  - a «Kitablar (TQTA)» block in /llms.txt;
+  - «Öz kafeni» 49 → 50 fəsil (tqta.az, 18.12).
+
+  Test: `e2e/books-seo.test.ts`.
 - `TASK-0558` feat(contact): saytdakı WhatsApp düymələri əvvəl «Bizə yazın» formunu açır (ad, telefon, mesaj) — mətn birbaşa sahibin Telegram-ına (tam mətn + «WhatsApp-da yaz» düyməsi), `ADMIN_EMAIL`-ə və `/dashboard/kazan-leads`-ə çatır. Əvvəl yalnız «düyməyə basıldı» bildirişi gəlirdi, ziyarətçi WhatsApp-da «Göndər»ə basmayanda mesaj itirdi. `POST /api/leads/message` (honeypot, 5/saat), «çatdı» yalnız baza və ya Telegram uğurlu olanda; WhatsApp seçimi formun altında qalır. 4 dil. `e2e/message-form.spec.ts` 5/5 (köhnə kodla 5/5 FAIL).
 
 ### Fixed
