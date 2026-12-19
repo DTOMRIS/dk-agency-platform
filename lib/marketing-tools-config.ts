@@ -183,7 +183,7 @@ export const MARKETING_TOOLS: MarketingToolConfig[] = [
     estimatedCostAznPerRun: 0,
   },
 
-  // ── KALFA PILLESI (12 alət, 89 AZN/ay) ───────────────────────────
+  // ── KALFA PILLESI (12 alət, 59 AZN/ay — TASK-0598) ───────────────────────────
 
   {
     slug: 'menyu-analitik',
@@ -474,7 +474,7 @@ export const MARKETING_TOOLS: MarketingToolConfig[] = [
     estimatedCostAznPerRun: 0.0002,
   },
 
-  // ── USTA PILLESI (6 alət: 2 live + 4 planned, 99 AZN/ay) ────────
+  // ── USTA PILLESI (6 alət: 2 live + 4 planned, 59 AZN/ay — TASK-0598) ────────
 
   {
     slug: 'pl-simulyatoru',
@@ -676,8 +676,9 @@ export const MARKETING_TOOLS: MarketingToolConfig[] = [
 // ── AÇILIŞ KAMPANİYASI ─────────────────────────────────────────────
 // Tarixi uzatmaq üçün yalnız endDateISO dəyişdir.
 // active=false edildikdə normal qiymətlər göstərilir.
+// TASK-0598 (owner 19.12): «ücretsiz olmaz» — the «all packages free until 31.12» band is off; real prices show.
 export const LAUNCH_CAMPAIGN = {
-  active: true,
+  active: false,
   endDateISO: '2026-12-31',
 } as const;
 

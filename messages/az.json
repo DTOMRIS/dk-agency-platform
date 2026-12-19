@@ -2028,7 +2028,7 @@
       },
       "gating": {
         "kalfaRequired": "Bu alət KALFA tier üçündür",
-        "upgradeCta": "KALFA-ya yüksəl (89 AZN/ay)"
+        "upgradeCta": "KALFA-ya yüksəl (59 AZN/ay)"
       }
     },
     "complaint-handler": {
@@ -2071,7 +2071,7 @@
       },
       "gating": {
         "kalfaRequired": "Bu alət KALFA tier üçündür",
-        "upgradeCta": "KALFA-ya yüksəl (89 AZN/ay)"
+        "upgradeCta": "KALFA-ya yüksəl (59 AZN/ay)"
       }
     },
     "aqtaChecklist": {
@@ -4042,7 +4042,7 @@
       },
       "kalfa": {
         "name": "KALFA",
-        "price": "89 AZN",
+        "price": "59 AZN",
         "period": "/ ay",
         "description": "Satış, sezon, reklam və əməliyyat qərarlarını data ilə idarə edən kiçik restoranlar üçün.",
         "benefits": [
@@ -4056,7 +4056,7 @@
       },
       "usta": {
         "name": "USTA",
-        "price": "99 AZN",
+        "price": "59 AZN",
         "period": "/ ay",
         "description": "Daha dərin maliyyə, persona və genişlənmə analitikası istəyən komandalar üçün.",
         "benefits": [
@@ -4430,7 +4430,7 @@
       "eyebrow": "Qurucumuzdan",
       "title": "Niyə DK Agency?",
       "founderRole": "Qurucu",
-      "body1": "Azərbaycan və Türkiyədə minlərlə restoran sahibkarı eyni sualları soruşur — food cost niyə yüksəldi, menyu niyə satmır, işçi niyə qalmır. Cavab hər restoranda var, amma vaxt yoxdur, alət yoxdur, ortaq dil yoxdur.",
+      "body1": "Food cost niyə yüksəldi, menyu niyə satmır, işçi niyə qalmır — DK Agency Azərbaycanda və Türkiyədə bu sualları hər gün soruşan minlərlə restoran sahibkarına faydalı olmaq üçün qurulub. Cavab hər restoranda var, amma vaxt yoxdur, alət yoxdur, ortaq dil yoxdur.",
       "body2": "DK Agency bu mətbəxlərin ortaq dilidir. KAZAN suallara cavab verir, Toolkit hesablayır, OCAQ idarə edir. Üçü də bir ustadın əli kimi işləyir — tələsmədən, dəqiq, sənin tərəfində.",
       "body3": "Mən bu işi 40 ildir restoranların içində öyrənirəm — uğursuzluqlar da, qələbələr də. Sənə vəd edirəm: burada satılan alət deyil, sənin mətbəxinin uzantısıdır. — Doğan Tomris, qurucu",
       "ctaPrimary": "KAZAN ilə danış",
