@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { getAlternates } from '@/lib/seo/alternates';
 
 /**
  * Bloq indeksi 'use client'-dir və metadata ixrac edə bilmir — sitemap-da
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   title: 'DK Agency Blog — HoReCa Analiz və Bələdçilər',
   description:
     'HoReCa sektorunda ekspert analizlər, addım-addım bələdçilər və sektor trendləri. Food cost, françayz, menyu mühəndisliyi və AQTA mövzularında yazılar.',
+  alternates: getAlternates('az', '/blog'), // TASK-0597
 };
 
 export default function BlogLayout({ children }: { children: ReactNode }) {

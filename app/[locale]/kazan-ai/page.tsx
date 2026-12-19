@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { normalizeLocale } from '@/i18n/config';
+import { getAlternates } from '@/lib/seo/alternates';
 
 export { default } from '@/app/kazan-ai/page';
 
@@ -16,5 +17,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('title'),
     description: t('description'),
+    alternates: getAlternates(locale, '/kazan-ai'), // TASK-0597
   };
 }

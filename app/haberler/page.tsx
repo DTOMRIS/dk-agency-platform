@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getAlternates } from '@/lib/seo/alternates';
 import { normalizeNewsTopic } from '@/lib/news/topics';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -43,10 +44,15 @@ const SWATCH: Record<Exclude<NewsCategoryKey, 'all'>, string> = {
   technology: '#3B82F6',
 };
 
-export const metadata: Metadata = {
-  title: 'Sektor Nəbzi — HoReCa xəbərləri | DK Agency',
-  description: 'Azərbaycandan və dünyadan seçilmiş HoReCa xəbərləri — qısa xülasə və mənbə ilə, hər gün yenilənir.',
-};
+/** TASK-0597: generateMetadata (was a static object) so /ru|en|tr/haberler get their own canonical + hreflang set. */
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = normalizeLocale(await getLocale());
+  return {
+    title: 'Sektor Nəbzi — HoReCa xəbərləri | DK Agency',
+    description: 'Azərbaycandan və dünyadan seçilmiş HoReCa xəbərləri — qısa xülasə və mənbə ilə, hər gün yenilənir.',
+    alternates: getAlternates(locale, '/haberler'),
+  };
+}
 
 export default async function HaberlerPage({
   searchParams,

@@ -296,7 +296,7 @@
       "caption": "Temsili görsel"
     },
     "operations": {
-      "kazan": "KAZAN YZ ile görüş",
+      "kazan": "KAZAN AI ile görüş",
       "demo": "OCAQ demosu iste",
       "demoMessage": "Merhaba, restoranım için OCAQ günlük kontrol demosu istiyorum.",
       "title": "Şube açıldıktan sonra",
@@ -4086,7 +4086,7 @@
           "answer": "KALFA ve USTA için WhatsApp düğmesine basın, ekip size aktivasyon adımlarını gönderecek."
         },
         {
-          "question": "Tier değiştirebilir miyim?",
+          "question": "Paketi değiştirebilir miyim?",
           "answer": "Evet. Restoranınız büyüdükçe paketi yükseltmek veya uyarlamak mümkündür."
         },
         {
@@ -4130,7 +4130,11 @@
       "sosial-medya-plan": "Sosyal Medya Planı",
       "audit-robotu": "Audit Robotu",
       "trend-analitigi": "Trend Analitiği",
-      "lokasyon-secme": "Lokasyon Seçimi"
+      "lokasyon-secme": "Lokasyon Seçimi",
+      "qonaq-anketi": "Misafir anketi",
+      "franchbook-generator": "AI franchise el kitabı",
+      "personel-planlayici": "Personel planlayıcı",
+      "metbex-istasyon": "Mutfak istasyonları"
     }
   },
   "registrationGate": {
@@ -4189,7 +4193,7 @@
       }
     },
     "sales": {
-      "heading": "Satış katmanı",
+      "heading": "Ölçümden sisteme",
       "body": "KAZAN AI problemi ölçmeye yardımcı olur. Sistem kurmak, audit yapmak ve sonucu gerçek kara çevirmek için sonraki adım danışmanlıktır.",
       "cta": "DK Agency ile görüş"
     },
