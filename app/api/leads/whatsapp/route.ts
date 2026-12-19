@@ -2,6 +2,7 @@ import { NextRequest, NextResponse, after } from 'next/server';
 import { createHash, randomInt } from 'node:crypto';
 import { WHATSAPP_NUMBER } from '@/lib/contact-channels';
 import { isBotUserAgent, isOwnSiteClick } from '@/lib/leads/ref-code';
+import { hasHumanSignal } from '@/lib/leads/human-signal';
 import { checkRateLimit, getClientIp, RATE_LIMITS } from '@/lib/utils/rate-limit';
 import { db } from '@/lib/db';
 import { leads } from '@/lib/db/schema';
@@ -71,9 +72,12 @@ export function GET(req: NextRequest) {
   // 20 clicks/hour from one IP are not counted and do not ping the owner. TASK-0591: only a click on one of
   // our own pages is counted — crawlers that request the URL directly get the redirect and nothing is written
   // (no `leads` row, so the database is not woken at night).
+  // TASK-0600: and only when the site's message form saw a person on the page (`hs=1`, lib/leads/human-signal) —
+  // headless browsers that click every WhatsApp link seconds after load are redirected but not counted.
   const counted =
     !isBotUserAgent(req.headers.get('user-agent')) &&
     isOwnSiteClick(req.headers) &&
+    hasHumanSignal(req.nextUrl.searchParams) &&
     checkRateLimit(`lead-click:${getClientIp(req)}`, RATE_LIMITS.leadClick).success;
   if (counted) {
     const leadAttr = readAttribution(req);
