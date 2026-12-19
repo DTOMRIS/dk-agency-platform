@@ -11,11 +11,13 @@
 
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { whatsappHref as contactHref, WHATSAPP_LINK_REL } from '@/lib/contact-channels';
 import { captureContext } from '@/lib/contact/capture';
+import { looksHuman, withHumanSignal } from '@/lib/leads/human-signal';
+import { interactionStats, startInteractionTracking } from '@/lib/leads/interaction-tracker';
 import {
   isSiteWhatsappHref,
   MESSAGE_FORM_EVENT,
@@ -50,9 +52,21 @@ export default function MessageFormModal() {
   const [errorKey, setErrorKey] = useState<ErrorKey | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  /** TASK-0600: when the form opened (performance.now()), for the human-click signal on the WhatsApp link. */
+  const openedAtRef = useRef(0);
+
+  useEffect(() => {
+    startInteractionTracking();
+  }, []);
+
+  /** TASK-0600: the redirect counts the click only with `hs=1` — added here when the page saw a person. */
+  const markWhatsappClick = useCallback((event: ReactMouseEvent<HTMLAnchorElement>) => {
+    event.currentTarget.href = withHumanSignal(whatsappHref, looksHuman(interactionStats(openedAtRef.current)));
+  }, [whatsappHref]);
 
   const show = useCallback((href: string, context?: ContactContext) => {
     if (sendingRef.current) return;
+    openedAtRef.current = typeof performance === 'undefined' ? 0 : performance.now();
     setWhatsappHref(href);
     contextRef.current = context;
     setMessage(context?.messages.filter(x => x.role === 'user').at(-1)?.content || prefillFromWhatsappHref(href));
@@ -193,7 +207,7 @@ export default function MessageFormModal() {
               {t('successTitle')}
             </h2>
             <p className="mt-2 text-[15px] text-slate-700">{t('successBody')}</p>
-            <a href={whatsappHref} target="_blank" rel={WHATSAPP_LINK_REL} {...{ [MESSAGE_FORM_SKIP_ATTR]: '' }}
+            <a href={whatsappHref} target="_blank" rel={WHATSAPP_LINK_REL} {...{ [MESSAGE_FORM_SKIP_ATTR]: '' }} onClick={markWhatsappClick}
               className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl border border-emerald-700 px-5 font-semibold text-emerald-800">{t('whatsappLink')}</a>
             <button
               type="button"
@@ -308,7 +322,10 @@ export default function MessageFormModal() {
                 rel={WHATSAPP_LINK_REL}
                 {...{ [MESSAGE_FORM_SKIP_ATTR]: '' }}
                 data-testid="message-form-whatsapp"
-                onClick={() => setOpen(false)}
+                onClick={(event) => {
+                  markWhatsappClick(event);
+                  setOpen(false);
+                }}
                 className="font-semibold text-emerald-700 underline-offset-2 hover:underline"
               >
                 {t('whatsappLink')}

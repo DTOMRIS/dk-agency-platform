@@ -1,3 +1,9 @@
+## 2026-12-19 — TASK-0600: WhatsApp clicks need a person
+- Owner: «sen karar ver» (WA bots first, then page weight). Neon 18–19.12: 40 `wa_redirect` rows in 30 h, many in same-minute groups from one IP (4 at 06:52, one with `source_url` = a `/_next/static/chunks/*.js` file), Chrome 114/131–136. They pass TASK-0591 (`Sec-Fetch-Site: same-origin`) because they really load our page and click.
+- Every public WhatsApp link opens MessageFormModal first (TASK-0558); the redirect is reached only from its two links. On click the modal computes `looksHuman` from passive counters (pointer moves, scroll, touch, key) + time on page / in form, and adds `hs=1`. The route counts only with it. Redirect itself unchanged for everyone.
+- Puppeteer/Playwright `click()` moves the mouse once → 1 pointermove; the rule needs ≥ 5 (or any touch/scroll/key). A determined bot can still pass — this removes the click-everything crawlers.
+- Trade-off: clicks without JS, and the logged-in /b2b-panel/destek link (no modal), are redirected but not counted.
+
 ## 2026-12-19 — TASK-0599: blog drafts behind admin
 - Owner: «kalan işleri yap». Open since TASK-0593 (18.12): `GET /api/blog` passed `status` straight to the query, no auth.
 - Fix: any status other than `published` → `requireApiAdmin()` before the DB query. Callers: only `app/dashboard/blog/page.tsx` (`status=all`, admin layout). Public detail (`queryBlogPostDetail`) is already published-only.
