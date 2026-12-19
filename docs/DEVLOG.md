@@ -1,3 +1,10 @@
+## 2026-12-19 — TASK-0601: page weight (messages per segment)
+- Owner approved the plan («başla paşam»). Live: `/` 498 KB (144 gzip), `/ru` 661 KB; the messages JSON was most of it (az 383 KB, every namespace on every page).
+- `lib/i18n/client-messages.ts`: SEGMENT_NAMESPACES (9 segments) + SERVER_ONLY; `globalClientMessages` (WeakMap-cached, so app/layout and [locale]/layout pass one object). `components/i18n/SegmentMessages` (server) + `MergeMessages` (client — a nested IntlProvider replaces messages, use-intl react.js, so it merges parent + extra).
+- New layouts (wrap only): tanitim, franchise, ilan-ver, ilanlar, sektor (AZ mirror + [locale]), [locale]/admin. Existing: toolkit, marketinq, b2b-panel wrapped. app/layout.tsx + [locale]/layout.tsx (protected; plan approved) use the global subset.
+- Proof: static import-graph test (+ negative control: removing `toolkit` from its segment fails it); 552-request crawl as local test admin (JWT_SECRET env only, no .env), 0 MISSING_MESSAGE; Chromium hydration on 19 pages, 0 errors/raw keys.
+- Found: `/ru|en|tr/sektor/*` return 500 on live too (sitemap lists them) — separate task. Local DB-less build: news/blog bodies are empty, so the live drop on /haberler will be smaller than measured here.
+
 ## 2026-12-19 — TASK-0602: localized sektor pages 500
 - Found while crawling for TASK-0601: live `/ru/sektor/otel`, `/en/sektor/kafe` → 500; `/sektor/otel` 200. `next dev` renders /ru fine → production-only (static generation).
 - `app/[locale]/sektor/[slug]/page.tsx` was the only page with `generateStaticParams` (slug only). Removed; unknown slugs still `notFound()`.

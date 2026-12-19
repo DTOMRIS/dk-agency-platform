@@ -4,6 +4,7 @@ import { getLocale, getMessages } from 'next-intl/server';
 import './globals.css';
 import PublicChrome from '@/components/layout/PublicChrome';
 import { inter } from '@/components/home/v2/font';
+import { globalClientMessages } from '@/lib/i18n/client-messages';
 
 // TASK-0533: one typeface site-wide — Inter (latin, latin-ext for ə/ğ/ş, cyrillic) as --font-sans; headings that
 // used Playfair (--font-display) now use it too (globals.css). Was DM Sans + Playfair + Inter (−92 KB per page).
@@ -32,7 +33,8 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
-  const messages = await getMessages({ locale });
+  // TASK-0601: only the namespaces every page needs; route segments add theirs (components/i18n/SegmentMessages).
+  const messages = globalClientMessages(await getMessages({ locale }));
 
   return (
     <html lang={locale} className={inter.variable}>

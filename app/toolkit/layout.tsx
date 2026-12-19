@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { getAlternates } from '@/lib/seo/alternates';
+import SegmentMessages from '@/components/i18n/SegmentMessages';
 
 /**
  * Bu route-un page.tsx-i 'use client'-dir və metadata ixrac edə bilmir.
@@ -16,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function ToolkitLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <SegmentMessages segment="toolkit">{children}</SegmentMessages>; // TASK-0601
 }
