@@ -1,3 +1,7 @@
+## 2026-12-19 — TASK-0602: localized sektor pages 500
+- Found while crawling for TASK-0601: live `/ru/sektor/otel`, `/en/sektor/kafe` → 500; `/sektor/otel` 200. `next dev` renders /ru fine → production-only (static generation).
+- `app/[locale]/sektor/[slug]/page.tsx` was the only page with `generateStaticParams` (slug only). Removed; unknown slugs still `notFound()`.
+
 ## 2026-12-19 — TASK-0600: WhatsApp clicks need a person
 - Owner: «sen karar ver» (WA bots first, then page weight). Neon 18–19.12: 40 `wa_redirect` rows in 30 h, many in same-minute groups from one IP (4 at 06:52, one with `source_url` = a `/_next/static/chunks/*.js` file), Chrome 114/131–136. They pass TASK-0591 (`Sec-Fetch-Site: same-origin`) because they really load our page and click.
 - Every public WhatsApp link opens MessageFormModal first (TASK-0558); the redirect is reached only from its two links. On click the modal computes `looksHuman` from passive counters (pointer moves, scroll, touch, key) + time on page / in form, and adds `hs=1`. The route counts only with it. Redirect itself unchanged for everyone.
