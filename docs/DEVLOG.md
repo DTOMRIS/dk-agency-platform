@@ -1,3 +1,9 @@
+## 2026-12-19 — TASK-0597: Site hygiene from the live audit
+- Owner: «evet başla» after the 19.12 live audit (Sonnet agent, verified by hand: raw keys on /pricing, no hreflang on home, `no-store`, 450–660 KB HTML).
+- Raw keys: `PricingPage` asks `pricing.toolNames.<slug>` for every tool; 4 newer tools (qonaq-anketi, franchbook-generator, personel-planlayici, metbex-istasyon) had no entry. Names reuse the tools' own titles in each language.
+- hreflang: the locale layout gives only `canonical: './'`; root mirrors (AZ, L-038) had static metadata without alternates. Added `getAlternates` to both sides of home, toolkit, blog, haqqimizda, haberler (static → generateMetadata via getLocale), pricing, kazan-ai.
+- Not changed: /qiymet (noindex placeholder, TASK-0474) vs /pricing price conflict — owner decision; unsupported home claims («10+ filiallı», «minlərlə») — owner decision; HTML size / `no-store` — separate task.
+
 ## 2026-12-19 — TASK-0596: News lists 24 h, no news collection at night
 - Owner (19.12): «aç» after the night 18→19.12 measurement. Neon still ~900 CU-s every hour, 12 short suspends (~20 min in 7 h). Blog cache works (67 `public-blog` entries on Hostinger).
 - Night DB work: 19 headless WhatsApp clicks (lead + `web_conversion_events` each), `news-collect` cron every 2 h (30 raw rows), and hourly expiry of the news lists — the first bot visit after expiry re-reads them.

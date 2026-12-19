@@ -296,7 +296,7 @@
       "caption": "Təmsili vizual"
     },
     "operations": {
-      "kazan": "KAZAN YZ ilə məsləhətləş",
+      "kazan": "KAZAN AI ilə məsləhətləş",
       "demo": "OCAQ demosu istəyirəm",
       "demoMessage": "Salam, restoranım üçün OCAQ gündəlik nəzarət demosu istəyirəm.",
       "title": "Filial açıldıqdan sonra",
@@ -4086,7 +4086,7 @@
           "answer": "KALFA və USTA üçün WhatsApp düyməsinə basın, komanda sizə aktivləşdirmə addımlarını göndərəcək."
         },
         {
-          "question": "Tier dəyişə bilərəmmi?",
+          "question": "Paketi dəyişə bilərəmmi?",
           "answer": "Bəli. Restoranınız böyüdükcə paketi yüksəltmək və ya uyğunlaşdırmaq mümkündür."
         },
         {
@@ -4130,7 +4130,11 @@
       "sosial-medya-plan": "Sosial Medya Plan",
       "audit-robotu": "Audit Robotu",
       "trend-analitigi": "Trend Analitigi",
-      "lokasyon-secme": "Lokasyon Seçmə"
+      "lokasyon-secme": "Lokasyon Seçmə",
+      "qonaq-anketi": "Qonaq anketi",
+      "franchbook-generator": "AI Françbuk",
+      "personel-planlayici": "İşçi planlayıcısı",
+      "metbex-istasyon": "Mətbəx stansiyaları"
     }
   },
   "registrationGate": {
@@ -4154,7 +4158,7 @@
     },
     "hero": {
       "badge": "KAZAN AI Beta",
-      "title": "KAZAN AI — Restoranının AI danışmanı",
+      "title": "KAZAN AI — Restoranının AI məsləhətçisi",
       "intro": "KAZAN AI food cost, P&L, AQTA, delivery və açılış qərarlarını tək cavabla deyil, növbəti düzgün addımla verir."
     },
     "chat": {
@@ -4189,8 +4193,8 @@
       }
     },
     "sales": {
-      "heading": "Satış layer",
-      "body": "KAZAN AI problemi ölçməyə kömək edir. Sistem qurmaq, audit etmək və nəticəni real mənfəətə çevirmək üçün növbəti addım danışmanlıqdır.",
+      "heading": "Ölçmədən sistemə",
+      "body": "KAZAN AI problemi ölçməyə kömək edir. Sistem qurmaq, audit etmək və nəticəni real mənfəətə çevirmək üçün növbəti addım məsləhət xidmətidir.",
       "cta": "DK Agency ilə görüş"
     },
     "contextGreeting": {

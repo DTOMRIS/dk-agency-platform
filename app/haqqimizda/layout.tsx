@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { getAlternates } from '@/lib/seo/alternates';
 import AboutJsonLd from '@/components/seo/AboutJsonLd';
 
 /**
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   title: 'Haqqımızda — DK Agency və Doğan Tomris',
   description:
     'DK Agency Azərbaycanın ilk AI dəstəkli HoReCa B2B platformasıdır. 2010-dan bəri, 40 illik sektor təcrübəsi ilə: food cost, P&L, françayz tərəfdaşlığı və sektor məsləhəti.',
+  alternates: getAlternates('az', '/haqqimizda'), // TASK-0597
 };
 
 export default function HaqqimizdaLayout({ children }: { children: ReactNode }) {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { getAlternates } from '@/lib/seo/alternates';
 
 /**
  * Bu route-un page.tsx-i 'use client'-dir və metadata ixrac edə bilmir.
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   title: 'DK Agency Toolkit — HoReCa üçün Pulsuz Alətlər',
   description:
     'Restoranını idarə etmək üçün pulsuz alətlər. Food cost, P&L, başabaş, menyu matrisi və açılış checklisti — hamısı bir yerdə.',
+  alternates: getAlternates('az', '/toolkit'), // TASK-0597
 };
 
 export default function ToolkitLayout({ children }: { children: ReactNode }) {

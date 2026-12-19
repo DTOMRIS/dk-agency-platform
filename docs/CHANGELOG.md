@@ -53,6 +53,7 @@ Butun ehemiyyetli deyisiklikler bu faylda qeyd olunur.
 ## [Unreleased]
 
 ### Fixed
+- `TASK-0597` fix(site): live-audit hygiene. /pricing showed raw keys (`pricing.toolNames.metbex-istasyon` and 3 more) — names added in 4 languages. Home, /toolkit, /blog, /haberler, /pricing, /kazan-ai and /haqqimizda now declare the full hreflang set (AZ root mirror and /ru|en|tr). AZ leftovers fixed: «AI danışmanı» → «AI məsləhətçisi», «Satış layer», «Tier», «KAZAN YZ» (TR too). `e2e/site-hygiene.test.ts`.
 - `TASK-0595` fix(books): «Öz kafeni və restoranını aç» 50 → **56 fəsil**. Bölmə 0 added 6 chapters on 19.12; the book, its source and tqta.az now all say 56. Catalog, 4-language subtitle and test updated.
 
 ### Changed

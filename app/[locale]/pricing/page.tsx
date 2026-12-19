@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { PricingPage } from '@/components/pricing/PricingPage';
 import { normalizeLocale } from '@/i18n/config';
+import { getAlternates } from '@/lib/seo/alternates';
 import PageBack from '@/components/inner/PageBack';
 
 type Props = {
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: t('title'),
     description: t('subtitle'),
+    alternates: getAlternates(locale, '/pricing'), // TASK-0597
   };
 }
 

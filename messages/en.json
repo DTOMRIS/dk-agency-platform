@@ -4086,7 +4086,7 @@
           "answer": "For KALFA and USTA, use the WhatsApp button and the team will send activation steps."
         },
         {
-          "question": "Can I change tiers?",
+          "question": "Can I change plans?",
           "answer": "Yes. As your restaurant grows, the package can be upgraded or adjusted."
         },
         {
@@ -4130,7 +4130,11 @@
       "sosial-medya-plan": "Social Media Plan",
       "audit-robotu": "Audit Robot",
       "trend-analitigi": "Trend Analytics",
-      "lokasyon-secme": "Location Selection"
+      "lokasyon-secme": "Location Selection",
+      "qonaq-anketi": "Guest survey",
+      "franchbook-generator": "AI franchise manual",
+      "personel-planlayici": "Staff planner",
+      "metbex-istasyon": "Kitchen stations"
     }
   },
   "registrationGate": {
@@ -4189,7 +4193,7 @@
       }
     },
     "sales": {
-      "heading": "Sales layer",
+      "heading": "From measuring to a system",
       "body": "KAZAN AI helps you measure the problem. To build the system, run an audit, and turn the result into real profit, the next step is consulting.",
       "cta": "Meet DK Agency"
     },
