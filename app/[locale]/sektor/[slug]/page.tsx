@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import SektorLanding from '@/components/sektor/SektorLanding';
-import { getSektorConfig, VALID_SEKTOR_SLUGS } from '@/lib/data/sektorConfigs';
+import { getSektorConfig } from '@/lib/data/sektorConfigs';
 import PageBack from '@/components/inner/PageBack';
 
 // Only `slug` is read from params — the locale comes from `getLocale()` so this
@@ -13,9 +13,10 @@ interface SektorPageParams {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return VALID_SEKTOR_SLUGS.map((slug) => ({ slug }));
-}
+// TASK-0602: no generateStaticParams. It listed only `slug`, so /ru|en|tr/sektor/* were rendered on demand
+// as static (ISR) pages; getLocale() reads the request (next-intl header) and that render failed with a 500
+// on the live site, while the AZ mirror was prerendered at build. Like every other page, it renders per
+// request now — four slugs, no database. Unknown slugs still go to notFound().
 
 export async function generateMetadata({ params }: SektorPageParams): Promise<Metadata> {
   const { slug } = await params;

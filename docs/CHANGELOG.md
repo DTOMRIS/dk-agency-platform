@@ -53,6 +53,9 @@ Butun ehemiyyetli deyisiklikler bu faylda qeyd olunur.
 ## [Unreleased]
 
 ### Fixed
+- `TASK-0602` fix(sektor): `/ru|en|tr/sektor/*` (12 URLs in the sitemap) returned 500 on the live site. The page had `generateStaticParams` with only `slug`, so localized URLs were rendered on demand as static pages while `getLocale()` reads the request. Now per-request like every other page. `e2e/sektor-locale.test.ts`.
+
+### Fixed
 - `TASK-0600` fix(leads): WhatsApp clicks are counted only when the message form saw a person on the page (≥ 4 s on the page, ≥ 1.2 s in the form, and a touch, key, scroll or ≥ 5 pointer moves) — the form adds `hs=1` to the redirect link. Headless browsers that click every WhatsApp link (18–19.12: ~19 rows a night, the last Neon waker) are still redirected but not written. `lib/leads/human-signal.ts`, `e2e/wa-human-signal.test.ts`.
 - `TASK-0599` fix(security): `GET /api/blog?status=draft|archived|all` now needs an admin session (401/403); before, anyone got unpublished posts in full. Public reads (`status=published`, default) unchanged; the dashboard list already runs as admin. All 6 blog API routes checked. `e2e/blog-api-auth.test.ts`.
 - `TASK-0598` fix(pricing): KALFA 89 → **59 AZN / ay**, USTA 99 → **59 AZN / ay** (owner 19.12, also the two «upgrade» buttons, 4 languages). The «31 dekabra qədər bütün paketlər pulsuz» band is off (`LAUNCH_CAMPAIGN.active = false`; it was display-only, access rules unchanged). Founder note: «minlərlə restoran sahibkarı eyni sualları soruşur» → DK is built to be useful to thousands of owners who ask these questions. `e2e/pricing-kalfa.test.ts`.
