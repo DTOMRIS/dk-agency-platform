@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { defaultLocale, isLocale, normalizeLocale, withLocale } from '@/i18n/config';
 import { routing } from '@/i18n/routing';
 import YandexMetricaInit from '@/components/YandexMetricaInit';
+import { globalClientMessages } from '@/lib/i18n/client-messages';
 // PublicChrome is in root layout — [locale] only provides locale-scoped messages
 
 type Props = {
@@ -79,7 +80,8 @@ export default async function LocaleLayout({ children, params }: Props) {
     notFound();
   }
 
-  const messages = await getMessages();
+  // TASK-0601: same global subset as app/layout.tsx (same object for the request, sent once).
+  const messages = globalClientMessages(await getMessages());
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>

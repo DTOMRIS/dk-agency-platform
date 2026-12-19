@@ -9,6 +9,7 @@ import { inter } from '@/components/home/v2/font';
 import OnboardingModal from '@/components/onboarding/OnboardingModal';
 import PanelBackBar from '@/components/panel/PanelBackBar';
 import { getServerMemberSession } from '@/lib/members/server-session';
+import SegmentMessages from '@/components/i18n/SegmentMessages';
 
 export const metadata = {
   title: 'B2B Portal | DK Agency',
@@ -30,6 +31,8 @@ export default async function B2BPanelLayout({
     // TASK-0524 (owner 10.10: «üst bar naviqasiya fərqlidir, toparlamaq lazım»): the site's v2 header on
     // desktop, so the portal and the public pages share one top bar; the sidebar sits sticky under it.
     // Phones keep the portal's own bar (one menu button, not two). Cream v2 surface + Inter.
+    // TASK-0601: panel namespaces (marketinq tools, listings, invoices …) are added for this segment only.
+    <SegmentMessages segment="b2b-panel">
     <div className={`${inter.className} min-h-screen bg-[#F6F1E9]`}>
       <div className="sticky top-0 z-50 hidden lg:block">
         <Header />
@@ -44,5 +47,6 @@ export default async function B2BPanelLayout({
       </div>
       <OnboardingModal />
     </div>
+    </SegmentMessages>
   );
 }

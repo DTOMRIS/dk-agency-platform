@@ -52,6 +52,9 @@ Butun ehemiyyetli deyisiklikler bu faylda qeyd olunur.
 
 ## [Unreleased]
 
+### Performance
+- `TASK-0601` perf(i18n): pages no longer embed the whole messages file. Root layouts send only the namespaces every page needs (108 of 371 KB, az); toolkit, tanitim, franchise, marketinq, b2b-panel, ilan-ver, ilanlar, sektor and admin add their own through `<SegmentMessages>`; server-only namespaces are never sent. Built app: `/` 215 KB / 59 KB gzip (live 498 / 144), `/ru` 271 / 67 (661 / 169). 552 requests over 138 templates × 4 languages: 0 `MISSING_MESSAGE`; 19 pages in Chromium: 0 errors, 0 raw keys. `e2e/client-messages.test.ts` walks the import graph (fails if a segment loses a namespace).
+
 ### Fixed
 - `TASK-0602` fix(sektor): `/ru|en|tr/sektor/*` (12 URLs in the sitemap) returned 500 on the live site. The page had `generateStaticParams` with only `slug`, so localized URLs were rendered on demand as static pages while `getLocale()` reads the request. Now per-request like every other page. `e2e/sektor-locale.test.ts`.
 
