@@ -1,3 +1,10 @@
+## 2026-12-19 — TASK-0596: News lists 24 h, no news collection at night
+- Owner (19.12): «aç» after the night 18→19.12 measurement. Neon still ~900 CU-s every hour, 12 short suspends (~20 min in 7 h). Blog cache works (67 `public-blog` entries on Hostinger).
+- Night DB work: 19 headless WhatsApp clicks (lead + `web_conversion_events` each), `news-collect` cron every 2 h (30 raw rows), and hourly expiry of the news lists — the first bot visit after expiry re-reads them.
+- `NEWS_LIST_CACHE_SECONDS` = `PUBLIC_CACHE_SECONDS` (24 h). The 1 h from TASK-0590 covered direct SQL edits outside Next; every app write goes through `newsRepository`, which clears the tag (admin API and Telegram buttons share `lib/news/approve.ts`). Cron ingest/synthesis only write `fetched`/`translated` rows. No cached list filters by the current time. Cached result shape unchanged → no `CACHE_SCHEMA_V` bump.
+- Hostinger cron (owner OK): `news-collect` `30 */2 * * *` → `30 8-23/2 * * *` (server clock = Baku). New job created first, old one deleted.
+- Not in this task: headless WA clicks (TASK-0591 follow-up), `/api/blog?status=draft` leak.
+
 ## 2026-12-18 — TASK-0594: Books page for search and answer engines
 
 - /kitablar had only a title and description: no canonical, no JSON-LD, and no entry in llms.txt.

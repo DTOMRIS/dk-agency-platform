@@ -24,11 +24,15 @@ import { revalidateTag } from 'next/cache';
 export const PUBLIC_CACHE_SECONDS = 86_400;
 
 /**
- * TASK-0590: news lists (lists, showcase, headline, stats, published index) live 1 h; news detail never expires by
- * time (`revalidate: false`) and is cleared only by its own tag — see invalidateNewsCaches. TASK-0592: related news
- * is filtered from the published index, so it has no entry of its own.
+ * TASK-0590: news lists (lists, showcase, headline, stats, published index); news detail never expires by time
+ * (`revalidate: false`) and is cleared only by its own tag — see invalidateNewsCaches. TASK-0592: related news is
+ * filtered from the published index, so it has no entry of its own.
+ * TASK-0596: 24 h (was 1 h). Every approve / edit / reject / delete goes through newsRepository, which clears the tag
+ * at once (admin panel and Telegram buttons alike), so the 1 h only made the first bot visit after expiry wake Neon
+ * once an hour, all night (night 18→19.12: ~900 CU-s every hour). No cached list filters by the current time.
+ * A direct SQL edit outside Next now shows within 24 h, as for blog / listings / ads.
  */
-export const NEWS_LIST_CACHE_SECONDS = 3_600;
+export const NEWS_LIST_CACHE_SECONDS = PUBLIC_CACHE_SECONDS;
 
 export const PUBLIC_CACHE_TAGS = {
   /** News lists + the published index (slugs + related cards, 1 h). Cleared on every change to a published article. */

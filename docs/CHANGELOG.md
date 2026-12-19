@@ -56,6 +56,7 @@ Butun ehemiyyetli deyisiklikler bu faylda qeyd olunur.
 - `TASK-0595` fix(books): «Öz kafeni və restoranını aç» 50 → **56 fəsil**. Bölmə 0 added 6 chapters on 19.12; the book, its source and tqta.az now all say 56. Catalog, 4-language subtitle and test updated.
 
 ### Changed
+- `TASK-0596` perf(news): news lists, showcase, headline, stats and the published index live 24 h (was 1 h). Every approve / edit / reject / delete already clears the `public-news` tag at once, so the 1 h only woke Neon once an hour all night. `e2e/news-cache-ttl.test.ts` pins the TTL and checks that every news writer clears the tag. Hostinger cron `news-collect` no longer runs at night (now `30 8-23/2`, Baku).
 - `TASK-0593` perf(blog): public blog reads (list, counts, detail + guru boxes, slug redirects) come from the data cache (24 h, tag `public-blog`); every blog write clears it. Bots crawling blog posts kept Neon awake at night after news was cached. Admin reads stay direct. `e2e/blog-cache.test.ts`.
 
 ### Added
