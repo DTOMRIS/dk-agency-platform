@@ -1,3 +1,8 @@
+## 2026-12-19 — TASK-0599: blog drafts behind admin
+- Owner: «kalan işleri yap». Open since TASK-0593 (18.12): `GET /api/blog` passed `status` straight to the query, no auth.
+- Fix: any status other than `published` → `requireApiAdmin()` before the DB query. Callers: only `app/dashboard/blog/page.tsx` (`status=all`, admin layout). Public detail (`queryBlogPostDetail`) is already published-only.
+- Other blog routes: bulk, translate (GET+POST), translate/all, migrate-structure, [slug] PATCH/DELETE — all guarded already.
+
 ## 2026-12-19 — TASK-0598: KALFA 59 AZN, no free band
 - Owner: «kalfa 89 nedir abim? olmaz ücretsiz olmaz» → «59 manat olsun». «10+ filiallı OCAQ» is true (kept); «minlərlə restoran sahibkarı» → «üçün faydalı» wording.
 - `LAUNCH_CAMPAIGN` only switches the /pricing band and the «Hazırda Pulsuz» price label (`isLaunchActive` is not used by gating) — turning it off grants or removes no access.
