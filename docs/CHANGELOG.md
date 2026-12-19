@@ -52,6 +52,9 @@ Butun ehemiyyetli deyisiklikler bu faylda qeyd olunur.
 
 ## [Unreleased]
 
+### Fixed
+- `TASK-0595` fix(books): «Öz kafeni və restoranını aç» 50 → **56 fəsil**. Bölmə 0 added 6 chapters on 19.12; the book, its source and tqta.az now all say 56. Catalog, 4-language subtitle and test updated.
+
 ### Changed
 - `TASK-0593` perf(blog): public blog reads (list, counts, detail + guru boxes, slug redirects) come from the data cache (24 h, tag `public-blog`); every blog write clears it. Bots crawling blog posts kept Neon awake at night after news was cached. Admin reads stay direct. `e2e/blog-cache.test.ts`.
 
