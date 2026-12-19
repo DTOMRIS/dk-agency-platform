@@ -2,11 +2,18 @@ import { NextRequest, NextResponse, after } from 'next/server';
 import { getBlogPostsFromDb, createBlogPostInDb } from '@/lib/db/blog-repository';
 import { startTranslationJob } from '@/lib/blog/translationJobs';
 import { getServerMemberSession } from '@/lib/members/server-session';
+import { requireApiAdmin } from '@/lib/api/guards';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const category = searchParams.get('category');
   const status = searchParams.get('status') || 'published';
+  // TASK-0599: only published posts are public. Drafts / archive / `all` (the dashboard list) need an admin —
+  // before this, `?status=draft` returned unpublished posts in full to anyone.
+  if (status !== 'published') {
+    const guard = await requireApiAdmin();
+    if (!guard.ok) return guard.response;
+  }
   const limit = searchParams.get('limit');
   const offset = searchParams.get('offset');
   const locale = searchParams.get('locale') || 'az';
