@@ -2028,7 +2028,7 @@
       },
       "gating": {
         "kalfaRequired": "Bu araç KALFA seviyesi gerektirir",
-        "upgradeCta": "KALFA'ya yükselt (89 AZN/ay)"
+        "upgradeCta": "KALFA'ya yükselt (59 AZN/ay)"
       }
     },
     "complaint-handler": {
@@ -2071,7 +2071,7 @@
       },
       "gating": {
         "kalfaRequired": "Bu araç KALFA seviyesi gerektirir",
-        "upgradeCta": "KALFA'ya yükselt (89 AZN/ay)"
+        "upgradeCta": "KALFA'ya yükselt (59 AZN/ay)"
       }
     },
     "aqtaChecklist": {
@@ -4042,7 +4042,7 @@
       },
       "kalfa": {
         "name": "KALFA",
-        "price": "89 AZN",
+        "price": "59 AZN",
         "period": "/ ay",
         "description": "Satış, sezon, reklam ve operasyon kararlarını data ile yöneten küçük restoranlar için.",
         "benefits": [
@@ -4056,7 +4056,7 @@
       },
       "usta": {
         "name": "USTA",
-        "price": "99 AZN",
+        "price": "59 AZN",
         "period": "/ ay",
         "description": "Daha derin finans, persona ve genişleme analitiği isteyen ekipler için.",
         "benefits": [
@@ -4430,7 +4430,7 @@
       "eyebrow": "Kurucudan",
       "title": "Neden DK Agency?",
       "founderRole": "Kurucu",
-      "body1": "Azerbaycan ve Türkiye'de binlerce restoran sahibi aynı soruları soruyor — food cost neden yükseldi, menü neden satmıyor, personel neden kalmıyor. Cevap her restoranda mevcut, ama zaman yok, araç yok, ortak dil yok.",
+      "body1": "Food cost neden yükseldi, menü neden satmıyor, personel neden kalmıyor — DK Agency, Azerbaycan ve Türkiye'de bu soruları her gün soran binlerce restoran sahibine faydalı olmak için kuruldu. Cevap her restoranda mevcut, ama zaman yok, araç yok, ortak dil yok.",
       "body2": "DK Agency bu mutfakların ortak dilidir. KAZAN sorulara cevap verir, Toolkit hesaplar, OCAQ yönetir. Üçü de bir ustanın eli gibi çalışır — acele etmeden, tam, senin yanında.",
       "body3": "Bu işi 40 yıldır restoranların içinde öğreniyorum — başarısızlıklar da, zaferler de. Sana söz veriyorum: burada satılan bir araç değil, mutfağının uzantısıdır. — Doğan Tomris, kurucu",
       "ctaPrimary": "KAZAN ile konuş",

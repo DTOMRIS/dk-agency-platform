@@ -1,3 +1,8 @@
+## 2026-12-19 — TASK-0598: KALFA 59 AZN, no free band
+- Owner: «kalfa 89 nedir abim? olmaz ücretsiz olmaz» → «59 manat olsun». «10+ filiallı OCAQ» is true (kept); «minlərlə restoran sahibkarı» → «üçün faydalı» wording.
+- `LAUNCH_CAMPAIGN` only switches the /pricing band and the «Hazırda Pulsuz» price label (`isLaunchActive` is not used by gating) — turning it off grants or removes no access.
+- Owner then: «usta da 59 olsun» → USTA 59 AZN too. /qiymet («Razılaşma ilə», noindex placeholder) unchanged.
+
 ## 2026-12-19 — TASK-0597: Site hygiene from the live audit
 - Owner: «evet başla» after the 19.12 live audit (Sonnet agent, verified by hand: raw keys on /pricing, no hreflang on home, `no-store`, 450–660 KB HTML).
 - Raw keys: `PricingPage` asks `pricing.toolNames.<slug>` for every tool; 4 newer tools (qonaq-anketi, franchbook-generator, personel-planlayici, metbex-istasyon) had no entry. Names reuse the tools' own titles in each language.

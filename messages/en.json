@@ -2028,7 +2028,7 @@
       },
       "gating": {
         "kalfaRequired": "This tool requires the PRO tier",
-        "upgradeCta": "Upgrade to PRO (89 AZN/mo)"
+        "upgradeCta": "Upgrade to PRO (59 AZN/mo)"
       }
     },
     "complaint-handler": {
@@ -2071,7 +2071,7 @@
       },
       "gating": {
         "kalfaRequired": "This tool requires the PRO tier",
-        "upgradeCta": "Upgrade to PRO (89 AZN/mo)"
+        "upgradeCta": "Upgrade to PRO (59 AZN/mo)"
       }
     },
     "aqtaChecklist": {
@@ -4042,7 +4042,7 @@
       },
       "kalfa": {
         "name": "KALFA",
-        "price": "89 AZN",
+        "price": "59 AZN",
         "period": "/ month",
         "description": "For small restaurants that want data-backed decisions for sales, seasonality, ads, and operations.",
         "benefits": [
@@ -4056,7 +4056,7 @@
       },
       "usta": {
         "name": "USTA",
-        "price": "99 AZN",
+        "price": "59 AZN",
         "period": "/ month",
         "description": "For teams that need deeper finance, persona, and expansion analytics.",
         "benefits": [
@@ -4430,7 +4430,7 @@
       "eyebrow": "From the Founder",
       "title": "Why DK Agency?",
       "founderRole": "Founder",
-      "body1": "Thousands of restaurant owners in Azerbaijan and Turkey ask the same questions — why did food cost climb, why does the menu not sell, why does staff not stay. The answer lives inside every restaurant, but there is no time, no tool, no shared language.",
+      "body1": "Why did food cost climb, why does the menu not sell, why does staff not stay — DK Agency is built to be useful to the thousands of restaurant owners in Azerbaijan and Turkey who ask these questions every day. The answer lives inside every restaurant, but there is no time, no tool, no shared language.",
       "body2": "DK Agency is the shared language of these kitchens. KAZAN answers questions, Toolkit calculates, OCAQ manages. All three work like the hand of one master — unhurried, precise, always on your side.",
       "body3": "I have been learning this trade for 40 years inside real restaurants — failures and victories alike. My promise: what you find here is not a tool being sold, it is an extension of your kitchen. — Doğan Tomris, founder",
       "ctaPrimary": "Talk to KAZAN",
