@@ -481,6 +481,13 @@
     }
   },
   "homeBooks": {
+    "story": {
+      "aria": "Kitabdan hekayə",
+      "title": "İki yerimi əlimdən aldılar",
+      "body": "Doğan Tomrisin kitabından əsl hekayə. Biri müqavilədəki bir bəndə görə.",
+      "cta": "Hekayəni oxu",
+      "close": "Bağla"
+    },
     "featuredQuestion": "Restoran açmazdan əvvəl nəyi bilməlisiniz?",
     "eyebrow": "TQTA kitabları",
     "title": "İşi alətlə ölçün, kitabla öyrənin",
@@ -8905,7 +8912,6 @@
     "send": "Göndər",
     "close": "Bağla",
     "questions": {
-      "home": "Restoranınızda ən çox nə narahat edir: xərclər, müştəri axını, yoxsa menyu?",
       "foodCost": "Hansı yeməyin maya dəyərini hesablayırsınız? Yazın, birlikdə baxaq.",
       "toolkit": "Bu alətlə hansı qərarı vermək istəyirsiniz?",
       "franchise": "Françayz verməyi düşünürsünüz, yoxsa almağı?",

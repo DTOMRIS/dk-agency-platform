@@ -481,6 +481,13 @@
     }
   },
   "homeBooks": {
+    "story": {
+      "aria": "A story from the book",
+      "title": "I lost two locations",
+      "body": "A true story from Doğan Tomris’s book. One went because of a single contract clause.",
+      "cta": "Read the story",
+      "close": "Close"
+    },
     "featuredQuestion": "What should you know before opening a restaurant?",
     "eyebrow": "TQTA books",
     "title": "Measure with tools, learn with books",
@@ -8905,7 +8912,6 @@
     "send": "Send",
     "close": "Close",
     "questions": {
-      "home": "What worries you most in your restaurant: costs, guest flow or the menu?",
       "foodCost": "Which dish are you costing? Tell us and we’ll look at it together.",
       "toolkit": "What decision do you want to make with this tool?",
       "franchise": "Are you thinking of franchising out or buying a franchise?",
