@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import MenuMatrixPage from '@/app/toolkit/menu-matrix/page';
+import { toolMetadata } from '@/lib/seo/page-meta';
 
-export const metadata: Metadata = {
-  title: 'Menyu matrisi — hansı yeməyi qorumalı, hansını çıxarmalı',
-  description:
-    'Hər yeməyin satış sayını və porsiyadan qalan qazancını yazın: alət hansını qorumaq, hansının qiymətini düzəltmək, hansını tanıtmaq və hansını çıxarmaq lazım olduğunu göstərir.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return toolMetadata((await params).locale, 'menu-matrix');
+}
 
 export default function LocalizedMenuMatrixPage() {
   return <MenuMatrixPage />;

@@ -1,6 +1,6 @@
 # DK Agency — Sistem xəritəsi (avtomatik)
 
-> `node scripts/generate-system-map.mjs` · 2026-12-19 ·  · 23fccd41
+> `node scripts/generate-system-map.mjs` · 2026-12-22 · seo/TASK-0603-search-intent · 18fd9e49
 > **Qayda (Doğan 10.10.2026):** səhifəyə toxunmazdan əvvəl bu faylı oxu. Eyni işi görən başqa səhifə / komponent varsa, düzəlişi ORADA və ya ortaq komponentdə et — yeni yamaq yazma. İş bitəndə xəritəni yenidən yarat.
 
 ## Xülasə
@@ -8,7 +8,7 @@
 - Dizayn (həqiqi səhifələr): v2 **103** · köhnə **0** · qarışıq **0** · işarəsiz 21
 - Geri düyməsi yoxdur: **0** səhifə
 - API: **118** route · yoxlanmamış qorumasız: **0** · qəsdən ictimai (səbəbli): 34
-- Sənəd: 76 (+ 437 tapşırıq kartı)
+- Sənəd: 76 (+ 438 tapşırıq kartı)
 
 ## Eyni işi görən yerlər (dublikat riski)
 | İş | Səhifələr | Komponentlər | API |
@@ -46,8 +46,7 @@ Cəmi **1** yer. Hər biri ya düzəldilir, ya da kodda niyə qaldığı yazıl�
 - `app/dashboard/reklamlar/page.tsx:95` — reloaded from the server right after (a failed delete stays visible)
 
 ## Ölü düymə / link (basanda heç nə olmur)
-Cəmi **1**.
-- `—:0` — skan alınmadı: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'typescript' imported from /Us
+Cəmi **0**.
 
 ## İstifadə olunmayan komponentlər (heç bir fayl import etmir)
 Cəmi **10**. Silməzdən əvvəl dinamik import / string ilə çağırış yoxlanır.
@@ -146,7 +145,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 |---|---|---|---|---|---|---|
 | `/blog` | səhifə | v2 | — | ✓ |  | inner/InnerParts.tsx, blog/BlogDirectory.tsx |
 | `/blog/[slug]` | səhifə | v2 | səhifədə | ✓ | 2 | ui/FounderAvatar.tsx, ads/AdSlot.tsx, blog/MarkdownRenderer.tsx |
-| `/haberler` | səhifə | v2 | — | ✓ | 2 | ads/AdSlot.tsx, news/MansetVitrin.tsx, news/NewsArchive.tsx |
+| `/haberler` | səhifə | v2 | — | ✓ |  | ads/AdSlot.tsx, news/MansetVitrin.tsx, news/NewsArchive.tsx |
 | `/haberler/[slug]` | səhifə | v2 | səhifədə | ✓ |  | news/BlogContentWrapper.tsx, ads/AdSlot.tsx, blog/MarkdownRenderer.tsx |
 | `/xeberler` | → /haberler | — | — | ✗ |  |  |
 | `/xeberler/[slug]` (yalnız kök) | güzgü | v2 | — | ✓ |  |  |
@@ -203,7 +202,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | Ünvan | Növ | Dizayn | Giriş | Geri | AZ | Əsas komponent |
 |---|---|---|---|---|---|---|
 | `/ilan-ver` | səhifə | v2 | səhifədə | ✓ |  | listings/CreateListingForm.tsx, inner/PageBack.tsx, home/v2/homeV2.module.css |
-| `/ilanlar` | səhifə | v2 | — | ✓ | 2 | listings/ListingsShowcasePage.tsx |
+| `/ilanlar` | səhifə | v2 | — | ✓ |  | listings/ListingsShowcasePage.tsx |
 | `/ilanlar/[slug]` | səhifə | v2 | — | ✓ |  | listings/ListingDetailClient.tsx |
 
 ### Marketinq (ictimai) — 12 ünvan (v2 10 · köhnə 0 · qarışıq 0)
@@ -230,18 +229,18 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `/toolkit/aqta-checklist` | səhifə | v2 | — | ✓ |  | toolkit/ToolkitStudioLayout.tsx, toolkit/ToolResetControls.tsx |
 | `/toolkit/basabas` | səhifə | v2 | — | ✓ |  | toolkit/ToolkitStudioLayout.tsx, toolkit/DecimalInput.tsx, toolkit/ToolResetControls.tsx |
 | `/toolkit/branding-guide` | səhifə | v2 | — | ✓ |  | toolkit/ToolkitStudioLayout.tsx, toolkit/ToolResetControls.tsx |
-| `/toolkit/checklist` | səhifə | v2 | — | ✓ | 2 |  |
+| `/toolkit/checklist` | səhifə | v2 | — | ✓ |  |  |
 | `/toolkit/delivery-calc` | səhifə | v2 | — | ✓ |  | toolkit/ToolkitStudioLayout.tsx, toolkit/DecimalInput.tsx, toolkit/ToolResetControls.tsx |
-| `/toolkit/excel-sablonlar` | səhifə | v2 | səhifədə | ✓ | 2 | home/v2/homeV2.module.css, home/v2/font.ts, inner/InnerParts.tsx |
-| `/toolkit/food-cost` | səhifə | v2 | — | ✓ | 2 |  |
+| `/toolkit/excel-sablonlar` | səhifə | v2 | səhifədə | ✓ |  | home/v2/homeV2.module.css, home/v2/font.ts, inner/InnerParts.tsx |
+| `/toolkit/food-cost` | səhifə | v2 | — | ✓ |  |  |
 | `/toolkit/insaat-checklist` | səhifə | v2 | — | ✓ |  | toolkit/ToolkitStudioLayout.tsx, toolkit/ToolResetControls.tsx, toolkit/AssumptionsPanel.tsx |
 | `/toolkit/menu-matrix` | səhifə | v2 | — | ✓ |  | toolkit/ToolkitStudioLayout.tsx, toolkit/ToolResetControls.tsx, toolkit/DecimalInput.tsx |
-| `/toolkit/metbex-istasyon` | səhifə | v2 | — | ✓ | 2 | marketinq-ocagi/metbex-istasyon/MetbexIstasyonPage.tsx |
+| `/toolkit/metbex-istasyon` | səhifə | v2 | — | ✓ |  | marketinq-ocagi/metbex-istasyon/MetbexIstasyonPage.tsx |
 | `/toolkit/ota-hazirlig-testi` | səhifə | v2 | — | ✓ |  | toolkit/OtaReadinessQuiz.tsx, toolkit/ToolPageShell.tsx |
 | `/toolkit/otel-hazirlig-testi` | səhifə | v2 | — | ✓ |  | toolkit/HotelReadinessQuiz.tsx, toolkit/ToolPageShell.tsx |
-| `/toolkit/personel-planlayici` | səhifə | v2 | — | ✓ | 2 | marketinq-ocagi/personel-planlayici/PersonelPlanlayiciPage.tsx |
-| `/toolkit/pnl` | səhifə | v2 | — | ✓ | 2 |  |
-| `/toolkit/pnl-simulator` | səhifə | v2 | — | ✓ | 2 |  |
+| `/toolkit/personel-planlayici` | səhifə | v2 | — | ✓ |  | marketinq-ocagi/personel-planlayici/PersonelPlanlayiciPage.tsx |
+| `/toolkit/pnl` | səhifə | v2 | — | ✓ |  |  |
+| `/toolkit/pnl-simulator` | səhifə | v2 | — | ✓ |  |  |
 | `/toolkit/qonaq-evi-roi-kalkulyatoru` | səhifə | v2 | — | ✓ |  | toolkit/GuesthouseRoiCalculator.tsx, toolkit/ToolPageShell.tsx |
 | `/toolkit/staff-retention` | səhifə | v2 | — | ✓ |  | toolkit/ToolkitStudioLayout.tsx, toolkit/DecimalInput.tsx, toolkit/ToolResetControls.tsx |
 | `/toolkit/whatsapp-template-paketi` | səhifə | v2 | — | ✓ |  | toolkit/WhatsappTemplatesPanel.tsx, toolkit/ToolPageShell.tsx |
@@ -308,7 +307,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/ADR/README.md` | Architecture Decision Records (ADR) | 2026-10-08 | 37 |
 | `docs/ADR/_TEMPLATE.md` | ADR-NNNN: {Başlıq} | 2026-05-27 | 25 |
 | `docs/API-MAP.md` | API Map — DK Agency Platform | 2026-05-27 | 167 |
-| `docs/ARCHITECTURE/SYSTEM-MAP.md` | DK Agency — Sistem xəritəsi (avtomatik) | 2026-12-19 | 366 |
+| `docs/ARCHITECTURE/SYSTEM-MAP.md` | DK Agency — Sistem xəritəsi (avtomatik) | 2026-12-19 | 367 |
 | `docs/BLOG-CITATION-AUDIT.md` | Blog Atıf (Citation) Auditi — Tiered | 2026-06-06 | 73 |
 | `docs/BRAND-GUIDE.md` | DK Agency -- Marka Qaydalari | 2026-03-24 | 47 |
 | `docs/CHANGELOG.md` | CHANGELOG | 2026-12-19 | 707 |
@@ -318,7 +317,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/DECISIONS.md` | DECISIONS | 2026-05-27 | 6 |
 | `docs/DELIVERY-SYSTEM.md` | Delivery System (No-Regression Mode) | 2026-02-22 | 51 |
 | `docs/DEPLOYMENT.md` | DK Agency Deployment Guide | 2026-09-13 | 132 |
-| `docs/DEVLOG.md` | DK Agency Platform — Dev Log | 2026-12-19 | 1291 |
+| `docs/DEVLOG.md` | DK Agency Platform — Dev Log | 2026-12-19 | 1297 |
 | `docs/ENV-SETUP.md` | Environment Setup | 2026-04-24 | 23 |
 | `docs/FATURA-OCR-MASTERPLAN.md` | FATURA OCR MASTERPLAN — DK Agency | 2026-04-29 | 802 |
 | `docs/HANDOFF-11-IYUN-2026.md` | HANDOFF — 11 İyun 2026 Sessiyası | 2026-06-11 | 129 |
@@ -334,7 +333,7 @@ Sütunlar: **Növ** (səhifə / → yönləndirmə / güzgü) · **Dizayn** (v2 
 | `docs/RSS-SOURCES.md` | RSS Mənbələri — Xəbər Aqreqasiyası | 2026-11-05 | 46 |
 | `docs/RUNBOOK.md` | RUNBOOK | 2026-12-18 | 75 |
 | `docs/SKILL-MATRIX.md` | DK Agency Skill Matrix (v1) | 2026-06-07 | 80 |
-| `docs/STATE.md` | STATE | 2026-12-14 | 391 |
+| `docs/STATE.md` | STATE | 2026-12-21 | 391 |
 | `docs/SYSTEM-AUDIT.md` | DK Agency — System Audit (CANLI) | 2026-12-15 | 76 |
 | `docs/TASK-CARD-TEMPLATE.md` | Task Card Template | 2026-03-26 | 15 |
 | `docs/TECH_DEBT.md` | Tech Debt Registry — DK Agency Platform | 2026-09-29 | 281 |

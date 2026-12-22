@@ -31,10 +31,10 @@ function main() {
   const routes: Array<[string, string]> = [
     ['app/page.tsx', "'/'"],
     ['app/[locale]/page.tsx', "'/'"],
-    ['app/toolkit/layout.tsx', "'/toolkit'"],
-    ['app/[locale]/toolkit/layout.tsx', "'/toolkit'"],
-    ['app/blog/layout.tsx', "'/blog'"],
-    ['app/[locale]/blog/layout.tsx', "'/blog'"],
+    ['app/toolkit/page.tsx', "'/toolkit'"],
+    ['app/[locale]/toolkit/page.tsx', "'/toolkit'"],
+    ['app/blog/page.tsx', "'/blog'"],
+    ['app/[locale]/blog/page.tsx', "'/blog'"],
     ['app/haqqimizda/layout.tsx', "'/haqqimizda'"],
     ['app/[locale]/haqqimizda/layout.tsx', "'/haqqimizda'"],
     ['app/haberler/page.tsx', "'/haberler'"],
@@ -45,8 +45,8 @@ function main() {
   for (const [file, route] of routes) {
     assert.ok(existsSync(path.join(root, file)), `${file} missing`);
     assert.ok(
-      read(file).includes(`getAlternates(`) && read(file).includes(route),
-      `${file} must call getAlternates(…, ${route})`
+      /getAlternates\(|indexMetadata\(/.test(read(file)) && read(file).includes(route),
+      `${file} must call getAlternates / indexMetadata(…, ${route})`
     );
   }
   // Mirrors that only re-export must re-export the metadata function, not a static AZ object.

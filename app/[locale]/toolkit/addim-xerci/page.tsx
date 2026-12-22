@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import AddimXerciPage from '@/app/toolkit/addim-xerci/page';
+import { toolMetadata } from '@/lib/seo/page-meta';
 
-export const metadata: Metadata = {
-  title: 'Addım xərci kalkulyatoru',
-  description:
-    'Aşpaz və ofisiantın gündə boş yola sərf etdiyi vaxtı aylıq və illik maaş itkisinə çevirin. İşçinin yolunu kağızdakı planda xəttlə çəkib ölçün, öz rəqəmlərinizlə hesablayın.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return toolMetadata((await params).locale, 'addim-xerci');
+}
 
 export default function LocalizedAddimXerciPage() {
   return <AddimXerciPage />;
