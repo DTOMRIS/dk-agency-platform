@@ -10,17 +10,14 @@ import s from '@/components/inner/inner.module.css';
 import { normalizeLocale, withLocale } from '@/i18n/config';
 import { EXCEL_TEMPLATES } from '@/lib/excel-templates/catalog';
 import { getServerMemberSession } from '@/lib/members/server-session';
+import { toolMetadata } from '@/lib/seo/page-meta';
 
 /**
  * /toolkit/excel-sablonlar — TASK-0532 (owner 10.10: «üye olanlara excel dosya verelim, dili düzgün, bizi
  * tanıtsın, logo olsun»). Five DK-branded Excel templates; the preview is open to everyone, the download is
  * for (free) members — the button goes through /api/member/excel-templates/[slug], guests get «Pulsuz üzv ol».
  */
-export const metadata: Metadata = {
-  title: 'Restoran üçün Excel şablonları — DK Agency',
-  description:
-    'Mənfəət və zərər (12 ay), anbar və maya dəyəri, əmək haqqı xərcləri, büdcə və faktiki, balans — formullu, Azərbaycan dilində Excel şablonları. Üzvlər üçün pulsuz.',
-};
+export const metadata: Metadata = toolMetadata('az', 'excel-sablonlar');
 
 export const dynamic = 'force-dynamic';
 

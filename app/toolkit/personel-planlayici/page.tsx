@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
+import { toolMetadata } from '@/lib/seo/page-meta';
 
-export const metadata: Metadata = {
-  title: "İşçi planlayıcısı — növbədə neçə işçi lazımdır",
-  description:
-    "Restoran və kafe üçün: açılışda, ən sıx saatlarda və axşam növbəsində neçə işçi lazımdır və işçi xərci satışın neçə faizini tutur.",
-};
+export const metadata: Metadata = toolMetadata('az', 'personel-planlayici');
 
 export { default } from '@/app/[locale]/toolkit/personel-planlayici/page';

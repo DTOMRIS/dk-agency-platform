@@ -59,8 +59,7 @@ const TOOLKIT_SLUGS = [
   'ota-hazirlig-testi',
   'otel-hazirlig-testi',
   'personel-planlayici',
-  'pnl',
-  'pnl-simulator',
+  'pnl', // pnl-simulator is the same page; its canonical is /toolkit/pnl (TASK-0603)
   'qonaq-evi-roi-kalkulyatoru',
   'staff-retention',
   'whatsapp-template-paketi',

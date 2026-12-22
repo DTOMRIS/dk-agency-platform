@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
+import { toolMetadata } from '@/lib/seo/page-meta';
 
-export const metadata: Metadata = {
-  title: "10 hazır WhatsApp mesajı — qonaq evi və otel",
-  description:
-    "Qonaq evi və otel sahibinin hər gün yazdığı 10 hazır WhatsApp mesajı. Kopyalayın, mötərizədəki yerləri dəyişin və göndərin.",
-};
+export const metadata: Metadata = toolMetadata('az', 'whatsapp-template-paketi');
 
 export { default } from '@/app/[locale]/toolkit/whatsapp-template-paketi/page';

@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import AqtaChecklistPage from '@/app/toolkit/aqta-checklist/page';
+import { toolMetadata } from '@/lib/seo/page-meta';
 
-export const metadata: Metadata = {
-  title: 'AQTA yoxlamasına hazırlıq',
-  description:
-    'AQTA yoxlamasından əvvəl mətbəxi yoxla: gigiyena, sənədlər, ərzaq saxlama, allergenlər və cərimə riski bir səhifədə.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return toolMetadata((await params).locale, 'aqta-checklist');
+}
 
 export default function LocalizedAqtaChecklistPage() {
   return <AqtaChecklistPage />;

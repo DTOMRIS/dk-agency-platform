@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import BrandingGuidePage from '@/app/toolkit/branding-guide/page';
+import { toolMetadata } from '@/lib/seo/page-meta';
 
-export const metadata: Metadata = {
-  title: 'Markalaşma Bələdçisi',
-  description:
-    'Restoranın marka kartı (ad, marka sözü, qonaq, danışıq tərzi, rənglər), 12 addımlıq marka siyahısı və sosial şəbəkə planı.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return toolMetadata((await params).locale, 'branding-guide');
+}
 
 export default function LocalizedBrandingGuidePage() {
   return <BrandingGuidePage />;

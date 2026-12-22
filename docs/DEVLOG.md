@@ -1,3 +1,8 @@
+## 2026-12-22 — TASK-0603: canonical + search titles
+- Owner forwarded an SEO writer's cold offer: «bunu bize uygula, araştır». Checking the live pages first showed the real problem: 72 tool URLs named /toolkit as canonical (inherited from the layout since 19.12, TASK-0597).
+- Rule: never put `alternates` in a layout that has pages below it, unless each of them sets its own. The test checks toolkit, blog and marketinq.
+- One file for titles (`lib/seo/page-meta.ts`) instead of ~40 scattered objects; the RU/EN/TR routes now differ from AZ.
+
 ## 2026-12-19 — TASK-0601: page weight (messages per segment)
 - Owner approved the plan («başla paşam»). Live: `/` 498 KB (144 gzip), `/ru` 661 KB; the messages JSON was most of it (az 383 KB, every namespace on every page).
 - `lib/i18n/client-messages.ts`: SEGMENT_NAMESPACES (9 segments) + SERVER_ONLY; `globalClientMessages` (WeakMap-cached, so app/layout and [locale]/layout pass one object). `components/i18n/SegmentMessages` (server) + `MergeMessages` (client — a nested IntlProvider replaces messages, use-intl react.js, so it merges parent + extra).

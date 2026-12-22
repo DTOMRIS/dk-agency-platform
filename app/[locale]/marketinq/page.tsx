@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   BarChart3, Brain, Compass, FileText, MapPin, TrendingUp,
@@ -6,6 +7,11 @@ import {
 import { getLocale } from 'next-intl/server';
 import { normalizeLocale, withLocale } from '@/i18n/config';
 import PageBack from '@/components/inner/PageBack';
+import { indexMetadata } from '@/lib/seo/page-meta';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return indexMetadata((await params).locale, '/marketinq');
+}
 
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   Compass, BarChart3, Brain, FileText, MapPin, TrendingUp,

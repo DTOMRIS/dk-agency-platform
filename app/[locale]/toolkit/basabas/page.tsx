@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import BasabasPage from '@/app/toolkit/basabas/page';
+import { toolMetadata } from '@/lib/seo/page-meta';
 
-export const metadata: Metadata = {
-  title: 'Zərərsiz nöqtə (başa-baş) kalkulyatoru',
-  description:
-    'Restoran zərərə düşməmək üçün ayda ən azı nə qədər satmalıdır: sabit və dəyişən xərclər, gündəlik müştəri hədəfi.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return toolMetadata((await params).locale, 'basabas');
+}
 
 export default function LocalizedBasabasPage() {
   return <BasabasPage />;

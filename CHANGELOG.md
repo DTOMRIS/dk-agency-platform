@@ -39,6 +39,8 @@
 
 ## [Unreleased]
 
+- `TASK-0603` fix(seo): hər toolkit aləti Google-a öz ünvanını göstərir — TASK-0597-dən sonra 72 səhifə (18 alət × 4 dil) `canonical` olaraq `/toolkit`-i göstərirdi. Başlıq və təsvirlər 4 dildə, insanların axtardığı sözlərlə (`lib/seo/page-meta.ts`); RU/EN/TR alət, bloq, marketinq və əlaqə səhifələrində ana səhifənin başlığı qalmışdı. `pnl-simulator` → `pnl`. Qoruyucu test: `e2e/page-meta.test.ts`.
+
 - `TASK-0592` perf(cache): xəbər keşi deploy-dan sağ çıxır — `unstable_cache` qeydləri build qovluğundan kənarda (`~/dk-next-cache/v1`, sxem versiyası qovluq adında, 200 MB limit, yazıla bilmirsə standart keş); tag silmə (admin redaktə/təsdiq/silmə) diskdə də saxlanır, restart/deploy köhnə məlumatı qaytarmır. «Digər xəbərlər» ayrıca sorğu/keş olmadan yayımlanmış xəbər indeksindən seçilir; yalnız yayımlanmış xəbərlər (əvvəl 404 verən `translated` da gəlirdi).
 
 - `TASK-0591` fix(leads): WhatsApp yönləndirməsi yalnız saytımızdakı real klikləri sayır (`Sec-Fetch-Site: same-origin`, köhnə brauzerdə öz Referer-imiz); adi brauzer UA-sı ilə gələn botlar (30 gündə 1934 «klik», 635-i gecə) artıq `leads`-ə yazılmır və DB-ni oyatmır, yönləndirmə hamı üçün eynidir. Bot UA siyahısı genişləndi (headless, preview…). WhatsApp linkləri `rel="nofollow noopener"`.

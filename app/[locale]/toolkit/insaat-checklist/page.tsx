@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import InsaatChecklistPage from '@/app/toolkit/insaat-checklist/page';
+import { toolMetadata } from '@/lib/seo/page-meta';
 
-export const metadata: Metadata = {
-  title: 'İnşaatdan açılışa: yoxlama siyahısı',
-  description:
-    'Restoranın tikintisindən açılışına qədər 62 iş: planlaşdırma, ön hazırlıq, kaba işlər, incə işlər, avadanlıq və açılış hazırlığı.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return toolMetadata((await params).locale, 'insaat-checklist');
+}
 
 const structuredData = {
   '@context': 'https://schema.org',

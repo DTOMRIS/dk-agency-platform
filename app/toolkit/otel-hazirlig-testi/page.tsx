@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
+import { toolMetadata } from '@/lib/seo/page-meta';
 
-export const metadata: Metadata = {
-  title: "Otel ulduz hazırlıq testi — milli ulduz təsnifatı",
-  description:
-    "Oteliniz ulduz təsnifatına hazırdırmı? 12 sual, təxminən 4 dəqiqə, sonda milli ulduz meyarlarına (Hotelstars Union əsasında) əsaslanan hesabat.",
-};
+export const metadata: Metadata = toolMetadata('az', 'otel-hazirlig-testi');
 
 export { default } from '@/app/[locale]/toolkit/otel-hazirlig-testi/page';
