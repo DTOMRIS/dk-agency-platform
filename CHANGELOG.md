@@ -1,3 +1,7 @@
+## 2026-12-23 — TASK-0605: Dependency security updates
+
+- next 16.5.3, next-intl 4.17.5, nodemailer 10.6.11, Sentry 10.78.2 and patched transitive packages after the Hostinger warning. npm audit (production + dev): 0 critical, 0 high; 5 moderate remain in a Sentry build-time tool (needs a major upgrade).
+
 ## 2026-12-22 — TASK-0604: Book story card on the home page
 
 - Small closable card after half the page leads to a true story from a TQTA book; once per session, 14 days off after closing, after the cookie bar. Replaces the KAZAN bubble on the home page only. 4 languages; view/click/close counted with the existing event endpoint.
