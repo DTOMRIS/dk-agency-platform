@@ -1,3 +1,7 @@
+## 2026-12-23 — TASK-0605: dependency security updates
+- Hostinger listed 62 advisories in 17 packages; malware detections: 0. Several versions were frozen by our own `overrides` (ws, dompurify, protobufjs, flatted, opentelemetry), so `npm audit fix` alone could not move them.
+- `lib/cache/next-cache-handler.cjs` uses an internal Next path: checked again on 16.5.3 (file still there, handler test run). tsc: the same 22 old errors before and after.
+
 ## 2026-12-22 — TASK-0604: book story card
 - Owner wants the TQTA books promoted from the home page. A story converts better than a price card for a small audience is our bet, not a proven number: that is why view/click/close are counted from day one.
 - The card ignores automated browsers (like KazanNudge), so the counts are not filled by crawlers; the Playwright spec hides the flag.
