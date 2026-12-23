@@ -481,6 +481,13 @@
     }
   },
   "homeBooks": {
+    "story": {
+      "aria": "Kitaptan hikâye",
+      "title": "İki yerimi elimden aldılar",
+      "body": "Doğan Tomris’in kitabından gerçek bir hikâye. Biri sözleşmedeki tek madde yüzünden.",
+      "cta": "Hikâyeyi oku",
+      "close": "Kapat"
+    },
     "featuredQuestion": "Restoran açmadan önce neleri bilmelisiniz?",
     "eyebrow": "TQTA kitapları",
     "title": "Araçlarla ölçün, kitaplarla öğrenin",
@@ -8905,7 +8912,6 @@
     "send": "Gönder",
     "close": "Kapat",
     "questions": {
-      "home": "Restoranınızda sizi en çok ne düşündürüyor: maliyetler, müşteri akışı mı, menü mü?",
       "foodCost": "Hangi yemeğin maliyetini hesaplıyorsunuz? Yazın, birlikte bakalım.",
       "toolkit": "Bu araçla hangi kararı vermek istiyorsunuz?",
       "franchise": "Franchise vermeyi mi düşünüyorsunuz, almayı mı?",

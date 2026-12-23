@@ -1,3 +1,7 @@
+## 2026-12-22 — TASK-0604: Book story card on the home page
+
+- Small closable card after half the page leads to a true story from a TQTA book; once per session, 14 days off after closing, after the cookie bar. Replaces the KAZAN bubble on the home page only. 4 languages; view/click/close counted with the existing event endpoint.
+
 ## 2026-12-15 — TASK-0590: News detail cache by article (Neon)
 
 - News detail and related sidebars no longer expire by time; each article has its own cache tag, so approving one story no longer drops the whole news cache (~3000 entries, ~7 times a day). Lists, showcase, headline and stats: 1 h.

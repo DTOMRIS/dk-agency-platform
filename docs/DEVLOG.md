@@ -1,3 +1,8 @@
+## 2026-12-22 — TASK-0604: book story card
+- Owner wants the TQTA books promoted from the home page. A story converts better than a price card for a small audience is our bet, not a proven number: that is why view/click/close are counted from day one.
+- The card ignores automated browsers (like KazanNudge), so the counts are not filled by crawlers; the Playwright spec hides the flag.
+- The card's article must be published before the merge.
+
 ## 2026-12-22 — TASK-0603: canonical + search titles
 - Owner forwarded an SEO writer's cold offer: «bunu bize uygula, araştır». Checking the live pages first showed the real problem: 72 tool URLs named /toolkit as canonical (inherited from the layout since 19.12, TASK-0597).
 - Rule: never put `alternates` in a layout that has pages below it, unless each of them sets its own. The test checks toolkit, blog and marketinq.

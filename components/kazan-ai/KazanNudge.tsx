@@ -21,10 +21,10 @@ const DISMISS_KEY = 'dk_kazan_nudge_dismissed_at';
 const DISMISS_DAYS = 7;
 const DELAY_MS = 30_000;
 
-type Topic = 'home' | 'foodCost' | 'toolkit' | 'franchise' | 'pricing' | 'blog' | 'news';
+type Topic = 'foodCost' | 'toolkit' | 'franchise' | 'pricing' | 'blog' | 'news';
 
 function topicFor(path: string): Topic | null {
-  if (path === '/') return 'home';
+  // TASK-0604: no bubble on the home page — BookStoryCard is the only box that opens there.
   if (path.startsWith('/toolkit/food-cost')) return 'foodCost';
   if (path.startsWith('/toolkit')) return 'toolkit';
   if (path.startsWith('/franchise')) return 'franchise';

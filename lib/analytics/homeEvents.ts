@@ -1,4 +1,5 @@
-export type HomeEventName = 'home_tab_switch' | 'home_cta_click' | 'kazan_ai_click';
+export type HomeEventName = 'home_tab_switch' | 'home_cta_click' | 'kazan_ai_click'
+  | 'book_story_view' | 'book_story_click' | 'book_story_close';
 
 export interface HomeEventPayload {
   event: HomeEventName;
