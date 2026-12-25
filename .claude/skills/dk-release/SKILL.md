@@ -19,7 +19,7 @@ Deploy target: **Hostinger auto-deploy from `main`.** See `dk-deploy-reality` fo
 5. Route HEAD → 200/307 on the **prefix-less** URL (404/500 = fail)
 6. Gated API POST → 401 without auth (gating proof)
 7. New component: `grep` hardcoded AZ/TR → 0 hits
-8. `docs/CHANGELOG.md` + `docs/DEVLOG.md` updated
+8. Change note written in `docs/tasks/TASK-XXXX.md` (CHANGELOG/DEVLOG are archives, L-071)
 9. `npm run dk:validate` → 8/8 PASS visible in PR/commit (skip only with stated technical reason)
 10. Each task = branch + PR + dk-validator. Never `--no-verify`.
 

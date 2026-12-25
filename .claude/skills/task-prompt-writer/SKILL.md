@@ -14,7 +14,7 @@ Always produce a prompt with these 9 sections in order. Never skip.
 
 ### 1. ƏVVƏL TANIŞ OL (mandatory reading list)
 Always include:
-- CHANGELOG.md, DEVLOG.md, STATE.md, PROTECTED.md, CLAUDE-DESIGN.md
+- Latest cards in `docs/tasks/`, STATE.md, PROTECTED.md, CLAUDE-DESIGN.md
 - `docs/LESSONS.md` (acı dərslər)
 - Two existing similar components as pattern reference (e.g., yemek-xerci, pnl-simulator)
 - `git log --oneline -10`

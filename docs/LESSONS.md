@@ -441,3 +441,9 @@ route patterni ile eyni).
 - **Kök səbəb:** `wa.me` linki yalnız ziyarətçinin WhatsApp-ını hazır mətnlə açır; göndərmə ziyarətçinin əlindədir və biz onu görə bilmirik. Bildirişin mətnini dəyişmək davranışı dəyişmir.
 - **Qayda:** Sahibə «müraciət» çatmalıdırsa, mətn saytda toplanır və serverdən çatdırılır (`/api/leads/message`: Telegram + mail + panel). Kanal düyməsi (WhatsApp/Telegram) yalnız alternativdir. Ziyarətçiyə «çatdı» yalnız real çatdırma (baza və ya Telegram) uğurlu olanda deyilir.
 - **Nəticə:** TASK-0558 — `MessageFormModal` saytdakı bütün `/api/leads/whatsapp` linklərini tutur.
+
+## L-071: Hər PR-ın yazdığı ortaq fayl = daimi konflikt
+- **Səhv:** #602 və #609 eyni iki faylda konflikt verdi: `docs/ARCHITECTURE/SYSTEM-MAP.md` və `docs/DEVLOG.md`. Hər dəfə əl ilə həll edilib yenidən push edildi.
+- **Kök səbəb:** Qaydalar hər PR-dan xəritəni commit etməyi (başlıqda tarix · branch · sha) və jurnalın ilk sətrinə yazmağı tələb edirdi. İki paralel PR eyni sətri dəyişir. `.gitattributes merge=union` GitHub-da işləmir. L-054 eyni dərsi yalnız STATE.md üçün çıxarmışdı.
+- **Qayda:** PR qeydi yalnız öz kartına (`docs/tasks/TASK-XXXX.md`) yazır. Avtomatik yaranan sənədləri yalnız main-dəki bot yeniləyir. Yeni ortaq jurnal açma.
+- **Nəticə:** TASK-0606 — `scripts/verify-shared-docs.mjs` pre-commit-də və CI-da bu faylları PR-da rədd edir.

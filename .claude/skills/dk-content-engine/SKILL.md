@@ -105,7 +105,7 @@ Tərkib: tarix · kanonik blog siyahısı (numara + slug + stage + kateqoriya + 
 Doğan-a "paşam"; AZ/TR sərbəst; qısa, net, qərarlı. "Araşdırmamı istərsən?" demə — araşdır, gətir. Doğan-a vəzifə siyahısı yazma — öz istehsal təklifini yaz.
 
 ## Definition of Done (publish)
-Prefix-siz `/blog/<slug>` 200 · cover 200 · 4 dil (auto-translate) · FAQ bölməsi (AEO) · `DK-ICERIK-DURUM` güncəl · CHANGELOG · cross-link.
+Prefix-siz `/blog/<slug>` 200 · cover 200 · 4 dil (auto-translate) · FAQ bölməsi (AEO) · `DK-ICERIK-DURUM` güncəl · task kartı · cross-link.
 
 ## Avtomasyon
 Həftəlik tetiklənmək üçün (məs. Bazar ertəsi): "dk-content-engine işlət — scout yap, mövzu siyahısı gətir." Doğan seçəndə 4-6 işləyir.

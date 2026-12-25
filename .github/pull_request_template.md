@@ -17,9 +17,8 @@ Verdict: PASS / BLOCK
 ```
 
 ## Checklist
-- [ ] STATE.md-yə toxunulmadı (merge-dən sonra CI avtomatik yeniləyir — L-054)
-- [ ] CHANGELOG.md sətri əlavə edildi
+- [ ] Dəyişiklik qeydi `docs/tasks/TASK-XXXX.md` kartında yazıldı
+- [ ] Ortaq fayllara toxunulmadı: CHANGELOG, DEVLOG, STATE, SYSTEM-MAP, SYSTEM-AUDIT (L-071, CI yoxlayır)
 - [ ] `tsc --noEmit` 0 error
 - [ ] Real test keçdi (mock deyil)
-- [ ] `npm run audit:system` icra olundu
 - [ ] dk-validator PASS (çıxış yuxarıda)

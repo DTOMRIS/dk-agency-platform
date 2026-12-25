@@ -68,8 +68,8 @@ http://localhost:3000 aç. `/az` ana səhifəyə yönləndirməli.
 
 | Sənəd | Nə tapa bilərsən |
 |---|---|
-| [CHANGELOG.md](CHANGELOG.md) | Bütün dəyişikliklər tarixlə |
-| [DEVLOG.md](DEVLOG.md) | Texniki qərarlar |
+| [CHANGELOG.md](CHANGELOG.md) | Dəyişikliklər, 2026-12-23-ə qədər (arxiv; yenisi `docs/tasks/`) |
+| [DEVLOG.md](DEVLOG.md) | Texniki qeydlər, 2026-12-23-ə qədər (arxiv) |
 | [HANDOFF.md](HANDOFF.md) | Son sessiyanın konteksti |
 | [STATE.md](STATE.md) | Auto-generated mövcud vəziyyət |
 | [LESSONS.md](LESSONS.md) | Bug debug edirsən, əvvəlcə oxu |

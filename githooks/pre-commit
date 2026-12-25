@@ -3,6 +3,7 @@ set -eu
 
 echo "[pre-commit] Running staged verification..."
 npm run verify:staged
+node scripts/verify-shared-docs.mjs --staged
 
 # Auto-memory: append a journal line for this commit and stage it (persists in git).
 node scripts/auto-journal.mjs

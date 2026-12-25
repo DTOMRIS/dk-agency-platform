@@ -21,7 +21,7 @@ Next.js 16 (App Router, TypeScript) · Drizzle ORM · Neon PostgreSQL · Tailwin
 ## Sistem xəritəsi — hər işdən ƏVVƏL (Doğan 10.10.2026)
 - `docs/ARCHITECTURE/SYSTEM-MAP.md` oxu: hər səhifə (nə göstərir, dizayn v2/köhnə, giriş, geri düyməsi), qorumasız API-lar, **eyni işi görən səhifə/komponent qrupları**, logo/header/sidebar variantları, bütün sənəd və araşdırmaların siyahısı.
 - Səhifəyə toxunmazdan əvvəl öz qrupuna bax: eyni iş başqa yerdə varsa düzəlişi ortaq komponentdə et (bir ünvan = bir UI). Yamaq yazıb başqa səhifədə eynisini saxlamaq YOX.
-- İş bitəndə: `node scripts/generate-system-map.mjs` → xəritə commit-ə girir.
+- Xəritə PR-a **girmir** (L-071): main-də həftəlik bot yeniləyir. Təzəsi lazımdırsa `node scripts/generate-system-map.mjs` işlət, oxu, sonra `git checkout -- docs/ARCHITECTURE/SYSTEM-MAP.md`.
 - v2 dizayn mənbəyi: `components/inner/*` (toolkit), `components/marketinq-ocagi/MarketinqV2.tsx` (alət başlığı), `components/brand/DkMark.tsx` (logo). Inter; Playfair/serif və navy/gold köhnədir (yalnız bloq məqalə başlığı serif qalır).
 
 ## Hard rules — NEVER (PreToolUse hook bu qaydaları zorla tətbiq edir)
@@ -52,9 +52,9 @@ Next.js 16 (App Router, TypeScript) · Drizzle ORM · Neon PostgreSQL · Tailwin
 5. Lokal route HEAD → 200/307 (404/500 yox)
 6. Lokal API POST → 401 əgər auth tələbi varsa (gating sübut)
 7. Yeni component-də `grep -rn "<turkish/azeri word>"` → 0 hit (hardcoded yox)
-8. DEVLOG.md + CHANGELOG.md yeniləndi
+8. Dəyişiklik qeydi (nə, niyə, necə yoxlanıldı) `docs/tasks/TASK-XXXX.md` kartında yazıldı
 9. **dk-validator PASS çıxışı PR-da/commit-də GÖRÜNMƏLI** — Stop hook 5/8 check avtomatik işləyir; tam 8-check üçün `npm run dk:validate` istifadə et
-10. `npm run audit:system` → SYSTEM-AUDIT.md yeniləndi
+10. Ortaq fayllara toxunulmadı: CHANGELOG, DEVLOG, STATE, SYSTEM-MAP, SYSTEM-AUDIT (`verify-shared-docs`, CI yoxlayır)
 11. **Completion report-da dk-validator 8/8 PASS məcburi** — skip yalnız texniki səbəblə (məs. dev server yox, Playwright browser yüklənməyib) + skip səbəbi raportda izah olunmalıdır
 
 ## Workflow standard
@@ -69,13 +69,13 @@ Next.js 16 (App Router, TypeScript) · Drizzle ORM · Neon PostgreSQL · Tailwin
 - Claude yan branch-ə push edir və PR-ı **özü açır** (`gh pr create`). `main`-ə push yoxdur (pre-push hook bloklayır).
 - **Merge-i Doğan edir.** İstisna: yalnız məzmun PR-ları (`docs/**` — `docs/STATE.md` xaric, `content/**`, `decision-log/**`, kökdəki `CHANGELOG/DEVLOG/HANDOFF/README.md`) — CI yaşıl olanda `auto-merge-content.yml` ilə avtomatik merge olur. Bunu Doğan GitHub-da "Allow auto-merge" açaraq aktivləşdirir.
 - Bir task = bir worktree = bir branch: `git worktree add ../_wt-dk-<ad> -b <type>/TASK-XXXX-<ad> origin/main`. Hamısını tək `claude/...` branch-dən göndərmə (konflikt mənbəyi).
-- İşə başlamazdan əvvəl oxu: `docs/LESSONS.md` başlıqları, `CHANGELOG.md` [Unreleased], `docs/HANDOFF.md`, `docs/PROTECTED.md`. Ən böyük task nömrəsini `docs/tasks/` + `git log origin/main`-dən tap.
+- İşə başlamazdan əvvəl oxu: `docs/LESSONS.md` başlıqları, son 5 kart `docs/tasks/`-da (`git log -5 --format=%s origin/main`), `docs/HANDOFF.md`, `docs/PROTECTED.md`. Ən böyük task nömrəsini `docs/tasks/` + `git log origin/main`-dən tap.
 
 ## PR Disiplini
 - HƏR task = branch + PR + dk-validator. İSTİSNA YOXDUR.
 - `git push --no-verify` QƏTİ QADAĞAN (hook bypass = pozuntu, bax L-008).
 - ⚠️ Köhnə git tarixçəsində PR-sız commit-lər ola bilər (5-qat control-dan əvvəlki). Bunlar nümunə DEYİL.
-- Hər PR-da CHANGELOG.md yenilənməlidir. `docs/STATE.md`-yə PR-da **toxunma** — main-ə hər push-dan sonra CI (quality-gates, «Generate STATE.md») onu avtomatik yeniləyir; PR-da dəyişmək hər bot commit-i ilə konflikt yaradır (L-054, sahib qərarı 2026-09-26)
+- Hər PR öz qeydini **yalnız öz kartına** yazır: `docs/tasks/TASK-XXXX.md`. `CHANGELOG.md`, `DEVLOG.md` (kökdə və `docs/`-da) arxivdir; `docs/STATE.md`, `SYSTEM-MAP.md`, `SYSTEM-AUDIT.md` main-də həftəlik bot yeniləyir. PR-da bunlara **toxunma** — hər PR eyni sətrə yazanda konflikt yaranır (L-054, L-071)
 - PR template-i (.github/pull_request_template.md) doldurulmalıdır
 - PROTECTED.md-dəki fayllara toxunulubsa TASK ID + CTO icazəsi lazımdır
 - Merge öncəsi checklist tam olmalıdır
