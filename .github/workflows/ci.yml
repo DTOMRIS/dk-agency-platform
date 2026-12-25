@@ -19,6 +19,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # TASK-0606: HEAD^1 (main) lazımdır
+
+      # TASK-0606 (L-071): hər PR-ın yazdığı ortaq fayllar konflikt yaradırdı (#602, #609).
+      # PR-da HEAD = GitHub-ın sınaq merge-i, ona görə HEAD^1..HEAD yalnız bu PR-ın dəyişikliyidir.
+      - name: Shared docs untouched?
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'bot/state-')
+        run: node scripts/verify-shared-docs.mjs --range HEAD^1..HEAD
 
       # TASK-0504: yalnız məzmun dəyişən PR-da build lazım deyil. `paths-ignore` İSTİFADƏ EDİLMİR:
       # main qoruması "CI / quality-gates"-i tələb edir, iş heç başlamasa məzmun PR-ı (auto-merge-content)

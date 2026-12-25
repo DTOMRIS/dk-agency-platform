@@ -8,8 +8,8 @@
 
 ## Daily Use
 
-- [CHANGELOG.md](CHANGELOG.md) — bütün dəyişikliklər
-- [DEVLOG.md](DEVLOG.md) — texniki qərarlar
+- [CHANGELOG.md](CHANGELOG.md) — dəyişikliklər, 2026-12-23-ə qədər (arxiv; yenisi `tasks/`-da)
+- [DEVLOG.md](DEVLOG.md) — texniki qeydlər, 2026-12-23-ə qədər (arxiv; yenisi `tasks/`-da)
 - [HANDOFF.md](HANDOFF.md) — son sessiya konteksti
 - [LESSONS.md](LESSONS.md) — L-001..L-028 keçmiş səhvlər
 - [STATE.md](STATE.md) — auto-generated repo snapshot

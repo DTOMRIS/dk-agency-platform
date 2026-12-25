@@ -31,7 +31,7 @@ Consulting + digital tools + AI is the core model.
 - Green: `#059669`
 
 ## Rules
-1. Update `docs/CHANGELOG.md` after every important change.
+1. Write the change note in the task card `docs/tasks/TASK-XXXX.md`; never edit CHANGELOG/DEVLOG (archives, L-071).
 2. Do not use `Agentlik`, `Holdinq`, or `CRM` wording in product UI.
 3. Light theme only. Dark theme is prohibited.
 4. Do not use `any`. Prefer `unknown`.

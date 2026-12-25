@@ -128,17 +128,17 @@ if [ $DB_FAIL -eq 0 ]; then
   add_result 5 "DB schema naming" "PASS" "correct suffixes"
 fi
 
-# --- Check 6: Changelog / handoff updated (DoD #8) ---
+# --- Check 6: Task card / handoff updated (DoD #8) ---
 # Bu, "neden handoff/changelog yazılmadı" boşluğunun bağlanması: kod dəyişib amma
-# docs/(CHANGELOG|DEVLOG|HANDOFF).md toxunulmayıbsa → turn bitə bilməz.
-echo "  [6/6] Changelog/handoff..." >&2
+# nə task kartı (docs/tasks/TASK-XXXX.md), nə HANDOFF toxunulmayıbsa → turn bitə bilməz (TASK-0606).
+echo "  [6/6] Task card/handoff..." >&2
 CODE_TOUCHED=$(echo "$ALL_TOUCHED" | grep -E '^(app|components|lib)/.*\.(ts|tsx)$' || true)
-DOC_TOUCHED=$(echo "$ALL_TOUCHED" | grep -E '^docs/(CHANGELOG|DEVLOG|HANDOFF)\.md$' || true)
+DOC_TOUCHED=$(echo "$ALL_TOUCHED" | grep -E '^docs/(tasks/TASK-[0-9]+|HANDOFF)\.md$' || true)
 if [ -n "$CODE_TOUCHED" ] && [ -z "$DOC_TOUCHED" ]; then
-  add_result 6 "Changelog/handoff" "FAIL" "kod dəyişdi, docs/CHANGELOG.md (və ya DEVLOG/HANDOFF) yenilənmədi — DoD #8"
+  add_result 6 "Task card/handoff" "FAIL" "kod dəyişdi, docs/tasks/TASK-XXXX.md kartı (və ya HANDOFF) yenilənmədi — DoD #8"
   FAILED=1
 else
-  add_result 6 "Changelog/handoff" "PASS" "docs yeniləndi və ya kod dəyişməyib"
+  add_result 6 "Task card/handoff" "PASS" "docs yeniləndi və ya kod dəyişməyib"
 fi
 
 # --- Print report ---

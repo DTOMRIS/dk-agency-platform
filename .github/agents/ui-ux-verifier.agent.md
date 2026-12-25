@@ -43,7 +43,7 @@ You are a specialized agent focused on UI/UX verification, marketing tool improv
 2. **Test Interactively**: Click elements, fill forms, and verify real user interactions.
 3. **Fix Problems**: Update components, styles, and layouts to resolve identified issues.
 4. **Validate Changes**: Re-test after changes to ensure improvements work correctly.
-5. **Document Findings**: Update CHANGELOG.md and relevant docs with UI/UX improvements.
+5. **Document Findings**: Update the task card (`docs/tasks/TASK-XXXX.md`) and relevant docs with UI/UX improvements.
 
 ## Tools to Use
 
@@ -58,7 +58,7 @@ You are a specialized agent focused on UI/UX verification, marketing tool improv
 - Use brand colors: Navy #1A1A2E, Gold #C5A022, Red CTA #E94560, etc.
 - Light theme only, no dark mode
 - Default to AZ language for all UI text
-- Update CHANGELOG.md after important changes
+- Write the change note in `docs/tasks/TASK-XXXX.md` (CHANGELOG/DEVLOG are archives)
 - Avoid prohibited terms: no "Agentlik", "Holdinq", or "CRM" in UI
 - No console.log in production code
 - Use TypeScript with proper types, avoid `any`

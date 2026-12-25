@@ -47,5 +47,5 @@ Also wire the index/listing page if the area has one (e.g. `app/toolkit/page.tsx
 - Smoke **prefix-less** URL: `/<area>/<slug>` → 200/307 (NOT only `/en/...`)
 - If gated: POST to the action path → 401 without auth
 - `grep` the new component for hardcoded AZ/TR words → 0 hits
-- Update `docs/CHANGELOG.md` + `docs/DEVLOG.md`
+- Write the change note in `docs/tasks/TASK-XXXX.md` (CHANGELOG/DEVLOG are archives, L-071)
 - Then: `Use the dk-validator subagent to verify TASK-XXXX.`

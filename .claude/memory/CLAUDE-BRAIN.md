@@ -48,7 +48,7 @@ Deploy: **Hostinger Web Apps, `main`-dən auto-deploy.**
 
 ## 5) İŞ AXINI
 - Plan əvvəl, kod sonra. Hər PR-da diff oxunur. Atomic commit: `[TASK-XXXX] type(scope): mesaj`.
-- DoD (Stop hook 5/8 avtomatik): build 0 error, lint 0 yeni, verify:staged, smoke, route 200/307, API 401 gating, hardcoded 0, DEVLOG+CHANGELOG.
+- DoD (Stop hook 5/8 avtomatik): build 0 error, lint 0 yeni, verify:staged, smoke, route 200/307, API 401 gating, hardcoded 0, qeyd `docs/tasks/TASK-XXXX.md` kartında (CHANGELOG/DEVLOG arxivdir, L-071).
 - Builder TASK bitirəndə: `Use the dk-validator subagent` / `npm run dk:validate`.
 - Vizual dəyişiklik: əvvəl branch-da qur → Doğan lokalda baxır (`git pull` + `npm run dev`) → sonra merge. Görünməyən dəyişiklik = dəyişiklik deyil.
 

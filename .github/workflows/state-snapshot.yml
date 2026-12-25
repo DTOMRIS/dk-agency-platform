@@ -17,7 +17,7 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 5  # TASK-0564: build/npm ci yoxdur
+    timeout-minutes: 10  # TASK-0564: build yoxdur
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,15 +35,24 @@ jobs:
       - name: Generate STATE.md
         run: BUILD_STATUS="main CI (ci.yml)" npm run snapshot:state
 
+      # TASK-0606: xəritə və audit PR-larda commit olunmur (konflikt mənbəyi), burada yenilənir.
+      # generate-system-map.mjs `typescript` paketini istifadə edir → npm ci.
+      - name: Generate SYSTEM-MAP.md + SYSTEM-AUDIT.md
+        run: |
+          npm ci --ignore-scripts
+          npm run audit:system
+          node scripts/generate-system-map.mjs
+
       # TASK-0473: main-koruma ruleset birbaşa bot push-unu bağlayır (TASK-0466 ilə eyni səbəb).
       # Snapshot ayrıca bot/state-* branch-ə gedir və PR açılır; auto-merge-content.yml yalnız
-      # docs/STATE.md dəyişən bot/state-* PR-ını CI yaşıl olanda özü merge edir.
+      # docs/STATE.md, SYSTEM-MAP.md, SYSTEM-AUDIT.md dəyişən bot/state-* PR-ını CI yaşıl olanda özü merge edir.
       # NEWS_BOT_TOKEN (Doğan-ın fine-grained PAT-ı) lazımdır: GITHUB_TOKEN ilə açılan PR CI-ni tetikləmir.
       - name: Open PR if changed
         env:
           GH_TOKEN: ${{ secrets.NEWS_BOT_TOKEN }}
         run: |
-          if git diff --quiet docs/STATE.md; then
+          FILES="docs/STATE.md docs/SYSTEM-AUDIT.md docs/ARCHITECTURE/SYSTEM-MAP.md"
+          if git diff --quiet -- $FILES; then
             echo "No state change"; exit 0
           fi
           if [ -z "$GH_TOKEN" ]; then
@@ -53,9 +62,9 @@ jobs:
           git config user.name "dk-news-bot"
           git config user.email "dk-news-bot@users.noreply.github.com"
           git checkout -b "$BR"
-          git add docs/STATE.md
+          git add $FILES
           git commit -m "[TASK-0473] chore(state): weekly STATE snapshot"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "$BR"
           gh pr create --base main --head "$BR" \
             --title "[TASK-0473] chore(state): STATE snapshot $(date -u +%Y-%m-%d)" \
-            --body "Həftəlik avtomatik snapshot. Yalnız \`docs/STATE.md\` dəyişir; CI yaşıl olanda avtomatik merge olur."
+            --body "Həftəlik avtomatik snapshot. Yalnız avtomatik yaranan sənədlər dəyişir (STATE, SYSTEM-MAP, SYSTEM-AUDIT); CI yaşıl olanda avtomatik merge olur."

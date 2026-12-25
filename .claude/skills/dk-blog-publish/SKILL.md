@@ -28,7 +28,7 @@ Content is **DB-first.** The site renders from the DB; static config is fallback
 ## Verify
 - Prefix-less URL `/blog/<slug>` → 200 (and cover renders), not only `/en/blog/...` (L-038 mirror exists for blog).
 - Cover image 200 (not 404).
-- `docs/CHANGELOG.md` updated.
+- Change note written in `docs/tasks/TASK-XXXX.md`.
 
 ## Reference
 `lib/data/blogArticles.ts`, `scripts/update-blog-covers.mjs`, `scripts/sync-static-blog-article.ts`,
