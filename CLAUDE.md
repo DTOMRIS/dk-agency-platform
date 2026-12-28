@@ -81,6 +81,7 @@ Next.js 16 (App Router, TypeScript) · Drizzle ORM · Neon PostgreSQL · Tailwin
 - Merge öncəsi checklist tam olmalıdır
 
 ## Referanslar
+- «Bitdi» deməzdən əvvəl: `.claude/skills/verify/SKILL.md` — saytı lokal, nümunə data ilə aç və axını tıkla (canlı bazaya toxunmur)
 - Acı dərslər: `docs/LESSONS.md` (yeni task-dan əvvəl oxu)
 - Listing config SST: `lib/listingFieldConfig.ts`
 - Marketing tools config: `lib/marketing-tools-config.ts`
