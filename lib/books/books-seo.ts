@@ -10,6 +10,7 @@ import {
   TQTA_BOOK_PUBLISHER,
   TQTA_SITE_URL,
   tqtaBookUrl,
+  tqtaPrice,
   type TqtaBook,
 } from '@/lib/books/tqta-books';
 
@@ -74,14 +75,14 @@ export function booksLlmsSection(
   unitLabel: (book: TqtaBook) => string
 ): string {
   const lines = TQTA_BOOKS.map((book) => {
-    const price = book.price === null ? `qiymət: ${tqtaBookUrl(book)}` : `${book.price} AZN`;
+    const price = book.price === null ? `qiymət: ${tqtaBookUrl(book)}` : `${tqtaPrice(book.price)} AZN`;
     const { sub, audience } = copy(book);
     return `- [${book.title}](${SITE_URL}${BOOKS_PATH}#${book.slug}): ${sub}. Kimin üçün: ${audience} ${unitLabel(book)}, ${price}. Oxu: ${tqtaBookUrl(book)}`;
   });
   return [
     '## Kitablar (TQTA)',
     '',
-    `Müəllif: ${TQTA_BOOK_AUTHOR}. Nəşriyyat və satıcı: ${TQTA_BOOK_PUBLISHER} (${TQTA_SITE_URL}). Dil: Azərbaycan. Kitablar kağız deyil, tqta.az-da onlayn oxunur (hər dərsdə test); hər kitabın pulsuz nümunə dərsi var, sonrakı nəşrlər pulsuzdur. Sifariş WhatsApp ilə, ödəniş nağd və ya bank köçürməsi. Siyahı: ${SITE_URL}${BOOKS_PATH}`,
+    `Müəllif: ${TQTA_BOOK_AUTHOR}. Nəşriyyat və satıcı: ${TQTA_BOOK_PUBLISHER} (${TQTA_SITE_URL}). Dil: Azərbaycan. Kitablar kağız deyil, tqta.az-da onlayn oxunur (çoxunda özünüyoxlama sualları); hər kitabın pulsuz nümunə dərsi var, sonrakı nəşrlər pulsuzdur. Sifariş WhatsApp ilə, ödəniş nağd və ya bank köçürməsi. Siyahı: ${SITE_URL}${BOOKS_PATH}`,
     '',
     ...lines,
   ].join('\n');

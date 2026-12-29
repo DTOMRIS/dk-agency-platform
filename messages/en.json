@@ -9147,7 +9147,7 @@
     "back": "Home",
     "eyebrow": "TQTA books",
     "title": "Professional books",
-    "lead": "TQTA books for kitchen, floor and bar staff, shift leaders and restaurant managers. The books are in Azerbaijani and are read online on tqta.az; every lesson has a self-check test and new editions are free.",
+    "lead": "TQTA books for kitchen, floor and bar staff, shift leaders and restaurant managers. The books are in Azerbaijani and are read online on tqta.az; most of them include self-check questions, and new editions are free.",
     "seriesManagement": "Restaurant management",
     "seriesStaff": "For your team",
     "forLabel": "For:",
@@ -9187,6 +9187,58 @@
       "markaniCoxalt": {
         "sub": "Restaurant series · Book 4",
         "for": "For brand owners preparing to franchise and entrepreneurs considering a franchise: prototype, systems, brand, contracts and network management."
+      },
+      "masaniDoldur": {
+        "sub": "Restaurant and café marketing: how guests come and why they return",
+        "for": "café and restaurant owners, managers and people who run restaurant advertising."
+      },
+      "pizza": {
+        "sub": "Pizza, pide and lahmacun: from flour to oven to costing",
+        "for": "people who bake pizza, pide and lahmacun, beginners and pizzeria openers."
+      },
+      "cibBaliq": {
+        "sub": "Fish: choose it fresh, fillet it, cook it without drying it out",
+        "for": "cooks who are new to working with fish."
+      },
+      "cibEt": {
+        "sub": "Meat: pick the cut, keep it juicy, check with a probe",
+        "for": "cooks who are new to working with meat."
+      },
+      "cibPlov": {
+        "sub": "Plov: rice grain by grain and a proper qazmaq crust",
+        "for": "cooks learning to steam plov."
+      },
+      "cibDusbere": {
+        "sub": "Dushbara: roll thin, seal tight, cook in broth",
+        "for": "cooks learning dushbara, gurza, khangal and qutab."
+      },
+      "cibKartof": {
+        "sub": "Potato: smooth mash and crisp fries",
+        "for": "cooks who prepare potatoes and fries."
+      },
+      "cibToyuq": {
+        "sub": "Chicken: cut it into eight, keep the breast juicy",
+        "for": "cooks who work with chicken."
+      },
+      "cibSorba": {
+        "sub": "Soup: cook it without curdling, store it right, serve it hot",
+        "for": "cooks who make soup on the hot line."
+      },
+      "cibDolma": {
+        "sub": "Dolma: blanch the leaf, roll it tight, thread it",
+        "for": "people who make dolma at home and for banquets."
+      },
+      "cibBicaq": {
+        "sub": "Knife: hold it right, sharpen it, cut evenly",
+        "for": "people learning to work with a knife."
+      },
+      "cibBulyon": {
+        "sub": "Stock and sauce: clear stock, lump-free sauce",
+        "for": "cooks who make stocks and sauces."
+      },
+      "cibPaxlalilar": {
+        "sub": "Pulses: from dry grain to a full pot",
+        "for": "cooks who prepare chickpeas, beans and lentils."
       }
     },
     "promoTitle": "TQTA books",
@@ -9205,13 +9257,19 @@
       "q1": "Who wrote the books?",
       "a1": "All the books are written by Doğan Tomris and published and sold by TQTA (tqta.az).",
       "q2": "Is it a printed book?",
-      "a2": "No. The book is read online on tqta.az on phone, tablet and computer, and every lesson has a self-check test.",
+      "a2": "No. The book is read online on tqta.az on phone, tablet and computer, and most books include self-check questions.",
       "q3": "How do I pay?",
       "a3": "In cash or by bank transfer. You order on WhatsApp and confirm the payment details when ordering.",
       "q4": "Can I look inside before buying?",
       "a4": "Yes. Every book has a free sample lesson on tqta.az: use the sample lesson button on its card.",
       "q5": "Do I pay again for a new edition?",
       "a5": "No. Once you buy a book, you get all later editions free."
-    }
+    },
+    "sections": "{count} sections",
+    "pocketTitle": "Pocket books",
+    "pocketBody": "One topic, one book. Short practical books to open on your phone in the kitchen, {price} AZN each.",
+    "pocketNo": "Pocket book {no}",
+    "pocketOrder": "Order",
+    "pocketSample": "Sample"
   }
 }

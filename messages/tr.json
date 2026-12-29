@@ -9147,7 +9147,7 @@
     "back": "Ana sayfa",
     "eyebrow": "TQTA kitapları",
     "title": "Meslek kitapları",
-    "lead": "Mutfakta, salonda ve barda çalışanlar, vardiya liderleri ve restoran müdürleri için TQTA kitapları. Kitaplar Azerbaycan Türkçesindedir, tqta.az üzerinde çevrimiçi okunur; her derste test var, yeni baskı ücretsizdir.",
+    "lead": "Mutfakta, salonda ve barda çalışanlar, vardiya liderleri ve restoran müdürleri için TQTA kitapları. Kitaplar Azerbaycan Türkçesindedir, tqta.az üzerinde çevrimiçi okunur; kitapların çoğunda test soruları var, yeni baskı ücretsizdir.",
     "seriesManagement": "Restoran yönetimi",
     "seriesStaff": "Ekip için",
     "forLabel": "Kimin için:",
@@ -9187,6 +9187,58 @@
       "markaniCoxalt": {
         "sub": "Restoran serisi · Kitap 4",
         "for": "Franchise vermek isteyen marka sahipleri ve franchise almak isteyen girişimciler için: prototip, sistem, marka, sözleşme ve ağ yönetimi."
+      },
+      "masaniDoldur": {
+        "sub": "Restoran ve kafe pazarlaması: misafir nasıl gelir, neden geri döner",
+        "for": "kafe ve restoran sahipleri, müdürler ve restoranın reklamına bakanlar."
+      },
+      "pizza": {
+        "sub": "Undan fırına, fırından hesaba kadar",
+        "for": "pizza, pide ve lahmacun pişirenler, mesleğe başlayanlar ve pizzacı açanlar."
+      },
+      "cibBaliq": {
+        "sub": "Balığın tazesini seç, fileto çıkar, kurutmadan pişir",
+        "for": "balıkla çalışmaya yeni başlayan aşçılar."
+      },
+      "cibEt": {
+        "sub": "Et: doğru parçayı seç, sulu pişir, termometreyle kontrol et",
+        "for": "etle çalışmaya yeni başlayan aşçılar."
+      },
+      "cibPlov": {
+        "sub": "Pilav: pirinci tane tane demle, kazmağı tuttur",
+        "for": "pilav demlemeyi öğrenen aşçılar."
+      },
+      "cibDusbere": {
+        "sub": "Düşbere: hamuru ince aç, sıkı kapat, et suyunda pişir",
+        "for": "düşbere, gürze, hengel ve kutab yapmayı öğrenen aşçılar."
+      },
+      "cibKartof": {
+        "sub": "Patates: püre pürüzsüz, kızartma çıtır olsun",
+        "for": "patates ve patates kızartması hazırlayan aşçılar."
+      },
+      "cibToyuq": {
+        "sub": "Tavuk: sekiz parçaya ayır, göğsü kurutma",
+        "for": "tavukla çalışan aşçılar."
+      },
+      "cibSorba": {
+        "sub": "Çorba: kestirmeden pişir, doğru sakla, sıcak servis et",
+        "for": "sıcak bölümde çorba hazırlayan aşçılar."
+      },
+      "cibDolma": {
+        "sub": "Dolma: yaprağı haşla, sıkı sar, ipe diz",
+        "for": "evde ve davetler için dolma yapanlar."
+      },
+      "cibBicaq": {
+        "sub": "Bıçak: doğru tut, bile, eşit doğra",
+        "for": "bıçakla çalışmayı öğrenenler."
+      },
+      "cibBulyon": {
+        "sub": "Et suyu ve sos: berrak et suyu, topaksız sos",
+        "for": "et suyu ve sos hazırlayan aşçılar."
+      },
+      "cibPaxlalilar": {
+        "sub": "Bakliyat: kuru taneden dolu tencereye",
+        "for": "nohut, fasulye ve mercimek pişiren aşçılar."
       }
     },
     "promoTitle": "TQTA kitapları",
@@ -9205,13 +9257,19 @@
       "q1": "Kitapları kim yazdı?",
       "a1": "Bütün kitapların yazarı Doğan Tomris, yayıncısı ve satıcısı TQTA’dır (tqta.az).",
       "q2": "Kitap basılı mı?",
-      "a2": "Hayır. Kitap tqta.az’da çevrimiçi okunur: telefonda, tablette ve bilgisayarda açılır; her derste öz değerlendirme testi var.",
+      "a2": "Hayır. Kitap tqta.az’da çevrimiçi okunur: telefonda, tablette ve bilgisayarda açılır; kitapların çoğunda öz değerlendirme soruları var.",
       "q3": "Nasıl öderim?",
       "a3": "Nakit veya banka havalesi ile. Siparişi WhatsApp’tan verirsiniz, ödeme bilgilerini sipariş sırasında doğrularsınız.",
       "q4": "Almadan önce bakabilir miyim?",
       "a4": "Evet. Her kitabın ücretsiz örnek dersi tqta.az’da açık: karttaki örnek ders düğmesine basın.",
       "q5": "Yeni baskı çıkınca yeniden ödemem gerekir mi?",
       "a5": "Hayır. Kitabı bir kez alan sonraki baskıları ücretsiz alır."
-    }
+    },
+    "sections": "{count} bölüm",
+    "pocketTitle": "Cep kitapları",
+    "pocketBody": "Bir konu, bir kitap. Mutfakta telefondan açıp bakmak için kısa ve pratik kitaplar, her biri {price} AZN.",
+    "pocketNo": "Cep kitabı {no}",
+    "pocketOrder": "Sipariş",
+    "pocketSample": "Örnek"
   }
 }

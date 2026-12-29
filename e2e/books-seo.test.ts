@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { booksItemListNode, booksLlmsSection } from '../lib/books/books-seo';
-import { BOOKS_FAQ_KEYS, TQTA_BOOKS, tqtaBookUnit } from '../lib/books/tqta-books';
+import { BOOKS_FAQ_KEYS, TQTA_BOOKS, tqtaBookUnit, tqtaPrice } from '../lib/books/tqta-books';
 
 type Node = Record<string, unknown>;
 const copy = () => ({ sub: 'Alt başlıq', audience: 'ofisiantlar.' });
@@ -56,7 +56,7 @@ function main() {
   for (const book of TQTA_BOOKS) {
     assert.ok(section.includes(`(https://dkagency.com.tr/kitablar#${book.slug})`), book.slug);
     if (book.price !== null)
-      assert.ok(section.includes(`${book.price} AZN`), `${book.title} price`);
+      assert.ok(section.includes(`${tqtaPrice(book.price)} AZN`), `${book.title} price`);
   }
 
   // 4. FAQ copy (visible section + FAQPage) exists in every locale.
@@ -65,6 +65,8 @@ function main() {
       readFileSync(path.join(__dirname, `../messages/${locale}.json`), 'utf8')
     );
     const page = messages.booksPage;
+    for (const key of ['sections', 'pocketTitle', 'pocketBody', 'pocketNo', 'pocketOrder', 'pocketSample']) assert.ok(page[key], `${locale} ${key}`);
+    for (const book of TQTA_BOOKS) assert.ok(page.items?.[book.key]?.sub && page.items[book.key].for, `${locale} ${book.key} copy`);
     assert.ok(page.faqTitle, `${locale} faqTitle`);
     for (const book of TQTA_BOOKS) {
       // A count written into the subtitle must match the catalog (it once said 49 while tqta.az said 50).

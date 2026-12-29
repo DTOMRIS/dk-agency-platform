@@ -9147,7 +9147,7 @@
     "back": "Ana səhifə",
     "eyebrow": "TQTA kitabları",
     "title": "Peşə kitabları",
-    "lead": "Mətbəxdə, zalda və barda işləyənlər, növbə liderləri və restoran müdirləri üçün TQTA kitabları. Kitab tqta.az-da onlayn oxunur, hər dərsdə özünüyoxlama testi var, yeni nəşr pulsuzdur.",
+    "lead": "Mətbəxdə, zalda və barda işləyənlər, növbə liderləri və restoran müdirləri üçün TQTA kitabları. Kitab tqta.az-da onlayn oxunur, kitabların çoxunda özünüyoxlama sualları var, yeni nəşr pulsuzdur.",
     "seriesManagement": "Restoran rəhbərliyi",
     "seriesStaff": "Komanda üçün",
     "forLabel": "Kimin üçün:",
@@ -9187,6 +9187,58 @@
       "markaniCoxalt": {
         "sub": "Restoran seriyası · Kitab 4",
         "for": "Françayz vermək istəyən marka sahibləri və françayz almaq istəyən sahibkarlar üçün: prototip, sistem, marka, müqavilə və şəbəkə idarəetməsi."
+      },
+      "masaniDoldur": {
+        "sub": "Restoran və kafe marketinqi: qonaq necə gəlir, niyə qayıdır",
+        "for": "kafe və restoran sahibləri, müdirlər və restoranın reklamına baxanlar."
+      },
+      "pizza": {
+        "sub": "Undan sobaya, sobadan hesaba qədər",
+        "for": "pizza, pidə və lahmacun bişirənlər, bu peşəyə başlayanlar və pizzaxana açanlar."
+      },
+      "cibBaliq": {
+        "sub": "Təzəsini seç, file çıxar, qurutmadan bişir",
+        "for": "balıqla işləməyə yeni başlayan aşpazlar."
+      },
+      "cibEt": {
+        "sub": "Kəsimi seç, şirəli bişir, zondla yoxla",
+        "for": "ətlə işləməyə yeni başlayan aşpazlar."
+      },
+      "cibPlov": {
+        "sub": "Düyünü dən-dən dəmlə, qazmağı tut",
+        "for": "plov dəmləməyi öyrənən aşpazlar."
+      },
+      "cibDusbere": {
+        "sub": "Nazik aç, kip bük, bulyonda bişir",
+        "for": "düşbərə, gürzə, xəngəl və qutab bükməyi öyrənən aşpazlar."
+      },
+      "cibKartof": {
+        "sub": "Püre hamar, fri xırtıldayan olsun",
+        "for": "kartof və fri hazırlayan aşpazlar."
+      },
+      "cibToyuq": {
+        "sub": "Səkkiz hissəyə ayır, döşü qurutma",
+        "for": "toyuqla işləyən aşpazlar."
+      },
+      "cibSorba": {
+        "sub": "Kəsilmədən bişir, düzgün saxla, isti ver",
+        "for": "isti bölmədə şorba hazırlayan aşpazlar."
+      },
+      "cibDolma": {
+        "sub": "Yarpağı pörtlət, kip bük, sapa düz",
+        "for": "ev və ziyafət üçün dolma bişirənlər."
+      },
+      "cibBicaq": {
+        "sub": "Düzgün tut, itilə, bərabər doğra",
+        "for": "bıçaqla işləməyi öyrənənlər."
+      },
+      "cibBulyon": {
+        "sub": "Duru bulyon bişir, topasız sous bağla",
+        "for": "bulyon və sous hazırlayan aşpazlar."
+      },
+      "cibPaxlalilar": {
+        "sub": "Quru dəndən dolu qazana",
+        "for": "noxud, lobya və mərci bişirən aşpazlar."
       }
     },
     "promoTitle": "TQTA kitabları",
@@ -9205,13 +9257,19 @@
       "q1": "Kitabları kim yazıb?",
       "a1": "Bütün kitabların müəllifi Doğan Tomrisdir, nəşriyyat və satıcı TQTA-dır (tqta.az).",
       "q2": "Kitab kağız nüsxədirmi?",
-      "a2": "Xeyr. Kitab tqta.az-da onlayn oxunur: telefon, planşet və kompüterdə açılır, hər dərsdə özünüyoxlama testi var.",
+      "a2": "Xeyr. Kitab tqta.az-da onlayn oxunur: telefon, planşet və kompüterdə açılır, kitabların çoxunda özünüyoxlama sualları var.",
       "q3": "Necə ödəyim?",
       "a3": "Nağd və ya bank köçürməsi ilə. Sifarişi WhatsApp-da verirsiniz, ödəniş məlumatlarını sifariş zamanı dəqiqləşdirirsiniz.",
       "q4": "Almadan əvvəl baxa bilərəmmi?",
       "a4": "Bəli. Hər kitabın pulsuz nümunə dərsi tqta.az-da açıqdır — kartdakı «Nümunə dərs» düyməsinə basın.",
       "q5": "Yeni nəşr çıxanda yenidən ödəməliyəm?",
       "a5": "Xeyr. Kitabı bir dəfə alan sonrakı nəşrləri pulsuz alır."
-    }
+    },
+    "sections": "{count} bölmə",
+    "pocketTitle": "Cib kitabları",
+    "pocketBody": "Bir mövzu, bir kitab. Mətbəxdə telefondan açıb baxmaq üçün qısa praktik kitablar, hər biri {price} AZN.",
+    "pocketNo": "Cib kitabı {no}",
+    "pocketOrder": "Sifariş",
+    "pocketSample": "Nümunə"
   }
 }
